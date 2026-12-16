@@ -400,19 +400,8 @@ juce::Array<juce::File> SettingsPanel::getManualFolders() const
     folders.add (juce::File::getSpecialLocation (juce::File::globalApplicationsDirectory)
                      .getChildFile ("SIGNALIZER")
                      .getChildFile ("Manuals"));
-
-   #if JUCE_MAC
-    // The macOS installer copies the PDFs to /Library/Application Support/SIGNALIZER/Manuals.
-    folders.add (commonData.getChildFile ("Application Support").getChildFile ("SIGNALIZER").getChildFile ("Manuals"));
-   #endif
-
     folders.add (userData.getChildFile ("SIGNALIZER").getChildFile ("Manuals"));
     folders.add (commonData.getChildFile ("SIGNALIZER").getChildFile ("Manuals"));
-
-   #if JUCE_MAC
-    // Per-user manuals in ~/Library/Application Support/SIGNALIZER/Manuals.
-    folders.add (userData.getChildFile ("Application Support").getChildFile ("SIGNALIZER").getChildFile ("Manuals"));
-   #endif
 
     return folders;
 }

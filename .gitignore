@@ -9,7 +9,6 @@ bin/
 obj/
 artefacts/
 dist/
-DerivedData/
 
 # Visual Studio / MSBuild output folders in the repository root
 /[Dd]ebug/
@@ -48,7 +47,6 @@ build.ninja
 *.a
 *.so
 *.so.*
-*.dylib
 *.pdb
 *.ilk
 *.exp
@@ -58,12 +56,7 @@ build.ninja
 *.res
 *.dmp
 *.vst3
-*.component
-*.app
-*.pkg
 *.msi
-*.dSYM/
-*.dSYM.zip
 *.log
 *.tmp
 
@@ -95,23 +88,6 @@ build.ninja
 *.code-workspace
 
 # ---------------------------------------------------------------------------
-# Xcode
-# ---------------------------------------------------------------------------
-*.xcodeproj/
-*.xcworkspace/
-xcuserdata/
-*.xcuserstate
-*.xcscmblueprint
-*.xccheckout
-*.pbxuser
-*.mode1v3
-*.mode2v3
-*.perspectivev3
-*.moved-aside
-*.hmap
-*.ipa
-
-# ---------------------------------------------------------------------------
 # Other IDEs and editors
 # ---------------------------------------------------------------------------
 .idea/
@@ -125,7 +101,6 @@ xcuserdata/
 # ---------------------------------------------------------------------------
 # Operating system files
 # ---------------------------------------------------------------------------
-.DS_Store
 Thumbs.db
 ehthumbs.db
 desktop.ini

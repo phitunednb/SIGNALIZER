@@ -107,7 +107,7 @@
     <div class="meta">
       Version 1.0<br>
       December 2026<br>
-      VST3/AU and Standalone<br>
+      VST3 and Standalone<br>
       Translated by FreeBuff
     </div>
   </div>
@@ -122,7 +122,6 @@
       <ol>
         <li><a href="#install-vst">As a VST3 plugin in a DAW</a></li>
         <li><a href="#install-standalone">As a standalone app</a></li>
-        <li><a href="#install-macos">On macOS</a></li>
       </ol>
     </li>
     <li><a href="#window">The main window</a></li>
@@ -208,12 +207,6 @@ project, so every project keeps its own analyser setup.</p>
 
 <p>The standalone app remembers its last settings, its window position and its audio device.
 The next start continues with the same state.</p>
-
-<h3 id="install-macos">2.3 On macOS</h3>
-
-<p>On macOS, run the SIGNALIZER installer package. It installs the VST3 plugin to <code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>, the Audio Unit (AU) to <code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>, the standalone app to <code>/Applications/SIGNALIZER.app</code> and the user manuals to <code>/Library/Application Support/SIGNALIZER/Manuals</code>.</p>
-
-<p>The standalone app captures the system audio through a CoreAudio input. Install a loopback driver such as BlackHole and route the system output to it. SIGNALIZER selects the loopback driver automatically.</p>
 
 <!--== 3 Main window =========================================================-->
 <h2 id="window">3. The main window</h2>

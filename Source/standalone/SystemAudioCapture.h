@@ -18,9 +18,6 @@ namespace signalizer
     without a manual cable route.
 
     - Windows: WASAPI loopback on the default render endpoint.
-    - macOS:   CoreAudio input on a loopback driver (BlackHole, Loopback,
-               Soundflower). The driver is picked by name; the user does not
-               have to route anything.
     - other:   not supported, start() returns false with a message.
 
     The capture runs in its own thread and pushes interleaved stereo frames

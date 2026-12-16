@@ -3,8 +3,7 @@
 # Builds SIGNALIZER for Windows in Release mode when a version tag
 # (for example v1.0 or v1.0.0) is pushed. The VST3 plugin and the standalone
 # app are packed into Signalizer-Windows.zip and attached to the GitHub Release
-# for that tag. The macOS build lives in build_macos.yml and is not part of the
-# release.
+# for that tag.
 
 name: Release
 

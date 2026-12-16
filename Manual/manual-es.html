@@ -107,7 +107,7 @@
     <div class="meta">
       Versión 1.0<br>
       Diciembre de 2026<br>
-      VST3/AU y aplicación independiente<br>
+      VST3 y aplicación independiente<br>
       Traducido por FreeBuff
     </div>
   </div>
@@ -122,7 +122,6 @@
       <ol>
         <li><a href="#install-vst">Como plugin VST3 en una DAW</a></li>
         <li><a href="#install-standalone">Como aplicación independiente</a></li>
-        <li><a href="#install-macos">En macOS</a></li>
       </ol>
     </li>
     <li><a href="#window">La ventana principal</a></li>
@@ -209,12 +208,6 @@ proyecto, así que cada proyecto conserva su propia configuración del analizado
 
 <p>La aplicación independiente recuerda sus últimos ajustes, la posición de la ventana y el
 dispositivo de audio. El siguiente inicio continúa con el mismo estado.</p>
-
-<h3 id="install-macos">2.3 En macOS</h3>
-
-<p>En macOS, ejecute el paquete de instalación de SIGNALIZER. Instala el complemento VST3 en <code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>, la Audio Unit (AU) en <code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>, la aplicación independiente en <code>/Applications/SIGNALIZER.app</code> y los manuales en <code>/Library/Application Support/SIGNALIZER/Manuals</code>.</p>
-
-<p>La aplicación independiente captura el audio del sistema mediante una entrada CoreAudio. Instale un controlador de bucle como BlackHole y dirija la salida del sistema hacia él. SIGNALIZER selecciona el controlador de bucle automáticamente.</p>
 
 <!--== 3 Main window =========================================================-->
 <h2 id="window">3. La ventana principal</h2>

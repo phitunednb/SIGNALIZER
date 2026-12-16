@@ -107,7 +107,7 @@
     <div class="meta">
       版本 1.0<br>
       2026 年 12 月<br>
-      VST3/AU 与独立版<br>
+      VST3 与独立版<br>
       翻译：FreeBuff
     </div>
   </div>
@@ -122,7 +122,6 @@
       <ol>
         <li><a href="#install-vst">作为 DAW 中的 VST3 插件</a></li>
         <li><a href="#install-standalone">作为独立应用</a></li>
-        <li><a href="#install-macos">在 macOS 上</a></li>
       </ol>
     </li>
     <li><a href="#window">主窗口</a></li>
@@ -204,12 +203,6 @@
 </ol>
 
 <p>独立应用会记住上次的设置、窗口位置和音频设备。下次启动时继续使用相同的状态。</p>
-
-<h3 id="install-macos">2.3 在 macOS 上</h3>
-
-<p>在 macOS 上，请运行 SIGNALIZER 安装包。它会将 VST3 插件安装到 <code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>，将 Audio Unit (AU) 安装到 <code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>，将独立应用安装到 <code>/Applications/SIGNALIZER.app</code>，并将用户手册安装到 <code>/Library/Application Support/SIGNALIZER/Manuals</code>。</p>
-
-<p>独立应用通过 CoreAudio 输入捕获系统音频。请安装 BlackHole 等 loopback 驱动，并将系统输出发送到该驱动。SIGNALIZER 会自动选择 loopback 驱动。</p>
 
 <!--== 3 Main window =========================================================-->
 <h2 id="window">3. 主窗口</h2>

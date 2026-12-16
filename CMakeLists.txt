@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# SIGNALIZER - open-source audio analyser (VST3 / AU / Standalone)
+# SIGNALIZER - open-source audio analyser (VST3 / Standalone)
 # Built with JUCE (GPLv3) and C++20.
 
 cmake_minimum_required (VERSION 3.22)
@@ -32,7 +32,6 @@ endif ()
 # Options
 #-------------------------------------------------------------------------------
 option (SIGNALIZER_BUILD_VST3        "Build the VST3 plugin"                              ON)
-option (SIGNALIZER_BUILD_AU          "Build the Audio Unit (macOS only)"                   ON)
 option (SIGNALIZER_BUILD_STANDALONE  "Build the standalone application"                   ON)
 option (SIGNALIZER_COPY_PLUGINS_AFTER_BUILD
         "Copy the built plugins into the system plugin folder (dev only)"                 OFF)
@@ -68,8 +67,8 @@ endif ()
 #-------------------------------------------------------------------------------
 # Plugin formats
 #
-# One target produces every selected format. AU is an Apple-only format, so it
-# is added only on macOS; VST3 and Standalone build on Windows, macOS and Linux.
+# One target produces every selected format. VST3 and Standalone build on
+# Windows and Linux.
 #-------------------------------------------------------------------------------
 set (SIGNALIZER_FORMATS "")
 
@@ -81,17 +80,9 @@ if (SIGNALIZER_BUILD_VST3)
     list (APPEND SIGNALIZER_FORMATS VST3)
 endif ()
 
-if (SIGNALIZER_BUILD_AU)
-    if (APPLE)
-        list (APPEND SIGNALIZER_FORMATS AU)
-    else ()
-        message (STATUS "SIGNALIZER: AU is a macOS format - skipped on this platform.")
-    endif ()
-endif ()
-
 if (NOT SIGNALIZER_FORMATS)
     message (FATAL_ERROR "SIGNALIZER: no plugin format selected. Enable at least one of "
-                         "SIGNALIZER_BUILD_VST3, SIGNALIZER_BUILD_AU, SIGNALIZER_BUILD_STANDALONE.")
+                         "SIGNALIZER_BUILD_VST3, SIGNALIZER_BUILD_STANDALONE.")
 endif ()
 
 message (STATUS "SIGNALIZER: building formats: ${SIGNALIZER_FORMATS}")
@@ -111,10 +102,7 @@ juce_add_plugin (SIGNALIZER
     IS_MIDI_EFFECT              FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS FALSE
     COPY_PLUGIN_AFTER_BUILD     ${SIGNALIZER_COPY_PLUGINS_AFTER_BUILD}
-    VST3_CATEGORIES             "Fx"
-    # The standalone app captures audio input (microphone permission on macOS).
-    MICROPHONE_PERMISSION_ENABLED TRUE
-    MICROPHONE_PERMISSION_TEXT    "SIGNALIZER analyses audio from the selected input." )
+    VST3_CATEGORIES             "Fx" )
 
 #-------------------------------------------------------------------------------
 # User interface assets (logo) as BinaryData
@@ -175,15 +163,6 @@ target_link_libraries (SIGNALIZER
 # Windows: WASAPI lives in Mmdevapi.dll, COM helpers in ole32.
 if (WIN32)
     target_link_libraries (SIGNALIZER PRIVATE mmdevapi ole32)
-endif ()
-
-# macOS: CoreAudio HAL device access for the system audio input.
-if (APPLE)
-    target_link_libraries (SIGNALIZER PRIVATE
-        "-framework AudioToolbox"
-        "-framework AudioUnit"
-        "-framework CoreAudio"
-        "-framework CoreFoundation")
 endif ()
 
 #-------------------------------------------------------------------------------

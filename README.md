@@ -1,8 +1,8 @@
 # SIGNALIZER
 
 SIGNALIZER is a free, open-source real-time audio spectrum analyser. It runs as a
-**VST3 plugin** (and **AU** on macOS) inside a DAW, and as a **standalone app** that analyses
-the sound your computer plays. SIGNALIZER only measures — it never changes the audio.
+**VST3 plugin** inside a DAW, and as a **standalone app** that analyses the sound your
+computer plays. SIGNALIZER only measures — it never changes the audio.
 
 ## Screenshot
 
@@ -13,7 +13,7 @@ the sound your computer plays. SIGNALIZER only measures — it never changes the
 
 ## Features
 
-### VST3 / AU plugin
+### VST3 plugin
 
 - Real-time FFT spectrum curve: FFT size 512 to 16384, eight window functions, 0 % to 93.75 %
   overlap.
@@ -35,22 +35,17 @@ the sound your computer plays. SIGNALIZER only measures — it never changes the
 
 - Analyses the sound your computer plays in real time, with the same engine and controls as
   the plugin.
-- **Windows:** captures system audio through WASAPI loopback. No extra driver is needed.
-- **macOS:** captures system audio through a CoreAudio input. Install a loopback driver such
-  as BlackHole and route the system output to it; SIGNALIZER selects the loopback driver
-  automatically.
+- Captures system audio on Windows through WASAPI loopback. No extra driver is needed.
 - The standalone app does not play audio back.
 - Remembers its last settings, window position and audio device between sessions.
 
 ## Installation
 
-Prebuilt packages for Windows are published on the [Releases](../../releases) page when
-available. macOS is not part of the release yet (see [macOS](#macos)). The manual steps
-below work with a release package or with the artefacts of a
+Prebuilt packages are published on the [Releases](../../releases) page when available. The
+manual steps below work with a release package or with the artefacts of a
 [build from source](#build-from-source).
 
-**System requirements:** 64-bit Windows (x64) or macOS 10.13 or later. For the plugin, use a
-DAW that supports VST3 (or AU on macOS).
+**System requirements:** 64-bit Windows (x64). For the plugin, use a DAW that supports VST3.
 
 ### Windows
 
@@ -79,64 +74,12 @@ installs:
 `build\SIGNALIZER_artefacts\Release\Standalone\SIGNALIZER.exe` and can be started directly
 without installation.
 
-### macOS
-
-> **Not published yet:** Releases are Windows only. The macOS app has not been started on a
-> real Mac yet. The separate `Build macOS` workflow (Actions > Build macOS > Run workflow)
-> builds `Signalizer-macOS.zip` and keeps it as a workflow artifact; it is not attached to
-> a release.
-
-**Installer:** The package can be built on a Mac with `./installer/macos/build_installer.sh`
-(see [Installers](#installers)). Run it and select the VST3 plugin, the Audio Unit (AU),
-the standalone app and/or the user manuals. It installs:
-
-- VST3 plugin: `/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3`
-- Audio Unit (AU): `/Library/Audio/Plug-Ins/Components/SIGNALIZER.component`
-- Standalone app: `/Applications/SIGNALIZER.app`
-- User manuals: `/Library/Application Support/SIGNALIZER/Manuals`
-
-**Manual installation of the VST3 plugin:**
-
-1. Quit your DAW.
-2. Copy the complete `SIGNALIZER.vst3` bundle to one of these folders:
-   - `/Library/Audio/Plug-Ins/VST3/` for all users (administrator rights required), or
-   - `~/Library/Audio/Plug-Ins/VST3/` for the current user only.
-3. Optional: copy `SIGNALIZER.component` to `/Library/Audio/Plug-Ins/Components/` or
-   `~/Library/Audio/Plug-Ins/Components/` to install the AU version.
-4. Start your DAW and rescan the plug-ins.
-
-**Start the standalone app:** Open `SIGNALIZER.app` (in `/Applications` or at
-`build/SIGNALIZER_artefacts/Release/Standalone/SIGNALIZER.app` after a build from source).
-To analyse the sound your Mac plays, install a loopback driver such as BlackHole and route
-the system output to it.
-
-> **Unsigned builds:** The macOS builds from source and from the `Build macOS` workflow are
-> not signed with an Apple Developer ID, so Gatekeeper blocks them on first use. Allow the
-> app under **System Settings > Privacy & Security** (click **Open Anyway**), or remove the
-> quarantine flag in Terminal:
->
-> ```bash
-> xattr -cr /Applications/SIGNALIZER.app
-> ```
->
-> For the VST3 and AU plug-ins, run the same command on the installed bundles, for example:
->
-> ```bash
-> sudo xattr -cr /Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3
-> sudo xattr -cr /Library/Audio/Plug-Ins/Components/SIGNALIZER.component
-> ```
->
-> Prefix `xattr` with `sudo` if macOS reports "Operation not permitted" (for example for
-> bundles installed in system folders). If you installed a plug-in in your user folder
-> (`~/Library/...`), use that path instead.
-
 ## Build from source
 
 ### Requirements
 
 - CMake 3.22 or newer.
-- A C++20 compiler: Visual Studio 2022 on Windows, Xcode or Clang on macOS, GCC 11+ or
-  Clang on Linux.
+- A C++20 compiler: Visual Studio 2022 on Windows, GCC 11+ or Clang on Linux.
 - Git. CMake downloads JUCE 8.0.9 automatically on the first configure. To use a local JUCE
   checkout instead, set `-DSIGNALIZER_JUCE_PATH=/path/to/JUCE`.
 
@@ -147,13 +90,6 @@ Run these commands in a Developer Command Prompt or any shell with CMake on `PAT
 ```bat
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release --target SIGNALIZER_Standalone SIGNALIZER_VST3
-```
-
-### macOS
-
-```bash
-cmake -S . -B build -G Xcode
-cmake --build build --config Release --target SIGNALIZER_All
 ```
 
 ### Linux (VST3 and Standalone only)
@@ -167,12 +103,11 @@ cmake --build build --config Release --target SIGNALIZER_Standalone SIGNALIZER_V
 
 The build writes its artefacts to `build/SIGNALIZER_artefacts/Release/`:
 
-- `Standalone/SIGNALIZER.exe` (or `Standalone/SIGNALIZER.app` on macOS)
+- `Standalone/SIGNALIZER.exe`
 - `Standalone/Manuals/*.pdf` on Windows: the user manuals, copied from `Manual/pdf` on
   every build of the standalone target. The app reads this folder before older copies in
   `%APPDATA%\SIGNALIZER\Manuals`.
 - `VST3/SIGNALIZER.vst3`
-- `AU/SIGNALIZER.component` on macOS
 - Tests: `build/SIGNALIZER_SelfTest_artefacts/Release/` and
   `build/SIGNALIZER_PathTest_artefacts/Release/`
 
@@ -181,7 +116,6 @@ The build writes its artefacts to `build/SIGNALIZER_artefacts/Release/`:
 | Option | Default | Meaning |
 | --- | --- | --- |
 | `SIGNALIZER_BUILD_VST3` | `ON` | Build the VST3 plugin |
-| `SIGNALIZER_BUILD_AU` | `ON` | Build the Audio Unit (macOS only) |
 | `SIGNALIZER_BUILD_STANDALONE` | `ON` | Build the standalone app |
 | `SIGNALIZER_COPY_PLUGINS_AFTER_BUILD` | `OFF` | Copy built plugins into the system plugin folder |
 | `SIGNALIZER_JUCE_PATH` | empty | Local JUCE checkout; empty downloads JUCE 8.0.9 |
@@ -213,10 +147,6 @@ Build the Release artefacts first.
 - **Windows (Inno Setup 6):** `ISCC.exe installer\windows\SIGNALIZER.iss` writes
   `dist\SIGNALIZER-<version>-win64.exe`. Use `/DAppVersion=...` or `/DBuildDir=...` to
   override the version or the artefact folder.
-- **macOS (Xcode command line tools):** `./installer/macos/build_installer.sh` writes
-  `dist/SIGNALIZER-<version>-macOS.pkg`. It needs macOS (`pkgbuild` and `productbuild`). Set
-  `CODESIGN_IDENTITY="Developer ID ..."` to sign the bundles and the package; without it the
-  bundles are signed ad hoc.
 
 ### User manual
 
@@ -237,7 +167,7 @@ To regenerate the figures after a UI change, configure with
 Source/               plugin processor, editor, DSP and GUI sources
 Tests/                DSP self-test, processBlock level test, manual screenshot tool
 Manual/               manual HTML sources, figures, PDFs and build script
-installer/            Windows installer script and macOS package builder
+installer/            Windows installer script
 CMakeLists.txt        build configuration (JUCE via CMake)
 LICENSE               GNU General Public License v3.0
 LOGO - SIGNALIZER.png logo used by the editor and the manual

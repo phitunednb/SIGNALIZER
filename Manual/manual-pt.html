@@ -107,7 +107,7 @@
     <div class="meta">
       Versão 1.0<br>
       Dezembro de 2026<br>
-      VST3/AU e aplicação autónoma<br>
+      VST3 e aplicação autónoma<br>
       Traduzido por FreeBuff
     </div>
   </div>
@@ -122,7 +122,6 @@
       <ol>
         <li><a href="#install-vst">Como plugin VST3 numa DAW</a></li>
         <li><a href="#install-standalone">Como aplicação autónoma</a></li>
-        <li><a href="#install-macos">No macOS</a></li>
       </ol>
     </li>
     <li><a href="#window">A janela principal</a></li>
@@ -209,12 +208,6 @@ por isso cada projeto mantém a sua própria configuração do analisador.</p>
 
 <p>A aplicação autónoma memoriza as últimas definições, a posição da janela e o dispositivo de
 áudio. O arranque seguinte continua com o mesmo estado.</p>
-
-<h3 id="install-macos">2.3 No macOS</h3>
-
-<p>No macOS, execute o pacote de instalação do SIGNALIZER. Instala o plugin VST3 em <code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>, a Audio Unit (AU) em <code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>, a aplicação autónoma em <code>/Applications/SIGNALIZER.app</code> e os manuais em <code>/Library/Application Support/SIGNALIZER/Manuals</code>.</p>
-
-<p>A aplicação autónoma captura o áudio do sistema através de uma entrada CoreAudio. Instale um controlador loopback como o BlackHole e encaminhe a saída do sistema para ele. O SIGNALIZER seleciona o controlador loopback automaticamente.</p>
 
 <!--== 3 Main window =========================================================-->
 <h2 id="window">3. A janela principal</h2>
