@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Builds SIGNALIZER for Windows and macOS in Release mode when a version tag
-# (for example v1.0 or v1.0.0) is pushed. The VST3 plugins and the standalone
-# apps are packed into Signalizer-Windows.zip and Signalizer-macOS.zip and
-# attached to the GitHub Release for that tag.
+# Builds SIGNALIZER for Windows in Release mode when a version tag
+# (for example v1.0 or v1.0.0) is pushed. The VST3 plugin and the standalone
+# app are packed into Signalizer-Windows.zip and attached to the GitHub Release
+# for that tag. The macOS build lives in build_macos.yml and is not part of the
+# release.
 
 name: Release
 
@@ -18,21 +19,9 @@ permissions:
 
 jobs:
   build:
-    name: Build (${{ matrix.name }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          # Visual Studio 2022 is installed on windows-2022; windows-latest moved to Visual Studio 2026.
-          - os: windows-2022
-            name: Windows
-            archive: Signalizer-Windows.zip
-          # GitHub's arm64 macOS runners (macos-latest) are capacity constrained and
-          # often cancel queued jobs. The Intel runner still builds the universal binary.
-          - os: macos-15-intel
-            name: macOS
-            archive: Signalizer-macOS.zip
+    name: Build (Windows)
+    # Visual Studio 2022 is installed on windows-2022; windows-latest moved to Visual Studio 2026.
+    runs-on: windows-2022
 
     steps:
       - name: Check out repository
@@ -59,34 +48,16 @@ jobs:
               ;;
           esac
 
-      - name: Configure (Windows)
-        if: runner.os == 'Windows'
+      - name: Configure
         # JUCE 8.0.9 is downloaded by CMake FetchContent; no local path is needed.
         # Static C runtime: the binaries in the ZIP run without the VC++ redistributable.
         run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
 
-      - name: Build (Windows)
-        if: runner.os == 'Windows'
+      - name: Build
         run: cmake --build build --config Release --target SIGNALIZER_Standalone SIGNALIZER_VST3
 
-      - name: Configure (macOS)
-        if: runner.os == 'macOS'
-        # JUCE 8.0.9 is downloaded by CMake FetchContent; no local path is needed.
-        # Universal binary for Intel and Apple Silicon Macs.
-        run: cmake -S . -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"
-
-      - name: Build (macOS)
-        if: runner.os == 'macOS'
-        # Only the formats that are shipped; the AU build is not part of the ZIP.
-        run: |
-          cmake --build build --config Release --target SIGNALIZER_Standalone
-          cmake --build build --config Release --target SIGNALIZER_VST3
-
-      - name: Package (Windows)
-        if: runner.os == 'Windows'
+      - name: Package
         shell: pwsh
-        env:
-          ARCHIVE: ${{ matrix.archive }}
         run: |
           $ErrorActionPreference = 'Stop'
           $artefacts = 'build/SIGNALIZER_artefacts/Release'
@@ -94,28 +65,13 @@ jobs:
           New-Item -ItemType Directory -Force -Path $stage | Out-Null
           Copy-Item "$artefacts/VST3/SIGNALIZER.vst3" "$stage/SIGNALIZER.vst3" -Recurse
           Copy-Item "$artefacts/Standalone/SIGNALIZER.exe" "$stage/SIGNALIZER.exe"
-          Compress-Archive -Path "$stage/*" -DestinationPath "dist/$env:ARCHIVE" -Force
-
-      - name: Package (macOS)
-        if: runner.os == 'macOS'
-        env:
-          ARCHIVE: ${{ matrix.archive }}
-        # The bundles are ad-hoc signed. Add Developer ID signing and notarization
-        # here when certificates and secrets are available.
-        run: |
-          set -euo pipefail
-          artefacts="build/SIGNALIZER_artefacts/Release"
-          stage="dist/Signalizer-macOS"
-          mkdir -p "$stage"
-          cp -R "$artefacts/VST3/SIGNALIZER.vst3" "$stage/SIGNALIZER.vst3"
-          cp -R "$artefacts/Standalone/SIGNALIZER.app" "$stage/SIGNALIZER.app"
-          ditto -c -k --sequesterRsrc "$stage" "dist/$ARCHIVE"
+          Compress-Archive -Path "$stage/*" -DestinationPath "dist/Signalizer-Windows.zip" -Force
 
       - name: Upload archive
         uses: actions/upload-artifact@v4
         with:
-          name: Signalizer-${{ matrix.name }}
-          path: dist/${{ matrix.archive }}
+          name: Signalizer-Windows
+          path: dist/Signalizer-Windows.zip
           if-no-files-found: error
 
   release:
@@ -126,13 +82,13 @@ jobs:
       contents: write
 
     steps:
-      - name: Download archives
+      - name: Download archive
         uses: actions/download-artifact@v4
         with:
+          name: Signalizer-Windows
           path: dist
-          merge-multiple: true
 
-      - name: Attach archives to release
+      - name: Attach archive to release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}

@@ -44,14 +44,19 @@ the sound your computer plays. SIGNALIZER only measures — it never changes the
 
 ## Installation
 
-Prebuilt packages are published on the [Releases](../../releases) page when available. The
-manual steps below work with a release package or with the artefacts of a
+Prebuilt packages for Windows are published on the [Releases](../../releases) page when
+available. macOS is not part of the release yet (see [macOS](#macos)). The manual steps
+below work with a release package or with the artefacts of a
 [build from source](#build-from-source).
 
 **System requirements:** 64-bit Windows (x64) or macOS 10.13 or later. For the plugin, use a
 DAW that supports VST3 (or AU on macOS).
 
 ### Windows
+
+**Release package:** `Signalizer-Windows.zip` contains the VST3 plugin (`SIGNALIZER.vst3`)
+and the standalone app (`SIGNALIZER.exe`). Extract the ZIP and follow the manual steps
+below.
 
 **Installer:** If `SIGNALIZER-<version>-win64.exe` is attached to the Releases page, run it
 and select the VST3 plugin, the standalone app, or both. It creates a Start Menu entry and
@@ -76,10 +81,14 @@ without installation.
 
 ### macOS
 
-**Installer:** If `SIGNALIZER-<version>-macOS.pkg` is attached to the Releases page, run it
-and select the VST3 plugin, the Audio Unit (AU), the standalone app and/or the user manuals.
-The package can be created on a Mac with `./installer/macos/build_installer.sh` (see
-[Installers](#installers)). It installs:
+> **Not published yet:** Releases are Windows only. The macOS app has not been started on a
+> real Mac yet. The separate `Build macOS` workflow (Actions > Build macOS > Run workflow)
+> builds `Signalizer-macOS.zip` and keeps it as a workflow artifact; it is not attached to
+> a release.
+
+**Installer:** The package can be built on a Mac with `./installer/macos/build_installer.sh`
+(see [Installers](#installers)). Run it and select the VST3 plugin, the Audio Unit (AU),
+the standalone app and/or the user manuals. It installs:
 
 - VST3 plugin: `/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3`
 - Audio Unit (AU): `/Library/Audio/Plug-Ins/Components/SIGNALIZER.component`
@@ -101,9 +110,9 @@ The package can be created on a Mac with `./installer/macos/build_installer.sh` 
 To analyse the sound your Mac plays, install a loopback driver such as BlackHole and route
 the system output to it.
 
-> **Unsigned builds:** The macOS builds from the Releases page and from source are not
-> signed with an Apple Developer ID, so Gatekeeper blocks them on first use. Allow the app
-> under **System Settings > Privacy & Security** (click **Open Anyway**), or remove the
+> **Unsigned builds:** The macOS builds from source and from the `Build macOS` workflow are
+> not signed with an Apple Developer ID, so Gatekeeper blocks them on first use. Allow the
+> app under **System Settings > Privacy & Security** (click **Open Anyway**), or remove the
 > quarantine flag in Terminal:
 >
 > ```bash

@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Builds SIGNALIZER for macOS as a universal binary and keeps the ZIP as a
+# workflow artifact. macOS is not part of the release yet, so this workflow only
+# runs when started by hand: Actions > Build macOS > Run workflow. The release
+# workflow in release.yml builds Windows only.
+
+name: Build macOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (macOS)
+    runs-on: macos-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Configure
+        # JUCE 8.0.9 is downloaded by CMake FetchContent; no local path is needed.
+        # Universal binary for Intel and Apple Silicon Macs.
+        run: cmake -S . -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"
+
+      - name: Build
+        # Only the formats that are shipped; the AU build is not part of the ZIP.
+        run: |
+          cmake --build build --config Release --target SIGNALIZER_Standalone
+          cmake --build build --config Release --target SIGNALIZER_VST3
+
+      - name: Package
+        # The bundles are ad-hoc signed. Add Developer ID signing and notarization
+        # here when certificates and secrets are available.
+        run: |
+          set -euo pipefail
+          artefacts="build/SIGNALIZER_artefacts/Release"
+          stage="dist/Signalizer-macOS"
+          mkdir -p "$stage"
+          cp -R "$artefacts/VST3/SIGNALIZER.vst3" "$stage/SIGNALIZER.vst3"
+          cp -R "$artefacts/Standalone/SIGNALIZER.app" "$stage/SIGNALIZER.app"
+          ditto -c -k --sequesterRsrc "$stage" "dist/Signalizer-macOS.zip"
+
+      - name: Upload archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: Signalizer-macOS
+          path: dist/Signalizer-macOS.zip
+          if-no-files-found: error
