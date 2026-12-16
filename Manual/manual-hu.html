@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>SIGNALIZER – Felhasználói kézikönyv</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    /* Latin, Latin Extended, Cyrillic, Greek, Devanagari, CJK and Hangul. */
+    font-family: "Segoe UI", "Nirmala UI", "Microsoft YaHei", "Yu Gothic UI",
+                 "Malgun Gothic", "Arial", Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #1c1c1c;
+  }
+
+  h1 { font-size: 20pt; margin: 0 0 10pt 0; letter-spacing: 0.2pt; }
+  h2 {
+    font-size: 15pt; margin: 22pt 0 8pt 0; color: #2e6f8e;
+    border-bottom: 1.2pt solid #cfd8dd; padding-bottom: 3pt;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11.5pt; margin: 14pt 0 5pt 0; page-break-after: avoid; }
+  p { margin: 0 0 8pt 0; }
+  ul, ol { margin: 0 0 9pt 0; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt 0; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 0.6pt solid #d8dde0; }
+  th { background: #eef3f5; color: #20495c; font-weight: 600; }
+  td.k { width: 34%; font-weight: 600; }
+
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f2f4f5; padding: 0 2pt; }
+
+  figure { margin: 8pt 0 14pt 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 0.6pt solid #b9c3c8; display: block; }
+  figcaption { font-size: 8.8pt; color: #5a6a72; margin-top: 4pt; }
+
+  .page-break { page-break-after: always; }
+
+  /*== Cover ================================================================*/
+  .cover { height: 252mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  .logo-plate {
+    background: #a6a6a6;
+    padding: 12mm 10mm;
+    border-radius: 3mm;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-plate img { width: 140mm; display: block; }
+
+  .cover-title { margin-top: 26mm; text-align: center; }
+  .cover-title .name { font-size: 30pt; letter-spacing: 6pt; font-weight: 600; color: #1c1c1c; }
+  .cover-title .sub { font-size: 15pt; color: #2e6f8e; margin-top: 6pt; letter-spacing: 0.6pt; }
+  .cover-title .meta { font-size: 10pt; color: #6a777d; margin-top: 18pt; line-height: 1.7; }
+
+  /*== Contents =============================================================*/
+  .toc h2 { margin-top: 0; }
+  .toc ol { list-style: none; padding-left: 0; counter-reset: item; }
+  .toc > ol > li { counter-increment: item; margin: 0 0 7pt 0; font-size: 11pt; }
+  .toc > ol > li::before { content: counter(item) ".  "; color: #2e6f8e; font-weight: 600; }
+  .toc ol ol { margin: 4pt 0 0 14pt; }
+  .toc ol ol li { font-size: 9.8pt; color: #40525a; margin-bottom: 2pt; }
+  .toc a { color: inherit; text-decoration: none; }
+
+  .note {
+    background: #eef3f5; border-left: 2.5pt solid #2e6f8e;
+    padding: 7pt 10pt; margin: 8pt 0 12pt 0; font-size: 9.8pt;
+  }
+  .note strong { color: #20495c; }
+
+  /* Right to left languages: Arabic and Hebrew set dir="rtl" on the html element. */
+  html[dir="rtl"] body, html[dir="rtl"] td, html[dir="rtl"] th { text-align: right; }
+  html[dir="rtl"] ul, html[dir="rtl"] ol { padding-left: 0; padding-right: 16pt; }
+  html[dir="rtl"] .note { border-left: none; border-right: 2.5pt solid #2e6f8e; }
+
+  .colophon {
+    margin-top: 20mm;
+    padding-top: 6mm;
+    border-top: 0.6pt solid #d8dde0;
+    text-align: center;
+    color: #7c858a;
+    font-size: 9.5pt;
+    line-height: 1.6;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<!--== Cover =================================================================-->
+<div class="cover page-break">
+  <div class="logo-plate">
+    <img src="../LOGO - SIGNALIZER.png" alt="SIGNALIZER logo">
+  </div>
+
+  <div class="cover-title">
+    <div class="name">SIGNALIZER</div>
+    <div class="sub">Felhasználói kézikönyv</div>
+    <div class="meta">
+      1.0 verzió<br>
+      2026. december<br>
+      VST3/AU és önálló alkalmazás<br>
+      Fordította: FreeBuff
+    </div>
+  </div>
+</div>
+
+<!--== Contents ==============================================================-->
+<div class="toc page-break">
+  <h2>Tartalom</h2>
+  <ol>
+    <li><a href="#intro">Mit tud a SIGNALIZER</a></li>
+    <li><a href="#install">Telepítés és megnyitás</a>
+      <ol>
+        <li><a href="#install-vst">VST3 pluginként egy DAW-ban</a></li>
+        <li><a href="#install-standalone">Önálló alkalmazásként</a></li>
+        <li><a href="#install-macos">macOS rendszeren</a></li>
+      </ol>
+    </li>
+    <li><a href="#window">A főablak</a></li>
+    <li><a href="#header">A fejléc vezérlői</a>
+      <ol>
+        <li><a href="#channel">L/R – az elemzett csatorna</a></li>
+        <li><a href="#bitdepth">16 BIT / 24 BIT – a szinttartomány</a></li>
+        <li><a href="#freeze">A fagyasztás gomb</a></li>
+        <li><a href="#average">AVERAGE – milyen gyorsan mozog a görbe</a></li>
+        <li><a href="#spectrum">SPECTRUM – N, 1/3 és 1/1</a></li>
+        <li><a href="#compare">COMPARE 1 2 3 – tárolt görbék</a></li>
+        <li><a href="#settings-button">SETTINGS</a></li>
+      </ol>
+    </li>
+    <li><a href="#reading">A kijelző olvasása</a></li>
+    <li><a href="#zoom">Nagyítás és görgetés</a></li>
+    <li><a href="#octave">Az oktávkijelzés</a></li>
+    <li><a href="#target">A célgörbe</a></li>
+    <li><a href="#settings">A beállítások panel</a>
+      <ol>
+        <li><a href="#settings-analysis">ANALYSIS</a></li>
+        <li><a href="#settings-display">DISPLAY</a></li>
+        <li><a href="#settings-tuning">TUNING &amp; READOUT</a></li>
+        <li><a href="#settings-colours">COMPARE COLOURS</a></li>
+        <li><a href="#settings-target">TARGET CURVE</a></li>
+      </ol>
+    </li>
+    <li><a href="#mouse">Egér-referencia</a></li>
+    <li><a href="#problems">Ha valami nem működik</a></li>
+    <li><a href="#technical">Műszaki megjegyzések</a></li>
+  </ol>
+</div>
+
+<!--== 1 Introduction ========================================================-->
+<h2 id="intro">1. Mit tud a SIGNALIZER</h2>
+
+<p>A SIGNALIZER hangspektrum-elemző. Egy jel frekvenciatartalmát méri, és görbeként vagy
+oktávsávokként jeleníti meg. A kijelző valós időben követi a jelet.</p>
+
+<p>A SIGNALIZERT kétféleképpen használhatja:</p>
+
+<ul>
+  <li><strong>VST3 pluginként</strong> egy DAW-ban. Az insert helyén átmenő hangot elemzi.</li>
+  <li><strong>Önálló alkalmazásként</strong>. A számítógép által lejátszott hangot elemzi.
+      Az alkalmazás nem játszik le hangot.</li>
+</ul>
+
+<div class="note">
+  <strong>A hang soha nem változik.</strong> A SIGNALIZER csak mér. Nem módosítja a rajta
+  áthaladó jelet. A Display Gain, a célgörbe és a kijelzés összes színe csak a képet
+  mozgatja.
+</div>
+
+<p>Mindkét változat ugyanúgy néz ki, és ugyanazokat a funkciókat kínálja. A plugin egy
+sávra vagy a master busra készült. Az önálló alkalmazás gyors ellenőrzésre való a
+számítógép bármely hangján, DAW nélkül.</p>
+
+<!--== 2 Installing ==========================================================-->
+<h2 id="install">2. Telepítés és megnyitás</h2>
+
+<h3 id="install-vst">2.1 VST3 pluginként egy DAW-ban</h3>
+
+<ol>
+  <li>Futtassa a SIGNALIZER telepítőjét.</li>
+  <li>A telepítő ide másolja a plugint:
+      <code>C:\Program Files\Common Files\VST3\SIGNALIZER.vst3</code>.</li>
+  <li>Nyissa meg a DAW-t. Cubase-ben nyissa meg a <em>Studio &gt; VST Plug-in Manager</em>
+      menüpontot, és indítson újrakeresést, ha a SIGNALIZER még nem szerepel a listán.</li>
+  <li>Helyezze a SIGNALIZERT egy sávra vagy a master busra.</li>
+</ol>
+
+<p>Nyissa meg a plugin ablakát az elemző megtekintéséhez. A SIGNALIZER a beállításait a
+projektben tárolja, így minden projekt megtartja a saját elemzőbeállításait.</p>
+
+<h3 id="install-standalone">2.2 Önálló alkalmazásként</h3>
+
+<ol>
+  <li>Futtassa a SIGNALIZER telepítőjét, és válassza az önálló alkalmazás összetevőt.</li>
+  <li>Indítsa el a <code>SIGNALIZER.exe</code> fájlt a Start menüből vagy a
+      <code>C:\Program Files\SIGNALIZER</code> mappából.</li>
+  <li>Játsszon le bármilyen hangot a számítógépen. Az elemző megjeleníti.</li>
+</ol>
+
+<p>Az önálló alkalmazás megjegyzi az utolsó beállításait, az ablak helyzetét és a
+hangeszközét. A következő indítás ugyanazzal az állapottal folytatódik.</p>
+
+<h3 id="install-macos">2.3 macOS rendszeren</h3>
+
+<p>macOS rendszeren futtassa a SIGNALIZER telepítőcsomagját. Az a VST3 bővítményt a <code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>, az Audio Unit (AU) t a <code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>, az önálló alkalmazást a <code>/Applications/SIGNALIZER.app</code> és a kézikönyveket a <code>/Library/Application Support/SIGNALIZER/Manuals</code> helyre telepíti.</p>
+
+<p>Az önálló alkalmazás a CoreAudio bemenetén keresztül rögzíti a rendszer hangját. Telepítsen egy hurok (loopback) illesztőprogramot, például a BlackHole-t, és irányítsa rá a rendszer kimenetét. A SIGNALIZER automatikusan kiválasztja a hurok illesztőprogramot.</p>
+
+<!--== 3 Main window =========================================================-->
+<h2 id="window">3. A főablak</h2>
+
+<figure>
+  <img src="images/01-main-window.png" alt="A SIGNALIZER főablaka">
+  <figcaption>1. ábra: A főablak élő FFT-görbével. Felül a fejléc, alatta az elemzőmező,
+  jobbra és alul a nagyító sávok.</figcaption>
+</figure>
+
+<p>Az ablak három részből áll:</p>
+
+<ul>
+  <li><strong>Fejléc</strong> (felül). Az elemzés és a kijelzés összes vezérlője.</li>
+  <li><strong>Elemzőmező</strong> (középen). A frekvenciarács, a görbe vagy a sávok,
+      a célvonal és az egérkijelzés.</li>
+  <li><strong>Nagyító sávok</strong> (jobbra és alul). A két tengely látható részét
+      mozgatják és nagyítják.</li>
+</ul>
+
+<p>Az ablak átméretezhető. Húzza a szélét vagy a sarkát. A legkisebb méret 1064 x 520 pixel.</p>
+
+<p>A frekvenciatengely 10 Hz-től 25 kHz-ig tart, logaritmikus skálán. A szinttengely felül
+a 0 dB-től a kiválasztott tartományig fut, 96 dB-ig vagy 144 dB-ig. A szinttengely feliratai
+10 dB-es lépésekben követik egymást. Vékony vonalak jelölnek 2 dB-enként.</p>
+
+<!--== 4 Header ==============================================================-->
+<h2 id="header">4. A fejléc vezérlői</h2>
+
+<figure>
+  <img src="images/02-header.png" alt="A SIGNALIZER fejléce">
+  <figcaption>2. ábra: A fejléc. Balról jobbra: logó, AVERAGE, SPECTRUM, COMPARE, L/R,
+  SETTINGS, fagyasztás és bitmélység.</figcaption>
+</figure>
+
+<h3 id="channel">4.1 L/R – az elemzett csatorna</h3>
+
+<p>A gomb felirata <strong>L/R</strong>, <strong>L</strong> vagy <strong>R</strong>. Egy
+kattintás a következő módra vált:</p>
+
+<table>
+  <tr><th>Felirat</th><th>Mit elemez</th></tr>
+  <tr><td class="k">L/R</td><td>Mindkét csatorna monó összege: (L + R) / 2.</td></tr>
+  <tr><td class="k">L</td><td>Csak a bal csatorna.</td></tr>
+  <tr><td class="k">R</td><td>Csak a jobb csatorna.</td></tr>
+</table>
+
+<h3 id="bitdepth">4.2 16 BIT / 24 BIT – a szinttartomány</h3>
+
+<p>A gomb a kijelző szinttartományát váltja. Egy kattintás a két tartomány között vált:</p>
+
+<table>
+  <tr><th>Felirat</th><th>Szinttartomány</th></tr>
+  <tr><td class="k">16 BIT</td><td>96 dB a 0 dB alatt. A 16 bites hang szokásos tartománya.</td></tr>
+  <tr><td class="k">24 BIT</td><td>144 dB a 0 dB alatt. A 24 bites hang szokásos tartománya.</td></tr>
+</table>
+
+<p>Új tartomány esetén mindig a teljes szintkép látszik. Ugyanez a beállítás a beállítások
+panel DISPLAY szakaszában is megtalálható.</p>
+
+<h3 id="freeze">4.3 A fagyasztás gomb</h3>
+
+<p>A hópehely ikonú gomb leállítja a kijelzést. Az utolsó képkocka a képernyőn marad, és
+változtatás nélkül megvizsgálható. A háttérben futó elemzés tovább dolgozik. Egy újabb
+kattintás újraindítja az élő kijelzést.</p>
+
+<h3 id="average">4.4 AVERAGE – milyen gyorsan mozog a görbe</h3>
+
+<p>Az AVERAGE időben simítja a görbét. A tekerőgomb az időt ezredmásodpercben állítja be,
+0 és 10000 ms között. 0 ms esetén a görbe minden képkockát követ. Nagyobb érték
+nyugodtabbá és könnyebben olvashatóvá teszi a görbét.</p>
+
+<p>A tekerőgomb alatti kis mező a jelenlegi értéket mutatja. Kattintson duplán a mezőre, és
+írjon be egy számot.</p>
+
+<p>A tekerőgombtól jobbra lévő legördülő menü az egységet választja:</p>
+
+<ul>
+  <li><strong>ms</strong>: rögzített idő ezredmásodpercben.</li>
+  <li><strong>1/128 ... 8/1</strong>: kottaérték. Az idő ekkor a DAW tempóját követi.
+      Ha a DAW nem ad tempót, az alkalmazás a saját tempóját használja.</li>
+</ul>
+
+<h3 id="spectrum">4.5 SPECTRUM – N, 1/3 és 1/1</h3>
+
+<p>A három gomb azt választja ki, mit mutat az elemzőmező:</p>
+
+<table>
+  <tr><th>Gomb</th><th>Kijelzés</th></tr>
+  <tr><td class="k">N</td><td>A normál FFT-görbe. Egy érték minden frekvenciasávhoz.</td></tr>
+  <tr><td class="k">1/3</td><td>Harmadoktávos sávok, 10 Hz-től 25 kHz-ig.</td></tr>
+  <tr><td class="k">1/1</td><td>Teljes oktávos sávok, 10 Hz-től 25 kHz-ig.</td></tr>
+</table>
+
+<p>Mindhárom mód ugyanazt a szinttengelyt, ugyanazt a meredekséget és ugyanazt a helyzetet
+használja a frekvenciatengelyen. Új beállítás nélkül válthat közöttük.</p>
+
+<h3 id="compare">4.6 COMPARE 1 2 3 – tárolt görbék</h3>
+
+<p>A három gomb görbéket tárol, így két jelet vagy két pillanatot hasonlíthat össze.</p>
+
+<table>
+  <tr><th>Művelet</th><th>Eredmény</th></tr>
+  <tr><td class="k">Kattintás egy üres gombra</td><td>Az aktuális görbe tárolódik. A gomb a
+      saját színében mutatja a görbét, és a görbe megjelenik a kijelzőn.</td></tr>
+  <tr><td class="k">Kattintás egy teli gombra</td><td>A tárolt görbe megjelenik vagy
+      elrejtődik.</td></tr>
+  <tr><td class="k">Jobb kattintás vagy kb. 0,7 s nyomva tartás</td><td>A hely kiürül.</td></tr>
+</table>
+
+<p>A teli gombon lévő kis pont azt jelenti, hogy a görbe tárolva van, de rejtve. A három
+görbe színét a beállítások panelen állíthatja be.</p>
+
+<h3 id="settings-button">4.7 SETTINGS</h3>
+
+<p>A SETTINGS gomb kinyitja és bezárja a beállítások panelt. A panel külön ablak a bővítmény ablaka fölött. Húzza a panel címsorát, hogy az ablakot bárhová áthelyezze az asztalon. Minden vezérlőt a 9. fejezet ír le. A panel jobb alsó sarkában lévő MANUAL gomb nyitja meg ezt a kézikönyvet, a fölötte lévő MANUAL LANGUAGE legördülő menü pedig a kézikönyv nyelvét állítja be.</p>
+
+<!--== 5 Reading =============================================================-->
+<h2 id="reading">5. A kijelző olvasása</h2>
+
+<p>A rács segít az értékek leolvasásában:</p>
+
+<ul>
+  <li><strong>Frekvenciavonalak</strong>: vékony fehér vonalak felirattal 10, 20, 50, 100,
+      200, 500 Hz-nél és így tovább 25 kHz-ig.</li>
+  <li><strong>Szintvonalak</strong>: vékony fehér vonalak 2 dB-enként. Minden tizedik vonalon
+      felirat van, például 0 dB, -10, -20 és így tovább.</li>
+  <li><strong>Görbe</strong>: a mért szint frekvenciánként, dB-ben a teljes skála alatt
+      (dBFS).</li>
+</ul>
+
+<p>Vigye az egeret az elemzőmező fölé, és kijelzést kap. Három érték jelenik meg a mutató
+mellett:</p>
+
+<ul>
+  <li>a frekvencia Hz-ben,</li>
+  <li>a szint dB-ben,</li>
+  <li>az adott frekvencia zenei hangja.</li>
+</ul>
+
+<p>A kijelzés követi a Display Gain-t, így ugyanazt a szintet mutatja, mint a rajzolt görbe.
+A hang a referencia-hangmagasságot (A4) és a beállításokban megadott hangjelölést követi.
+A kijelzést a TUNING &amp; READOUT alatt kapcsolhatja ki.</p>
+
+<!--== 6 Zoom ================================================================-->
+<h2 id="zoom">6. Nagyítás és görgetés</h2>
+
+<figure>
+  <img src="images/07-scrollbars.png" alt="Mindkét tengely nagyító sávja">
+  <figcaption>3. ábra: A nagyító sávok. Balra: a frekvenciasáv a - és + gombbal. Jobbra:
+  a szintsáv a + és - gombbal.</figcaption>
+</figure>
+
+<p>Mindkét tengely nagyítható és mozgatható. A nagyító sávok mutatják, hogy a tengely melyik
+része látható.</p>
+
+<table>
+  <tr><th>Művelet</th><th>Eredmény</th></tr>
+  <tr><td class="k">Egérgörgő</td><td>A frekvenciatengelyt nagyítja a mutató körül.</td></tr>
+  <tr><td class="k">Shift + egérgörgő</td><td>A szinttengelyt nagyítja a mutató körül.</td></tr>
+  <tr><td class="k">Húzás az egérrel</td><td>A frekvenciaképet mozgatja.</td></tr>
+  <tr><td class="k">Shift + húzás</td><td>A szintképet mozgatja.</td></tr>
+  <tr><td class="k">Egy nagyító sáv húzása</td><td>Az adott tengely képét mozgatja.</td></tr>
+  <tr><td class="k">+ / - gombok</td><td>Nagyít és kicsinyít az adott tengelyen.</td></tr>
+</table>
+
+<p>A nagyítás a kijelző határain belül marad: 10 Hz-től 25 kHz-ig és a kiválasztott
+szinttartományon belül.</p>
+
+<!--== 7 Octave ==============================================================-->
+<h2 id="octave">7. Az oktávkijelzés</h2>
+
+<figure>
+  <img src="images/04-third-octave.png" alt="Harmadoktávos sávok">
+  <figcaption>4. ábra: Az 1/3 oktávos kijelzés. Minden sáv a saját frekvenciasávján belüli
+  legmagasabb szintet mutatja.</figcaption>
+</figure>
+
+<p>Az 1/3 és 1/1 módban a kijelző görbe helyett sávokat mutat. Minden sáv egy frekvenciasávot
+jelöl, és a saját szintjénél kezdődik. A sáv a frekvenciasávján belüli legmagasabb pontig
+tart, így a normál görbe csúcsain ül, és nem ugrál a szomszédos binek között.</p>
+
+<p>A sávok ugyanazt a szinttengelyt, ugyanazt a meredekséget és ugyanazt a Display Gain-t
+használják, mint a görbe. A harmadoktávos sávok a szabványos frekvenciákat használják
+10 Hz-től 25 kHz-ig. A teljes oktávos sávok a szabványos oktávközépeket.</p>
+
+<p>A sávok kitöltését és körvonalát a beállítások panel DISPLAY szakaszában állíthatja be.</p>
+
+<!--== 8 Target ==============================================================-->
+<h2 id="target">8. A célgörbe</h2>
+
+<figure>
+  <img src="images/06-target-line.png" alt="Célvonal a spektrum fölött">
+  <figcaption>5. ábra: A narancssárga célvonal -4,5 dB/oktáv meredekséggel és -18 dB
+  pozícióval.</figcaption>
+</figure>
+
+<p>A célgörbe egyenes vezérvonal a teljes spektrum fölött. Segít megítélni egy jel alakját.
+A vonal a logaritmikus frekvenciatengelyt követi, így a dB/oktáv meredekség egyenes
+vonalként jelenik meg.</p>
+
+<p>A beállítások panelen három dolgot állíthat be: be vagy ki, a meredekség és a pozíció.
+Nyolc gomb egy kattintással adja a szokásos meredekségeket. A szín szabadon választható.</p>
+
+<div class="note">
+  <strong>A célgörbe csak vezérvonal.</strong> Nem változtatja a hangot, és nem változtatja
+  a mérést.
+</div>
+
+<!--== 9 Settings ============================================================-->
+<h2 id="settings">9. A beállítások panel</h2>
+
+<figure>
+  <img src="images/03-settings-panel.png" alt="A beállítások panel">
+  <figcaption>6. ábra: A beállítások panel. Balra az ANALYSIS és a DISPLAY, jobbra a
+  TUNING &amp; READOUT, a COMPARE COLOURS és a TARGET CURVE.</figcaption>
+</figure>
+
+<p>Kattintson a fejléc SETTINGS gombjára a panel megnyitásához, és a jobb felső X-re a bezárásához. Húzza a panel címsorát, hogy az ablakot bárhová áthelyezze az asztalon. Minden vezérlő a projekttel vagy az önálló alkalmazással együtt tárolódik.</p>
+
+<p>A panel jobb alsó sarkában lévő <strong>MANUAL</strong> gomb ezt a kézikönyvet nyitja meg
+PDF-fájlként. A fájl abban a programban nyílik meg, amelyet a számítógép a PDF-fájlokhoz
+használ.</p>
+
+<p>A gomb fölötti <strong>MANUAL LANGUAGE</strong> legördülő menü 30 nyelv közül választ.
+A gomb ezután a választott nyelven nyitja meg a kézikönyvet. Ha egy nyelv kézikönyve nincs
+telepítve, a SIGNALIZER az angol kézikönyvet nyitja meg.</p>
+
+<h3 id="settings-analysis">9.1 ANALYSIS</h3>
+
+<table>
+  <tr><th>Vezérlő</th><th>Jelentés</th></tr>
+  <tr><td class="k">FFT Size</td><td>Az elemzési blokk hossza: 512, 1024, 2048, 4096,
+      8192 vagy 16384 minta. A nagy blokk finom frekvenciafelbontást és lassabb kijelzést ad.
+      Az alapérték 8192.</td></tr>
+  <tr><td class="k">FFT Overlap</td><td>Milyen gyakran elemez új blokkot: 0 % (1x),
+      50 % (2x), 75 % (4x), 87,5 % (8x) vagy 93,75 % (16x). Több átfedés gyorsabb és simább
+      kijelzést ad. Az alapérték 75 %.</td></tr>
+  <tr><td class="k">Window Type</td><td>Az elemzés ablakfüggvénye: Rectangular, Hamming,
+      Hann, Blackman, Lanczos, Bartlett, Gauss vagy Kaiser. Az ablak formálja a csúcsokat és
+      a köztük lévő zajt. Az alapérték Hann.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>A teljes kijelzést dönti -18 és +18 dB/oktáv között
+      1 kHz körül. Ez kijelzési meredekség, amely megkönnyíti az egyensúly leolvasását. Az
+      alapérték 0 dB.</td></tr>
+</table>
+
+<h3 id="settings-display">9.2 DISPLAY</h3>
+
+<table>
+  <tr><th>Vezérlő</th><th>Jelentés</th></tr>
+  <tr><td class="k">dB Range</td><td>A tengely szinttartománya, 30 és 144 dB között a 0 dB
+      alatt. A 16 BIT (96 dB) és a 24 BIT (144 dB) gomb a két szokásos értéket állítja
+      be.</td></tr>
+  <tr><td class="k">Display Gain</td><td>A rajzolt görbét és a sávokat mozgatja -24 és
+      +24 dB között. Használja arra, hogy egy halk jelet a mező közepére hozzon. A hang és a
+      mért értékek változatlanok maradnak.</td></tr>
+  <tr><td class="k">FFT Fill</td><td>Kitölti az FFT-görbe alatti területet.</td></tr>
+  <tr><td class="k">Fill Opacity</td><td>Az FFT-kitöltés erőssége, 0 és 100 % között.</td></tr>
+  <tr><td class="k">Octave Fill</td><td>Kitölti az oktávsávokat.</td></tr>
+  <tr><td class="k">Octave Opacity</td><td>A sávkitöltés erőssége, 0 és 100 % között.</td></tr>
+  <tr><td class="k">Outline (px)</td><td>A görbe és a sávkörvonalak vonalvastagsága, 0,5 és
+      2,0 pixel között. Az alapérték 1,0.</td></tr>
+</table>
+
+<h3 id="settings-tuning">9.3 TUNING &amp; READOUT</h3>
+
+<table>
+  <tr><th>Vezérlő</th><th>Jelentés</th></tr>
+  <tr><td class="k">A4 Reference</td><td>A hang-leolvasás referencia-hangmagassága, 415 és
+      465 Hz között. Az alapérték 440 Hz.</td></tr>
+  <tr><td class="k">Show on hover</td><td>Be- és kikapcsolja az egérkijelzést.</td></tr>
+  <tr><td class="k">Note Names</td><td>Int. MIDI (C3): a középső C a C3-nak felel meg, így a 440 Hz A3-ként
+      olvasható. Scientific (C4): a középső C a C4-nek felel meg, így a 440 Hz A4-ként olvasható.</td></tr>
+</table>
+
+<h3 id="settings-colours">9.4 COMPARE COLOURS</h3>
+
+<p>Három színmező állítja be a három tárolt görbe színét. Kattintson egy mezőre a
+színválasztó megnyitásához. A színválasztó a panel része, így nyitva is dolgozhat. A kis
+X-szel zárja be.</p>
+
+<h3 id="settings-target">9.5 TARGET CURVE</h3>
+
+<table>
+  <tr><th>Vezérlő</th><th>Jelentés</th></tr>
+  <tr><td class="k">Target Line</td><td>Megjeleníti vagy elrejti a célvonalat.</td></tr>
+  <tr><td class="k">Colour</td><td>A célvonal színe. Az alapérték narancssárga.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>A vonal meredeksége, -6 és +30 dB/oktáv között. Az
+      alapérték -4,5 dB/oktáv.</td></tr>
+  <tr><td class="k">Presets</td><td>Egy kattintás -6, -4,5, -3, 0, +3, +4,5, +6 vagy
+      +12 dB/oktávhoz.</td></tr>
+  <tr><td class="k">Position (dB)</td><td>A vonal szintje 1 kHz-nél, -144 és +12 dB között. Az
+      alapérték -18 dB.</td></tr>
+</table>
+
+<!--== 10 Mouse ==============================================================-->
+<h2 id="mouse">10. Egér-referencia</h2>
+
+<table>
+  <tr><th>Hely</th><th>Művelet</th><th>Eredmény</th></tr>
+  <tr><td>Fejléc</td><td>Kattintás az L/R-re</td><td>Következő csatornamód</td></tr>
+  <tr><td>Fejléc</td><td>Kattintás a 16 BIT / 24 BIT-re</td><td>Következő szinttartomány</td></tr>
+  <tr><td>Fejléc</td><td>Kattintás a hópehelyre</td><td>Fagyasztás be vagy ki</td></tr>
+  <tr><td>Fejléc</td><td>Az AVERAGE tekerőgomb húzása</td><td>A simítási idő módosítása</td></tr>
+  <tr><td>Fejléc</td><td>Dupla kattintás az értékmezőre</td><td>Idő beírása</td></tr>
+  <tr><td>Fejléc</td><td>Kattintás az N, 1/3 vagy 1/1 gombra</td><td>A kijelzési mód kiválasztása</td></tr>
+  <tr><td>Fejléc</td><td>Kattintás a COMPARE 1, 2 vagy 3 gombra</td><td>Görbe tárolása, megjelenítése vagy elrejtése</td></tr>
+  <tr><td>Fejléc</td><td>Jobb kattintás a COMPARE-re</td><td>A hely kiürítése</td></tr>
+  <tr><td>Fejléc</td><td>Kattintás a SETTINGS-re</td><td>A beállítások panel kinyitása vagy bezárása</td></tr>
+  <tr><td>Elemzőmező</td><td>Egér mozgatása</td><td>A kijelzés megjelenítése</td></tr>
+  <tr><td>Elemzőmező</td><td>Görgő</td><td>A frekvenciatengely nagyítása</td></tr>
+  <tr><td>Elemzőmező</td><td>Shift + görgő</td><td>A szinttengely nagyítása</td></tr>
+  <tr><td>Elemzőmező</td><td>Húzás</td><td>A frekvenciakép mozgatása</td></tr>
+  <tr><td>Elemzőmező</td><td>Shift + húzás</td><td>A szintkép mozgatása</td></tr>
+</table>
+
+<!--== 11 Problems ===========================================================-->
+<h2 id="problems">11. Ha valami nem működik</h2>
+
+<h3>A plugin nem mutat görbét</h3>
+<ul>
+  <li>Ellenőrizze, hogy fut-e hang azon a sávon vagy buszon, ahová a SIGNALIZER be van
+      illesztve.</li>
+  <li>Ellenőrizze, hogy a DAW nem leállított módban van-e néma forrással.</li>
+  <li>Nyissa meg a beállításokat, és ellenőrizze a csatornamódot: az L vagy az R önmagában
+      néma lehet egyoldalú jelnél.</li>
+</ul>
+
+<h3>Az önálló alkalmazás nem mutat görbét</h3>
+<ul>
+  <li>Játsszon le hangot a számítógépen. Az alkalmazás a rendszer kimenetét elemzi, nem
+      mikrofont.</li>
+  <li>Ellenőrizze, hogy a hang a Windows alapértelmezett kimeneti eszközén szól-e.</li>
+  <li>A nagyon halk anyag alacsonyan ül a mezőben. A Display Gain segítségével feljebb
+      tolhatja a görbét.</li>
+</ul>
+
+<h3>A görbe durvának tűnik</h3>
+<ul>
+  <li>Növelje az AVERAGE értékét a görbe nyugtatásához.</li>
+  <li>Használjon nagyobb FFT Overlap-ot.</li>
+  <li>Használjon nagyobb FFT Size-t a finomabb frekvenciafelbontáshoz.</li>
+</ul>
+
+<!--== 12 Technical ==========================================================-->
+<h2 id="technical">12. Műszaki megjegyzések</h2>
+
+<ul>
+  <li><strong>Szintreferencia.</strong> A mező tetején a 0 dB a teljes skálát jelenti
+      (0 dBFS). A -10,5 dBFS szinusz a csúcsán -10,50 dB-t mutat.</li>
+  <li><strong>Monó összeg.</strong> Az L/R mód az (L + R) / 2 képletet használja.</li>
+  <li><strong>Elemzés.</strong> Az FFT nullákkal való kiegészítéssel fut, így a görbe finom
+      lépésekből áll. A görbét pontosan egy elemzési bin simítja, majd a csúcsmagasság
+      visszaáll. A kijelzés a mért értéket mutatja.</li>
+  <li><strong>Csak kijelzés.</strong> Az FFT-beállítások, a meredekség, a Display Gain, a
+      kitöltési beállítások, a színek és a célgörbe soha nem változtatják meg a plugint
+      elhagyó hangot.</li>
+  <li><strong>Tárolás.</strong> A plugin az állapotát a DAW projektjében tárolja. Az önálló
+      alkalmazás az állapotát itt tárolja:
+      <code>%APPDATA%\SIGNALIZER\SIGNALIZER.settings</code>.</li>
+</ul>
+
+<p class="colophon">
+  SIGNALIZER &ndash; PHITUNE ötlete, FreeBuff-fal és Gemini 4 Hydrogennel írva és
+  programozva.<br>
+  Világszerte ingyen elérhető.
+</p>
+
+</body>
+</html>

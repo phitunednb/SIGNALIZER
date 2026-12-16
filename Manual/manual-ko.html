@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>SIGNALIZER 사용 설명서</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    /* Latin, Latin Extended, Cyrillic, Greek, Devanagari, CJK and Hangul. */
+    font-family: "Segoe UI", "Nirmala UI", "Microsoft YaHei", "Yu Gothic UI",
+                 "Malgun Gothic", "Arial", Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #1c1c1c;
+  }
+
+  h1 { font-size: 20pt; margin: 0 0 10pt 0; letter-spacing: 0.2pt; }
+  h2 {
+    font-size: 15pt; margin: 22pt 0 8pt 0; color: #2e6f8e;
+    border-bottom: 1.2pt solid #cfd8dd; padding-bottom: 3pt;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11.5pt; margin: 14pt 0 5pt 0; page-break-after: avoid; }
+  p { margin: 0 0 8pt 0; }
+  ul, ol { margin: 0 0 9pt 0; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt 0; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 0.6pt solid #d8dde0; }
+  th { background: #eef3f5; color: #20495c; font-weight: 600; }
+  td.k { width: 34%; font-weight: 600; }
+
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f2f4f5; padding: 0 2pt; }
+
+  figure { margin: 8pt 0 14pt 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 0.6pt solid #b9c3c8; display: block; }
+  figcaption { font-size: 8.8pt; color: #5a6a72; margin-top: 4pt; }
+
+  .page-break { page-break-after: always; }
+
+  /*== Cover ================================================================*/
+  .cover { height: 252mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  .logo-plate {
+    background: #a6a6a6;
+    padding: 12mm 10mm;
+    border-radius: 3mm;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-plate img { width: 140mm; display: block; }
+
+  .cover-title { margin-top: 26mm; text-align: center; }
+  .cover-title .name { font-size: 30pt; letter-spacing: 6pt; font-weight: 600; color: #1c1c1c; }
+  .cover-title .sub { font-size: 15pt; color: #2e6f8e; margin-top: 6pt; letter-spacing: 0.6pt; }
+  .cover-title .meta { font-size: 10pt; color: #6a777d; margin-top: 18pt; line-height: 1.7; }
+
+  /*== Contents =============================================================*/
+  .toc h2 { margin-top: 0; }
+  .toc ol { list-style: none; padding-left: 0; counter-reset: item; }
+  .toc > ol > li { counter-increment: item; margin: 0 0 7pt 0; font-size: 11pt; }
+  .toc > ol > li::before { content: counter(item) ".  "; color: #2e6f8e; font-weight: 600; }
+  .toc ol ol { margin: 4pt 0 0 14pt; }
+  .toc ol ol li { font-size: 9.8pt; color: #40525a; margin-bottom: 2pt; }
+  .toc a { color: inherit; text-decoration: none; }
+
+  .note {
+    background: #eef3f5; border-left: 2.5pt solid #2e6f8e;
+    padding: 7pt 10pt; margin: 8pt 0 12pt 0; font-size: 9.8pt;
+  }
+  .note strong { color: #20495c; }
+
+  /* Right to left languages: Arabic and Hebrew set dir="rtl" on the html element. */
+  html[dir="rtl"] body, html[dir="rtl"] td, html[dir="rtl"] th { text-align: right; }
+  html[dir="rtl"] ul, html[dir="rtl"] ol { padding-left: 0; padding-right: 16pt; }
+  html[dir="rtl"] .note { border-left: none; border-right: 2.5pt solid #2e6f8e; }
+
+  .colophon {
+    margin-top: 20mm;
+    padding-top: 6mm;
+    border-top: 0.6pt solid #d8dde0;
+    text-align: center;
+    color: #7c858a;
+    font-size: 9.5pt;
+    line-height: 1.6;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<!--== Cover =================================================================-->
+<div class="cover page-break">
+  <div class="logo-plate">
+    <img src="../LOGO - SIGNALIZER.png" alt="SIGNALIZER logo">
+  </div>
+
+  <div class="cover-title">
+    <div class="name">SIGNALIZER</div>
+    <div class="sub">사용 설명서</div>
+    <div class="meta">
+      버전 1.0<br>
+      2026년 12월<br>
+      VST3/AU 및 독립 실행형<br>
+      번역: FreeBuff
+    </div>
+  </div>
+</div>
+
+<!--== Contents ==============================================================-->
+<div class="toc page-break">
+  <h2>목차</h2>
+  <ol>
+    <li><a href="#intro">SIGNALIZER가 하는 일</a></li>
+    <li><a href="#install">설치와 실행</a>
+      <ol>
+        <li><a href="#install-vst">DAW에서 VST3 플러그인으로</a></li>
+        <li><a href="#install-standalone">독립 실행형 앱으로</a></li>
+        <li><a href="#install-macos">macOS에서</a></li>
+      </ol>
+    </li>
+    <li><a href="#window">메인 창</a></li>
+    <li><a href="#header">헤더 컨트롤</a>
+      <ol>
+        <li><a href="#channel">L/R - 분석하는 채널</a></li>
+        <li><a href="#bitdepth">16 BIT / 24 BIT - 레벨 범위</a></li>
+        <li><a href="#freeze">고정 버튼</a></li>
+        <li><a href="#average">AVERAGE - 커브가 움직이는 속도</a></li>
+        <li><a href="#spectrum">SPECTRUM - N, 1/3, 1/1</a></li>
+        <li><a href="#compare">COMPARE 1 2 3 - 저장한 커브</a></li>
+        <li><a href="#settings-button">SETTINGS</a></li>
+      </ol>
+    </li>
+    <li><a href="#reading">화면 읽기</a></li>
+    <li><a href="#zoom">확대, 축소와 스크롤</a></li>
+    <li><a href="#octave">옥타브 표시</a></li>
+    <li><a href="#target">타깃 커브</a></li>
+    <li><a href="#settings">설정 패널</a>
+      <ol>
+        <li><a href="#settings-analysis">ANALYSIS</a></li>
+        <li><a href="#settings-display">DISPLAY</a></li>
+        <li><a href="#settings-tuning">TUNING &amp; READOUT</a></li>
+        <li><a href="#settings-colours">COMPARE COLOURS</a></li>
+        <li><a href="#settings-target">TARGET CURVE</a></li>
+      </ol>
+    </li>
+    <li><a href="#mouse">마우스 참조표</a></li>
+    <li><a href="#problems">작동하지 않을 때</a></li>
+    <li><a href="#technical">기술 참고 사항</a></li>
+  </ol>
+</div>
+
+<!--== 1 Introduction ========================================================-->
+<h2 id="intro">1. SIGNALIZER가 하는 일</h2>
+
+<p>SIGNALIZER는 오디오 분석기입니다. 신호의 주파수 성분을 측정하고 커브 또는 옥타브
+막대로 표시합니다. 화면은 신호를 실시간으로 따라갑니다.</p>
+
+<p>SIGNALIZER는 두 가지 방법으로 사용할 수 있습니다:</p>
+
+<ul>
+  <li>DAW에서 <strong>VST3 플러그인</strong>으로 사용합니다. 인서트 슬롯에 들어온 오디오를
+      분석합니다.</li>
+  <li><strong>독립 실행형 앱</strong>으로 사용합니다. 컴퓨터가 재생하는 소리를 분석합니다.
+      이 앱은 오디오를 재생하지 않습니다.</li>
+</ul>
+
+<div class="note">
+  <strong>오디오는 절대 바뀌지 않습니다.</strong> SIGNALIZER는 측정만 합니다. 플러그인을
+  통과하는 신호를 바꾸지 않습니다. Display Gain, 타깃 커브와 모든 표시 색은 화면만
+  움직입니다.
+</div>
+
+<p>두 버전은 모양과 기능이 같습니다. 플러그인은 한 트랙이나 마스터 버스에 사용합니다.
+독립 실행형 앱은 DAW 없이 컴퓨터의 모든 소리를 빠르게 확인할 때 사용합니다.</p>
+
+<!--== 2 Installing ==========================================================-->
+<h2 id="install">2. 설치와 실행</h2>
+
+<h3 id="install-vst">2.1 DAW에서 VST3 플러그인으로</h3>
+
+<ol>
+  <li>SIGNALIZER 설치 프로그램을 실행합니다.</li>
+  <li>설치 프로그램이 플러그인을
+      <code>C:\Program Files\Common Files\VST3\SIGNALIZER.vst3</code>에 복사합니다.</li>
+  <li>DAW를 엽니다. Cubase에서는 <em>Studio &gt; VST Plug-in Manager</em>를 열고, SIGNALIZER가
+      목록에 없으면 다시 검색을 시작합니다.</li>
+  <li>SIGNALIZER를 트랙이나 마스터 버스에 넣습니다.</li>
+</ol>
+
+<p>플러그인 창을 열면 분석기가 보입니다. SIGNALIZER는 설정을 프로젝트에 저장하므로, 각
+프로젝트는 자신의 분석기 설정을 유지합니다.</p>
+
+<h3 id="install-standalone">2.2 독립 실행형 앱으로</h3>
+
+<ol>
+  <li>SIGNALIZER 설치 프로그램을 실행하고 독립 실행형 구성 요소를 선택합니다.</li>
+  <li>시작 메뉴나 <code>C:\Program Files\SIGNALIZER</code>에서
+      <code>SIGNALIZER.exe</code>를 시작합니다.</li>
+  <li>컴퓨터에서 아무 소리나 재생합니다. 분석기가 그 소리를 표시합니다.</li>
+</ol>
+
+<p>독립 실행형 앱은 마지막 설정, 창 위치와 오디오 장치를 기억합니다. 다음에 시작하면 같은
+상태로 이어집니다.</p>
+
+<h3 id="install-macos">2.3 macOS에서</h3>
+
+<p>macOS에서는 SIGNALIZER 설치 패키지를 실행합니다. VST3 플러그인은 <code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>, Audio Unit(AU)은 <code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>, 독립 실행형 앱은 <code>/Applications/SIGNALIZER.app</code>, 사용 설명서는 <code>/Library/Application Support/SIGNALIZER/Manuals</code>에 설치됩니다.</p>
+
+<p>독립 실행형 앱은 CoreAudio 입력을 통해 시스템 오디오를 캡처합니다. BlackHole 같은 loopback 드라이버를 설치하고 시스템 출력을 그곳으로 보내십시오. SIGNALIZER가 loopback 드라이버를 자동으로 선택합니다.</p>
+
+<!--== 3 Main window =========================================================-->
+<h2 id="window">3. 메인 창</h2>
+
+<figure>
+  <img src="images/01-main-window.png" alt="SIGNALIZER 메인 창">
+  <figcaption>그림 1: 실시간 FFT 커브가 보이는 메인 창. 위에는 헤더, 아래에는 분석 영역,
+  오른쪽과 아래에는 확대 막대가 있습니다.</figcaption>
+</figure>
+
+<p>창은 세 부분으로 나뉩니다:</p>
+
+<ul>
+  <li><strong>헤더</strong>(위). 분석과 표시를 위한 모든 컨트롤이 있습니다.</li>
+  <li><strong>분석 영역</strong>(가운데). 주파수 격자, 커브 또는 막대, 타깃 선과 마우스
+      판독값이 있습니다.</li>
+  <li><strong>확대 막대</strong>(오른쪽과 아래). 두 축에서 보이는 부분을 이동하고
+      확대합니다.</li>
+</ul>
+
+<p>창 크기는 바꿀 수 있습니다. 가장자리나 모서리를 끌면 됩니다. 가장 작은 크기는
+1064 x 520 픽셀입니다.</p>
+
+<p>주파수 축은 10 Hz에서 25 kHz까지이며 로그 눈금입니다. 레벨 축은 위의 0 dB에서 선택한
+범위(96 dB 또는 144 dB)까지 내려갑니다. 레벨 축의 레이블은 10 dB 간격입니다. 얇은 선은
+2 dB마다 표시됩니다.</p>
+
+<!--== 4 Header ==============================================================-->
+<h2 id="header">4. 헤더 컨트롤</h2>
+
+<figure>
+  <img src="images/02-header.png" alt="SIGNALIZER 헤더">
+  <figcaption>그림 2: 헤더. 왼쪽부터 로고, AVERAGE, SPECTRUM, COMPARE, L/R, SETTINGS,
+  고정 버튼과 비트 심도.</figcaption>
+</figure>
+
+<h3 id="channel">4.1 L/R - 분석하는 채널</h3>
+
+<p>버튼에는 <strong>L/R</strong>, <strong>L</strong> 또는 <strong>R</strong>이 표시됩니다.
+한 번 누를 때마다 다음 모드로 바뀝니다:</p>
+
+<table>
+  <tr><th>표시</th><th>분석하는 내용</th></tr>
+  <tr><td class="k">L/R</td><td>두 채널의 모노 합: (L + R) / 2.</td></tr>
+  <tr><td class="k">L</td><td>왼쪽 채널만 분석합니다.</td></tr>
+  <tr><td class="k">R</td><td>오른쪽 채널만 분석합니다.</td></tr>
+</table>
+
+<h3 id="bitdepth">4.2 16 BIT / 24 BIT - 레벨 범위</h3>
+
+<p>버튼은 화면의 레벨 범위를 바꿉니다. 한 번 누를 때마다 두 범위가 번갈아 선택됩니다:</p>
+
+<table>
+  <tr><th>표시</th><th>레벨 범위</th></tr>
+  <tr><td class="k">16 BIT</td><td>0 dB 아래 96 dB. 16비트 오디오의 일반적인 범위입니다.</td></tr>
+  <tr><td class="k">24 BIT</td><td>0 dB 아래 144 dB. 24비트 오디오의 일반적인 범위입니다.</td></tr>
+</table>
+
+<p>범위를 바꾸면 항상 전체 레벨 화면이 다시 보입니다. 같은 설정은 설정 패널의 DISPLAY에도
+있습니다.</p>
+
+<h3 id="freeze">4.3 고정 버튼</h3>
+
+<p>눈송이 그림이 있는 버튼은 화면을 멈춥니다. 마지막 화면이 그대로 남아 있어서 변하지 않는
+상태로 볼 수 있습니다. 뒤에서 분석은 계속 실행됩니다. 한 번 더 누르면 실시간 화면이 다시
+시작됩니다.</p>
+
+<h3 id="average">4.4 AVERAGE - 커브가 움직이는 속도</h3>
+
+<p>AVERAGE는 커브를 시간에 따라 부드럽게 만듭니다. 노브는 시간을 밀리초 단위로 정하며, 0에서
+10000 ms까지 설정할 수 있습니다. 0 ms에서는 커브가 모든 화면을 따라갑니다. 값을 크게 하면
+커브가 차분해지고 읽기 쉬워집니다.</p>
+
+<p>노브 아래의 작은 칸은 현재 값을 보여 줍니다. 칸을 두 번 누르면 숫자를 직접 입력할
+수 있습니다.</p>
+
+<p>노브 오른쪽의 드롭다운은 단위를 고릅니다:</p>
+
+<ul>
+  <li><strong>ms</strong>: 밀리초로 정한 고정 시간.</li>
+  <li><strong>1/128 ... 8/1</strong>: 음표 값. 이때 시간은 DAW의 템포를 따릅니다. DAW에서
+      템포를 받지 못하면 앱은 자체 템포를 사용합니다.</li>
+</ul>
+
+<h3 id="spectrum">4.5 SPECTRUM - N, 1/3, 1/1</h3>
+
+<p>세 버튼은 분석 영역에 무엇을 표시할지 고릅니다:</p>
+
+<table>
+  <tr><th>버튼</th><th>표시</th></tr>
+  <tr><td class="k">N</td><td>일반 FFT 커브. 주파수 빈마다 값이 하나입니다.</td></tr>
+  <tr><td class="k">1/3</td><td>3분의 1 옥타브 막대, 10 Hz에서 25 kHz까지.</td></tr>
+  <tr><td class="k">1/1</td><td>전체 옥타브 막대, 10 Hz에서 25 kHz까지.</td></tr>
+</table>
+
+<p>세 모드 모두 같은 레벨 축, 같은 기울기와 주파수 축의 같은 위치를 사용합니다. 새로
+설정하지 않고 모드를 바꿀 수 있습니다.</p>
+
+<h3 id="compare">4.6 COMPARE 1 2 3 - 저장한 커브</h3>
+
+<p>세 버튼은 커브를 저장하므로, 두 신호나 두 순간을 비교할 수 있습니다.</p>
+
+<table>
+  <tr><th>동작</th><th>결과</th></tr>
+  <tr><td class="k">빈 버튼 누르기</td><td>현재 커브가 저장됩니다. 버튼이 커브 색으로
+      바뀌고 커브가 화면에 나타납니다.</td></tr>
+  <tr><td class="k">채워진 버튼 누르기</td><td>저장한 커브를 보이거나 숨깁니다.</td></tr>
+  <tr><td class="k">오른쪽 클릭 또는 약 0.7초 누르고 있기</td><td>슬롯이 지워집니다.</td></tr>
+</table>
+
+<p>채워진 버튼의 작은 점은 커브가 저장되어 있지만 숨겨져 있다는 뜻입니다. 세 커브의 색은
+설정 패널에서 정합니다.</p>
+
+<h3 id="settings-button">4.7 SETTINGS</h3>
+
+<p>SETTINGS 버튼은 설정 패널을 열고 닫습니다. 패널은 플러그인 창 위에 있는 별도의 창입니다. 패널의 제목 줄을 끌어 창을 바탕 화면의 어디로든 옮길 수 있습니다. 모든 컨트롤은 9장을 보십시오. 패널 오른쪽 아래의 MANUAL 버튼은 이 설명서를 열고, 그 위의 MANUAL LANGUAGE 드롭다운은 설명서의 언어를 정합니다.</p>
+
+<!--== 5 Reading =============================================================-->
+<h2 id="reading">5. 화면 읽기</h2>
+
+<p>격자는 값을 읽는 데 도움을 줍니다:</p>
+
+<ul>
+  <li><strong>주파수 선</strong>: 얇은 흰색 선이며 10, 20, 50, 100, 200, 500 Hz와 그
+      다음 값에 이름이 있고 25 kHz까지 이어집니다.</li>
+  <li><strong>레벨 선</strong>: 2 dB마다 있는 얇은 흰색 선입니다. 열 번째 선마다 이름이
+      있으며, 예를 들어 0 dB, -10, -20 등입니다.</li>
+  <li><strong>커브</strong>: 주파수마다 측정한 레벨이며, 풀 스케일 아래의 dB(dBFS)로
+      표시합니다.</li>
+</ul>
+
+<p>마우스를 분석 영역 위로 옮기면 판독값이 나옵니다. 포인터 옆에 세 값이 나타납니다:</p>
+
+<ul>
+  <li>Hz 단위의 주파수,</li>
+  <li>dB 단위의 레벨,</li>
+  <li>그 주파수의 음이름.</li>
+</ul>
+
+<p>판독값은 Display Gain을 따르므로 그려진 커브와 같은 레벨을 보여 줍니다. 음이름은 설정에서
+정한 기준 음높이(A4)와 음이름 표기를 따릅니다. 판독값은 TUNING &amp; READOUT에서 끌 수
+있습니다.</p>
+
+<!--== 6 Zoom ================================================================-->
+<h2 id="zoom">6. 확대, 축소와 스크롤</h2>
+
+<figure>
+  <img src="images/07-scrollbars.png" alt="두 축의 확대 막대">
+  <figcaption>그림 3: 확대 막대. 왼쪽은 -와 +가 있는 주파수 막대, 오른쪽은 +와 -가 있는
+  레벨 막대입니다.</figcaption>
+</figure>
+
+<p>두 축 모두 확대하고 이동할 수 있습니다. 확대 막대는 축에서 어느 부분이 보이는지
+알려 줍니다.</p>
+
+<table>
+  <tr><th>동작</th><th>결과</th></tr>
+  <tr><td class="k">마우스 휠</td><td>포인터를 중심으로 주파수 축을 확대합니다.</td></tr>
+  <tr><td class="k">Shift + 마우스 휠</td><td>포인터를 중심으로 레벨 축을 확대합니다.</td></tr>
+  <tr><td class="k">마우스로 끌기</td><td>주파수 화면을 이동합니다.</td></tr>
+  <tr><td class="k">Shift + 끌기</td><td>레벨 화면을 이동합니다.</td></tr>
+  <tr><td class="k">확대 막대 끌기</td><td>그 축의 화면을 이동합니다.</td></tr>
+  <tr><td class="k">+ / - 버튼</td><td>그 축을 확대하거나 축소합니다.</td></tr>
+</table>
+
+<p>확대는 화면의 한계 안에서만 됩니다: 10 Hz에서 25 kHz까지, 그리고 선택한 레벨 범위.</p>
+
+<!--== 7 Octave ==============================================================-->
+<h2 id="octave">7. 옥타브 표시</h2>
+
+<figure>
+  <img src="images/04-third-octave.png" alt="3분의 1 옥타브 막대">
+  <figcaption>그림 4: 1/3 옥타브 표시. 막대마다 자기 대역 안의 가장 높은 레벨을
+  보여 줍니다.</figcaption>
+</figure>
+
+<p>1/3과 1/1 모드에서는 커브 대신 막대가 보입니다. 막대마다 한 대역을 나타내며 자기 레벨에서
+시작합니다. 막대는 그 대역 안의 가장 높은 지점에서 끝나므로, 일반 커브의 봉우리 위에 놓이고
+이웃한 빈 사이에서 뛰지 않습니다.</p>
+
+<p>막대는 커브와 같은 레벨 축, 같은 기울기와 같은 Display Gain을 사용합니다. 3분의 1 옥타브
+대역은 10 Hz에서 25 kHz까지의 표준 주파수를 사용합니다. 전체 옥타브 대역은 표준 옥타브
+중심 주파수를 사용합니다.</p>
+
+<p>막대의 채우기와 테두리는 설정 패널의 DISPLAY에서 정합니다.</p>
+
+<!--== 8 Target ==============================================================-->
+<h2 id="target">8. 타깃 커브</h2>
+
+<figure>
+  <img src="images/06-target-line.png" alt="스펙트럼 위의 타깃 선">
+  <figcaption>그림 5: 옥타브당 -4.5 dB 기울기와 -18 dB 위치를 가진 주황색 타깃
+  선입니다.</figcaption>
+</figure>
+
+<p>타깃 커브는 전체 스펙트럼 위의 곧은 안내선입니다. 신호의 모양을 판단하는 데 도움을
+줍니다. 선은 로그 주파수 축을 따르므로, 옥타브당 dB로 정한 기울기는 곧은 선이 됩니다.</p>
+
+<p>설정 패널에서 세 가지를 정합니다: 켜기 또는 끄기, 기울기, 위치. 여덟 개의 버튼은 흔히
+쓰는 기울기를 한 번에 설정합니다. 색은 자유롭게 정할 수 있습니다.</p>
+
+<div class="note">
+  <strong>타깃 커브는 안내일 뿐입니다.</strong> 오디오를 바꾸지 않고 측정도 바꾸지
+  않습니다.
+</div>
+
+<!--== 9 Settings ============================================================-->
+<h2 id="settings">9. 설정 패널</h2>
+
+<figure>
+  <img src="images/03-settings-panel.png" alt="설정 패널">
+  <figcaption>그림 6: 설정 패널. 왼쪽에 ANALYSIS와 DISPLAY, 오른쪽에 TUNING &amp; READOUT,
+  COMPARE COLOURS와 TARGET CURVE가 있습니다.</figcaption>
+</figure>
+
+<p>헤더의 SETTINGS를 누르면 패널이 열리고, 오른쪽 위의 X를 누르면 닫힙니다. 패널의 제목 줄을 끌어 창을 바탕 화면의 어디로든 옮길 수 있습니다. 모든 컨트롤은 프로젝트나 독립 실행형 앱과 함께 저장됩니다.</p>
+
+<p>패널 오른쪽 아래의 <strong>MANUAL</strong> 버튼은 이 설명서를 PDF 파일로 엽니다. 파일은
+컴퓨터에서 PDF 파일에 사용하는 프로그램으로 열립니다.</p>
+
+<p>버튼 위의 <strong>MANUAL LANGUAGE</strong> 드롭다운은 30개 언어 중 하나를 고릅니다. 그러면
+버튼이 그 언어의 설명서를 엽니다. 어떤 언어의 설명서가 설치되어 있지 않으면 SIGNALIZER는
+영어 설명서를 엽니다.</p>
+
+<h3 id="settings-analysis">9.1 ANALYSIS</h3>
+
+<table>
+  <tr><th>컨트롤</th><th>의미</th></tr>
+  <tr><td class="k">FFT Size</td><td>분석 블록의 길이: 512, 1024, 2048, 4096, 8192 또는
+      16384 샘플. 블록이 크면 주파수 해상도가 좋아지고 화면이 느려집니다. 기본값은
+      8192입니다.</td></tr>
+  <tr><td class="k">FFT Overlap</td><td>새 블록을 얼마나 자주 분석하는지: 0 % (1x),
+      50 % (2x), 75 % (4x), 87.5 % (8x) 또는 93.75 % (16x). 겹침이 많을수록 화면이 빠르고
+      부드러워집니다. 기본값은 75 %입니다.</td></tr>
+  <tr><td class="k">Window Type</td><td>분석의 윈도우 함수: Rectangular, Hamming, Hann,
+      Blackman, Lanczos, Bartlett, Gauss 또는 Kaiser. 윈도우는 봉우리와 그 사이의 노이즈
+      모양을 정합니다. 기본값은 Hann입니다.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>1 kHz를 중심으로 화면 전체를 옥타브당 -18에서
+      +18 dB까지 기울입니다. 전체 밸런스를 읽기 쉽게 하는 표시용 기울기입니다. 기본값은
+      0 dB입니다.</td></tr>
+</table>
+
+<h3 id="settings-display">9.2 DISPLAY</h3>
+
+<table>
+  <tr><th>컨트롤</th><th>의미</th></tr>
+  <tr><td class="k">dB Range</td><td>축의 레벨 범위로, 0 dB 아래 30에서 144 dB까지입니다.
+      16 BIT(96 dB)와 24 BIT(144 dB) 버튼은 흔히 쓰는 두 값을 설정합니다.</td></tr>
+  <tr><td class="k">Display Gain</td><td>그려진 커브와 막대를 -24에서 +24 dB까지
+      움직입니다. 조용한 신호를 영역 가운데로 올릴 때 사용합니다. 오디오와 측정값은 그대로
+      남습니다.</td></tr>
+  <tr><td class="k">FFT Fill</td><td>FFT 커브 아래의 면을 채웁니다.</td></tr>
+  <tr><td class="k">Fill Opacity</td><td>FFT 채우기의 강도, 0에서 100 %.</td></tr>
+  <tr><td class="k">Octave Fill</td><td>옥타브 막대를 채웁니다.</td></tr>
+  <tr><td class="k">Octave Opacity</td><td>막대 채우기의 강도, 0에서 100 %.</td></tr>
+  <tr><td class="k">Outline (px)</td><td>커브와 막대 테두리의 선 굵기, 0.5에서 2.0 픽셀.
+      기본값은 1.0입니다.</td></tr>
+</table>
+
+<h3 id="settings-tuning">9.3 TUNING &amp; READOUT</h3>
+
+<table>
+  <tr><th>컨트롤</th><th>의미</th></tr>
+  <tr><td class="k">A4 Reference</td><td>음이름 판독값의 기준 음높이, 415에서 465 Hz까지.
+      기본값은 440 Hz입니다.</td></tr>
+  <tr><td class="k">Show on hover</td><td>마우스 판독값을 켜거나 끕니다.</td></tr>
+  <tr><td class="k">Note Names</td><td>Int. MIDI (C3): 가운데 C는 C3이므로 440 Hz는 A3으로
+      표시됩니다. Scientific (C4): 가운데 C는 C4이므로 440 Hz는 A4로 표시됩니다.</td></tr>
+</table>
+
+<h3 id="settings-colours">9.4 COMPARE COLOURS</h3>
+
+<p>세 개의 색 칸이 저장한 세 커브의 색을 정합니다. 칸을 누르면 색 선택기가 열립니다. 선택기는
+패널의 일부이므로 열려 있는 동안에도 계속 작업할 수 있습니다. 작은 X로 닫습니다.</p>
+
+<h3 id="settings-target">9.5 TARGET CURVE</h3>
+
+<table>
+  <tr><th>컨트롤</th><th>의미</th></tr>
+  <tr><td class="k">Target Line</td><td>타깃 선을 보이거나 숨깁니다.</td></tr>
+  <tr><td class="k">Colour</td><td>타깃 선의 색. 기본값은 주황색입니다.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>선의 기울기, 옥타브당 -6에서 +30 dB까지. 기본값은
+      옥타브당 -4.5 dB입니다.</td></tr>
+  <tr><td class="k">Presets</td><td>옥타브당 -6, -4.5, -3, 0, +3, +4.5, +6 또는 +12 dB를
+      한 번에 설정합니다.</td></tr>
+  <tr><td class="k">Position (dB)</td><td>1 kHz에서 선의 레벨, -144에서 +12 dB까지. 기본값은
+      -18 dB입니다.</td></tr>
+</table>
+
+<!--== 10 Mouse ==============================================================-->
+<h2 id="mouse">10. 마우스 참조표</h2>
+
+<table>
+  <tr><th>위치</th><th>동작</th><th>결과</th></tr>
+  <tr><td>헤더</td><td>L/R 누르기</td><td>다음 채널 모드</td></tr>
+  <tr><td>헤더</td><td>16 BIT / 24 BIT 누르기</td><td>다음 레벨 범위</td></tr>
+  <tr><td>헤더</td><td>눈송이 누르기</td><td>고정 켜기 또는 끄기</td></tr>
+  <tr><td>헤더</td><td>AVERAGE 노브 끌기</td><td>부드럽게 하는 시간 바꾸기</td></tr>
+  <tr><td>헤더</td><td>값 칸 두 번 누르기</td><td>시간 입력</td></tr>
+  <tr><td>헤더</td><td>N, 1/3 또는 1/1 누르기</td><td>표시 모드 선택</td></tr>
+  <tr><td>헤더</td><td>COMPARE 1, 2 또는 3 누르기</td><td>커브 저장, 표시 또는 숨기기</td></tr>
+  <tr><td>헤더</td><td>COMPARE 오른쪽 클릭</td><td>슬롯 지우기</td></tr>
+  <tr><td>헤더</td><td>SETTINGS 누르기</td><td>설정 패널 열기 또는 닫기</td></tr>
+  <tr><td>분석 영역</td><td>마우스 움직이기</td><td>판독값 표시</td></tr>
+  <tr><td>분석 영역</td><td>휠</td><td>주파수 축 확대</td></tr>
+  <tr><td>분석 영역</td><td>Shift + 휠</td><td>레벨 축 확대</td></tr>
+  <tr><td>분석 영역</td><td>끌기</td><td>주파수 화면 이동</td></tr>
+  <tr><td>분석 영역</td><td>Shift + 끌기</td><td>레벨 화면 이동</td></tr>
+</table>
+
+<!--== 11 Problems ===========================================================-->
+<h2 id="problems">11. 작동하지 않을 때</h2>
+
+<h3>플러그인이 커브를 보여 주지 않습니다</h3>
+<ul>
+  <li>SIGNALIZER가 들어 있는 트랙이나 버스에서 오디오가 흐르는지 확인합니다.</li>
+  <li>DAW가 정지 상태이고 소스가 조용한 것은 아닌지 확인합니다.</li>
+  <li>설정을 열고 채널 모드를 확인합니다. 한쪽으로만 있는 신호에서는 L이나 R만 선택하면
+      조용할 수 있습니다.</li>
+</ul>
+
+<h3>독립 실행형 앱이 커브를 보여 주지 않습니다</h3>
+<ul>
+  <li>컴퓨터에서 소리를 재생합니다. 앱은 마이크가 아니라 시스템의 출력을 분석합니다.</li>
+  <li>소리가 Windows의 기본 출력 장치에서 재생되는지 확인합니다.</li>
+  <li>아주 조용한 소재는 영역 아래쪽에 놓입니다. Display Gain으로 커브를 위로
+      올리십시오.</li>
+</ul>
+
+<h3>커브가 거칠게 보입니다</h3>
+<ul>
+  <li>AVERAGE를 올려 커브를 차분하게 만듭니다.</li>
+  <li>FFT Overlap을 높입니다.</li>
+  <li>FFT Size를 크게 하여 주파수 해상도를 높입니다.</li>
+</ul>
+
+<!--== 12 Technical ==========================================================-->
+<h2 id="technical">12. 기술 참고 사항</h2>
+
+<ul>
+  <li><strong>레벨 기준.</strong> 영역 위쪽의 0 dB는 풀 스케일(0 dBFS)입니다. -10.5 dBFS의
+      사인파는 봉우리에서 -10.50 dB로 표시됩니다.</li>
+  <li><strong>모노 합.</strong> L/R 모드는 (L + R) / 2를 사용합니다.</li>
+  <li><strong>분석.</strong> FFT는 제로 패딩으로 실행되므로 커브의 단계가 세밀합니다. 커브는
+      정확히 분석 빈 하나만큼 부드럽게 처리되고, 그 뒤에 봉우리 높이가 복원됩니다. 판독값은
+      측정값을 보여 줍니다.</li>
+  <li><strong>표시 전용.</strong> FFT 설정, 기울기, Display Gain, 채우기 옵션, 색과 타깃
+      커브는 플러그인을 나가는 오디오를 절대 바꾸지 않습니다.</li>
+  <li><strong>저장.</strong> 플러그인은 상태를 DAW 프로젝트에 저장합니다. 독립 실행형 앱은
+      상태를 <code>%APPDATA%\SIGNALIZER\SIGNALIZER.settings</code>에 저장합니다.</li>
+</ul>
+
+<p class="colophon">
+  SIGNALIZER &ndash; PHITUNE의 아이디어이며, FreeBuff와 Gemini 4 Hydrogen으로 작성하고
+  프로그래밍했습니다.<br>
+  전 세계에서 무료로 사용할 수 있습니다.
+</p>
+
+</body>
+</html>

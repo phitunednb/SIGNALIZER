@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>SIGNALIZER - Käyttöohje</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    /* Latin, Latin Extended, Cyrillic, Greek, Devanagari, CJK and Hangul. */
+    font-family: "Segoe UI", "Nirmala UI", "Microsoft YaHei", "Yu Gothic UI",
+                 "Malgun Gothic", "Arial", Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #1c1c1c;
+  }
+
+  h1 { font-size: 20pt; margin: 0 0 10pt 0; letter-spacing: 0.2pt; }
+  h2 {
+    font-size: 15pt; margin: 22pt 0 8pt 0; color: #2e6f8e;
+    border-bottom: 1.2pt solid #cfd8dd; padding-bottom: 3pt;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11.5pt; margin: 14pt 0 5pt 0; page-break-after: avoid; }
+  p { margin: 0 0 8pt 0; }
+  ul, ol { margin: 0 0 9pt 0; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt 0; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 0.6pt solid #d8dde0; }
+  th { background: #eef3f5; color: #20495c; font-weight: 600; }
+  td.k { width: 34%; font-weight: 600; }
+
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f2f4f5; padding: 0 2pt; }
+
+  figure { margin: 8pt 0 14pt 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 0.6pt solid #b9c3c8; display: block; }
+  figcaption { font-size: 8.8pt; color: #5a6a72; margin-top: 4pt; }
+
+  .page-break { page-break-after: always; }
+
+  /*== Cover ================================================================*/
+  .cover { height: 252mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  .logo-plate {
+    background: #a6a6a6;
+    padding: 12mm 10mm;
+    border-radius: 3mm;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-plate img { width: 140mm; display: block; }
+
+  .cover-title { margin-top: 26mm; text-align: center; }
+  .cover-title .name { font-size: 30pt; letter-spacing: 6pt; font-weight: 600; color: #1c1c1c; }
+  .cover-title .sub { font-size: 15pt; color: #2e6f8e; margin-top: 6pt; letter-spacing: 0.6pt; }
+  .cover-title .meta { font-size: 10pt; color: #6a777d; margin-top: 18pt; line-height: 1.7; }
+
+  /*== Contents =============================================================*/
+  .toc h2 { margin-top: 0; }
+  .toc ol { list-style: none; padding-left: 0; counter-reset: item; }
+  .toc > ol > li { counter-increment: item; margin: 0 0 7pt 0; font-size: 11pt; }
+  .toc > ol > li::before { content: counter(item) ".  "; color: #2e6f8e; font-weight: 600; }
+  .toc ol ol { margin: 4pt 0 0 14pt; }
+  .toc ol ol li { font-size: 9.8pt; color: #40525a; margin-bottom: 2pt; }
+  .toc a { color: inherit; text-decoration: none; }
+
+  .note {
+    background: #eef3f5; border-left: 2.5pt solid #2e6f8e;
+    padding: 7pt 10pt; margin: 8pt 0 12pt 0; font-size: 9.8pt;
+  }
+  .note strong { color: #20495c; }
+
+  /* Right to left languages: Arabic and Hebrew set dir="rtl" on the html element. */
+  html[dir="rtl"] body, html[dir="rtl"] td, html[dir="rtl"] th { text-align: right; }
+  html[dir="rtl"] ul, html[dir="rtl"] ol { padding-left: 0; padding-right: 16pt; }
+  html[dir="rtl"] .note { border-left: none; border-right: 2.5pt solid #2e6f8e; }
+
+  .colophon {
+    margin-top: 20mm;
+    padding-top: 6mm;
+    border-top: 0.6pt solid #d8dde0;
+    text-align: center;
+    color: #7c858a;
+    font-size: 9.5pt;
+    line-height: 1.6;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<!--== Cover =================================================================-->
+<div class="cover page-break">
+  <div class="logo-plate">
+    <img src="../LOGO - SIGNALIZER.png" alt="SIGNALIZER logo">
+  </div>
+
+  <div class="cover-title">
+    <div class="name">SIGNALIZER</div>
+    <div class="sub">Käyttöohje</div>
+    <div class="meta">
+      Versio 1.0<br>
+      Joulukuu 2026<br>
+      VST3/AU ja erillinen sovellus<br>
+      Kääntänyt FreeBuff
+    </div>
+  </div>
+</div>
+
+<!--== Contents ==============================================================-->
+<div class="toc page-break">
+  <h2>Sisältö</h2>
+  <ol>
+    <li><a href="#intro">Mitä SIGNALIZER tekee</a></li>
+    <li><a href="#install">Asennus ja avaaminen</a>
+      <ol>
+        <li><a href="#install-vst">VST3-liitännäisenä DAW-ohjelmassa</a></li>
+        <li><a href="#install-standalone">Erillisenä sovelluksena</a></li>
+        <li><a href="#install-macos">macOS-järjestelmässä</a></li>
+      </ol>
+    </li>
+    <li><a href="#window">Pääikkuna</a></li>
+    <li><a href="#header">Yläpalkin säätimet</a>
+      <ol>
+        <li><a href="#channel">L/R - analysoitava kanava</a></li>
+        <li><a href="#bitdepth">16 BIT / 24 BIT - tasoalue</a></li>
+        <li><a href="#freeze">Freeze-painike</a></li>
+        <li><a href="#average">AVERAGE - kuinka nopeasti käyrä liikkuu</a></li>
+        <li><a href="#spectrum">SPECTRUM - N, 1/3 ja 1/1</a></li>
+        <li><a href="#compare">COMPARE 1 2 3 - tallennetut käyrät</a></li>
+        <li><a href="#settings-button">SETTINGS</a></li>
+      </ol>
+    </li>
+    <li><a href="#reading">Näytön lukeminen</a></li>
+    <li><a href="#zoom">Zoomaaminen ja vierittäminen</a></li>
+    <li><a href="#octave">Oktaavinäyttö</a></li>
+    <li><a href="#target">Tavoitekäyrä</a></li>
+    <li><a href="#settings">Asetuspaneeli</a>
+      <ol>
+        <li><a href="#settings-analysis">ANALYSIS</a></li>
+        <li><a href="#settings-display">DISPLAY</a></li>
+        <li><a href="#settings-tuning">TUNING &amp; READOUT</a></li>
+        <li><a href="#settings-colours">COMPARE COLOURS</a></li>
+        <li><a href="#settings-target">TARGET CURVE</a></li>
+      </ol>
+    </li>
+    <li><a href="#mouse">Hiiren toiminnot</a></li>
+    <li><a href="#problems">Jos jokin ei toimi</a></li>
+    <li><a href="#technical">Tekniset tiedot</a></li>
+  </ol>
+</div>
+
+<!--== 1 Introduction ========================================================-->
+<h2 id="intro">1. Mitä SIGNALIZER tekee</h2>
+
+<p>SIGNALIZER on audion analysaattori. Se mittaa signaalin taajuussisältöä ja näyttää sen
+käyränä tai oktaavipalkkeina. Näyttö seuraa signaalia reaaliajassa.</p>
+
+<p>Voit käyttää SIGNALIZERia kahdella tavalla:</p>
+
+<ul>
+  <li><strong>VST3-liitännäisenä</strong> DAW-ohjelmassa. Se analysoi audion omassa
+      insert-paikassaan.</li>
+  <li><strong>Erillisenä sovelluksena</strong>. Se analysoi äänen, jonka tietokone toistaa.
+      Sovellus ei toista audiota.</li>
+</ul>
+
+<div class="note">
+  <strong>Audiota ei koskaan muuteta.</strong> SIGNALIZER vain mittaa. Se ei muuta signaalia,
+  joka kulkee sen läpi. Display Gain, tavoitekäyrä ja kaikki näytön värit muuttavat vain
+  kuvaa.
+</div>
+
+<p>Molemmat versiot näyttävät samalta ja niissä on samat toiminnot. Liitännäinen on
+tarkoitettu yhdelle raidalle tai master-väylälle. Erillinen sovellus on tarkoitettu tietokoneen
+äänen nopeaan tarkistamiseen ilman DAW-ohjelmaa.</p>
+
+<!--== 2 Installing ==========================================================-->
+<h2 id="install">2. Asennus ja avaaminen</h2>
+
+<h3 id="install-vst">2.1 VST3-liitännäisenä DAW-ohjelmassa</h3>
+
+<ol>
+  <li>Käynnistä SIGNALIZER-asennusohjelma.</li>
+  <li>Asennusohjelma kopioi liitännäisen kohtaan
+      <code>C:\Program Files\Common Files\VST3\SIGNALIZER.vst3</code>.</li>
+  <li>Avaa DAW-ohjelma. Cubasessa avaa <em>Studio &gt; VST Plug-in Manager</em> ja käynnistä
+      uusi haku, jos SIGNALIZER ei ole vielä luettelossa.</li>
+  <li>Lisää SIGNALIZER raidalle tai master-väylälle.</li>
+</ol>
+
+<p>Avaa liitännäisen ikkuna, niin näet analysaattorin. SIGNALIZER tallentaa asetuksensa
+projektiin, joten jokaisella projektilla on oma analysaattoriasetuksensa.</p>
+
+<h3 id="install-standalone">2.2 Erillisenä sovelluksena</h3>
+
+<ol>
+  <li>Käynnistä SIGNALIZER-asennusohjelma ja valitse erillinen sovellus.</li>
+  <li>Käynnistä <code>SIGNALIZER.exe</code> Käynnistä-valikosta tai kansiosta
+      <code>C:\Program Files\SIGNALIZER</code>.</li>
+  <li>Toista mitä tahansa ääntä tietokoneella. Analysaattori näyttää sen.</li>
+</ol>
+
+<p>Erillinen sovellus muistaa viimeiset asetuksensa, ikkunan sijainnin ja äänilaitteensa.
+Seuraava käynnistys jatkaa samasta tilasta.</p>
+
+<h3 id="install-macos">2.3 macOS-järjestelmässä</h3>
+
+<p>Suorita macOS:ssä SIGNALIZERin asennuspaketti. Se asentaa VST3-liitännäisen polkuun <code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>, Audio Unitin (AU) polkuun <code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>, erillisen sovelluksen polkuun <code>/Applications/SIGNALIZER.app</code> ja ohjeet polkuun <code>/Library/Application Support/SIGNALIZER/Manuals</code>.</p>
+
+<p>Erillinen sovellus tallentaa järjestelmän äänen CoreAudio-tulon kautta. Asenna loopback-ajuri, kuten BlackHole, ja ohjaa järjestelmän lähtö siihen. SIGNALIZER valitsee loopback-ajurin automaattisesti.</p>
+
+<!--== 3 Main window =========================================================-->
+<h2 id="window">3. Pääikkuna</h2>
+
+<figure>
+  <img src="images/01-main-window.png" alt="SIGNALIZERin pääikkuna">
+  <figcaption>Kuva 1: Pääikkuna ja reaaliaikainen FFT-käyrä. Yläpalkki ylhäällä,
+  analyysikenttä sen alla, zoom-palkit oikealla ja alhaalla.</figcaption>
+</figure>
+
+<p>Ikkunassa on kolme osaa:</p>
+
+<ul>
+  <li><strong>Yläpalkki</strong> (ylhäällä). Kaikki analyysin ja näytön säätimet.</li>
+  <li><strong>Analyysikenttä</strong> (keskellä). Taajuusruudukko, käyrä tai palkit,
+      tavoiteviiva ja hiiren lukema.</li>
+  <li><strong>Zoom-palkit</strong> (oikealla ja alhaalla). Ne siirtävät ja zoomaavat kahden
+      akselin näkyvää osaa.</li>
+</ul>
+
+<p>Ikkunan kokoa voi muuttaa. Vedä reunasta tai kulmasta. Pienin koko on 1064 x 520
+pikseliä.</p>
+
+<p>Taajuusakseli kulkee 10 Hz:stä 25 kHz:iin logaritmisella asteikolla. Tasoakseli kulkee
+ylhäällä olevasta 0 dB:stä alaspäin valittuun alueeseen, 96 dB tai 144 dB. Tasoakselin
+merkinnät ovat 10 dB:n välein. Ohuet viivat ovat 2 dB:n välein.</p>
+
+<!--== 4 Header ==============================================================-->
+<h2 id="header">4. Yläpalkin säätimet</h2>
+
+<figure>
+  <img src="images/02-header.png" alt="SIGNALIZERin yläpalkki">
+  <figcaption>Kuva 2: Yläpalkki. Vasemmalta oikealle: logo, AVERAGE, SPECTRUM, COMPARE,
+  L/R, SETTINGS, freeze ja bittisyvyys.</figcaption>
+</figure>
+
+<h3 id="channel">4.1 L/R - analysoitava kanava</h3>
+
+<p>Painike näyttää <strong>L/R</strong>, <strong>L</strong> tai <strong>R</strong>. Yksi
+klikkaus vaihtaa seuraavaan tilaan:</p>
+
+<table>
+  <tr><th>Teksti</th><th>Mitä analysoidaan</th></tr>
+  <tr><td class="k">L/R</td><td>Molempien kanavien monosumma: (L + R) / 2.</td></tr>
+  <tr><td class="k">L</td><td>Vain vasen kanava.</td></tr>
+  <tr><td class="k">R</td><td>Vain oikea kanava.</td></tr>
+</table>
+
+<h3 id="bitdepth">4.2 16 BIT / 24 BIT - tasoalue</h3>
+
+<p>Painike vaihtaa näytön tasoaluetta. Yksi klikkaus vaihtaa kahden alueen välillä:</p>
+
+<table>
+  <tr><th>Teksti</th><th>Tasoalue</th></tr>
+  <tr><td class="k">16 BIT</td><td>96 dB 0 dB:n alapuolella. Tavallinen alue 16-bittiselle
+      audiolle.</td></tr>
+  <tr><td class="k">24 BIT</td><td>144 dB 0 dB:n alapuolella. Tavallinen alue 24-bittiselle
+      audiolle.</td></tr>
+</table>
+
+<p>Uusi alue näyttää aina taas koko tasonäkymän. Sama asetus on asetuspaneelissa kohdassa
+DISPLAY.</p>
+
+<h3 id="freeze">4.3 Freeze-painike</h3>
+
+<p>Lumihiutalepainike pysäyttää näytön. Viimeinen kuva jää ruutuun, ja voit tutkia sitä ilman
+muutoksia. Taustalla tehtävä analyysi jatkuu. Yksi klikkaus lisää käynnistää reaaliaikaisen
+näytön uudelleen.</p>
+
+<h3 id="average">4.4 AVERAGE - kuinka nopeasti käyrä liikkuu</h3>
+
+<p>AVERAGE tasoittaa käyrää ajan suhteen. Nuppi asettaa ajan millisekunteina, 0:sta
+10000 ms:iin. Arvolla 0 ms käyrä seuraa jokaista kuvaa. Suurempi arvo tekee käyrästä
+rauhallisemman ja helpommin luettavan.</p>
+
+<p>Nupin alla oleva pieni kenttä näyttää nykyisen arvon. Kaksoisklikkaa kenttää ja kirjoita
+luku.</p>
+
+<p>Nupin oikealla puolella oleva valikko valitsee yksikön:</p>
+
+<ul>
+  <li><strong>ms</strong>: kiinteä aika millisekunteina.</li>
+  <li><strong>1/128 ... 8/1</strong>: nuottiarvo. Aika seuraa silloin DAW-ohjelman tempoa.
+      Jos DAW ei anna tempoa, sovellus käyttää omaa tempoaan.</li>
+</ul>
+
+<h3 id="spectrum">4.5 SPECTRUM - N, 1/3 ja 1/1</h3>
+
+<p>Kolme painiketta valitsevat, mitä analyysikenttä näyttää:</p>
+
+<table>
+  <tr><th>Painike</th><th>Näyttö</th></tr>
+  <tr><td class="k">N</td><td>Tavallinen FFT-käyrä. Yksi arvo jokaista taajuuskaistaa
+      kohden.</td></tr>
+  <tr><td class="k">1/3</td><td>Kolmannesoktaavipalkit, 10 Hz:stä 25 kHz:iin.</td></tr>
+  <tr><td class="k">1/1</td><td>Kokonaiset oktaavipalkit, 10 Hz:stä 25 kHz:iin.</td></tr>
+</table>
+
+<p>Kaikki kolme tilaa käyttävät samaa tasoakselia, samaa kaltevuutta ja samaa sijaintia
+taajuusakselilla. Voit vaihtaa niiden välillä ilman uutta asetusta.</p>
+
+<h3 id="compare">4.6 COMPARE 1 2 3 - tallennetut käyrät</h3>
+
+<p>Kolme painiketta tallettavat käyriä, jotta voit verrata kahta signaalia tai kahta
+hetkeä.</p>
+
+<table>
+  <tr><th>Toiminto</th><th>Tulos</th></tr>
+  <tr><td class="k">Klikkaa tyhjää painiketta</td><td>Nykyinen käyrä tallennetaan. Painike
+      näyttää käyrän omalla värillään ja käyrä tulee näyttöön.</td></tr>
+  <tr><td class="k">Klikkaa täytettyä painiketta</td><td>Tallennettu käyrä näytetään tai
+      piilotetaan.</td></tr>
+  <tr><td class="k">Oikea klikkaus tai pidä painettuna noin 0,7 s</td><td>Paikka tyhjennetään.</td></tr>
+</table>
+
+<p>Pieni piste täytetyssä painikkeessa tarkoittaa, että käyrä on tallennettu mutta piilotettu.
+Kolmen käyrän värit asetetaan asetuspaneelissa.</p>
+
+<h3 id="settings-button">4.7 SETTINGS</h3>
+
+<p>SETTINGS-painike avaa ja sulkee asetuspaneelin. Paneeli on erillinen ikkuna liitännäisikkunan päällä. Siirrä ikkuna mihin tahansa työpöydällä vetämällä paneelin otsikkoriviä. Kohdasta 9 löydät kaikki säätimet. Paneelin oikeassa alakulmassa oleva MANUAL-painike avaa tämän ohjeen, ja sen yläpuolella oleva MANUAL LANGUAGE -valikko asettaa ohjeen kielen.</p>
+
+<!--== 5 Reading =============================================================-->
+<h2 id="reading">5. Näytön lukeminen</h2>
+
+<p>Ruudukko auttaa lukemaan arvot:</p>
+
+<ul>
+  <li><strong>Taajuusviivat</strong>: ohuet valkoiset viivat, joiden merkinnät ovat 10, 20,
+      50, 100, 200, 500 Hz ja niin edelleen 25 kHz:iin asti.</li>
+  <li><strong>Tasoviivat</strong>: ohuet valkoiset viivat 2 dB:n välein. Joka kymmenennellä
+      viivalla on merkintä, esimerkiksi 0 dB, -10, -20 ja niin edelleen.</li>
+  <li><strong>Käyrä</strong>: mitattu taso kullakin taajuudella, yksikkönä dB täydestä
+      skaalasta (dBFS).</li>
+</ul>
+
+<p>Liikuta hiirtä analyysikentän päällä, niin saat lukeman. Kolme arvoa ilmestyy osoittimen
+viereen:</p>
+
+<ul>
+  <li>taajuus hertseinä,</li>
+  <li>taso desibeleinä,</li>
+  <li>taajuuden nuotti.</li>
+</ul>
+
+<p>Lukema seuraa Display Gain -asetusta ja näyttää siksi saman tason kuin piirretty käyrä.
+Nuotti seuraa A4-vertailusäveltaajuutta ja asetuksissa valittua nuottien nimeämistä. Voit
+kytkeä lukeman pois kohdassa TUNING &amp; READOUT.</p>
+
+<!--== 6 Zoom ================================================================-->
+<h2 id="zoom">6. Zoomaaminen ja vierittäminen</h2>
+
+<figure>
+  <img src="images/07-scrollbars.png" alt="Molempien akselien zoom-palkit">
+  <figcaption>Kuva 3: Zoom-palkit. Vasemmalla: taajuuspalkki ja sen - ja + -painikkeet.
+  Oikealla: tasopalkki ja sen + ja - -painikkeet.</figcaption>
+</figure>
+
+<p>Molempia akseleita voi zoomata ja siirtää. Zoom-palkit näyttävät, mikä osa akselista on
+näkyvissä.</p>
+
+<table>
+  <tr><th>Toiminto</th><th>Tulos</th></tr>
+  <tr><td class="k">Hiiren rulla</td><td>Zoomaa taajuusakselia osoittimen kohdalta.</td></tr>
+  <tr><td class="k">Shift + hiiren rulla</td><td>Zoomaa tasoakselia osoittimen kohdalta.</td></tr>
+  <tr><td class="k">Vetäminen hiirellä</td><td>Siirtää taajuusnäkymää.</td></tr>
+  <tr><td class="k">Shift + vetäminen</td><td>Siirtää tasonäkymää.</td></tr>
+  <tr><td class="k">Zoom-palkin vetäminen</td><td>Siirtää kyseisen akselin näkymää.</td></tr>
+  <tr><td class="k">+ / - -painikkeet</td><td>Zoomaa kyseistä akselia sisään ja ulos.</td></tr>
+</table>
+
+<p>Zoom pysyy näytön rajoissa: 10 Hz:stä 25 kHz:iin ja valituissa tasorajoissa.</p>
+
+<!--== 7 Octave ==============================================================-->
+<h2 id="octave">7. Oktaavinäyttö</h2>
+
+<figure>
+  <img src="images/04-third-octave.png" alt="Kolmannesoktaavipalkit">
+  <figcaption>Kuva 4: 1/3-oktaavinäyttö. Jokainen palkki näyttää kaistansa korkeimman
+  tason.</figcaption>
+</figure>
+
+<p>Tiloissa 1/3 ja 1/1 näyttö esittää palkkeja käyrän sijaan. Jokainen palkki edustaa yhtä
+kaistaa ja näyttää sen tason. Palkki päättyy kaistan korkeimpaan kohtaan, joten palkki
+asettuu tavallisen käyrän huippujen päälle eikä hyppää viereisten kaistojen välillä.</p>
+
+<p>Palkit käyttävät samaa tasoakselia, samaa kaltevuutta ja samaa Display Gain -asetusta kuin
+käyrä. Kolmannesoktaavikaistat käyttävät standarditaajuuksia 10 Hz:stä 25 kHz:iin. Kokonaiset
+oktaavikaistat käyttävät oktaavien standardikeskitaajuuksia.</p>
+
+<p>Palkkien täyttö ja ääriviiva asetetaan asetuspaneelin kohdassa DISPLAY.</p>
+
+<!--== 8 Target ==============================================================-->
+<h2 id="target">8. Tavoitekäyrä</h2>
+
+<figure>
+  <img src="images/06-target-line.png" alt="Tavoiteviiva spektrin päällä">
+  <figcaption>Kuva 5: Oranssi tavoiteviiva, jonka kaltevuus on -4,5 dB oktaavia kohden ja
+  sijainti -18 dB.</figcaption>
+</figure>
+
+<p>Tavoitekäyrä on suora apuviiva koko spektrin yli. Se auttaa arvioimaan signaalin muotoa.
+Viiva seuraa logaritmista taajuusakselia, joten kaltevuus desibeleinä oktaavia kohden on
+suora viiva.</p>
+
+<p>Asetuspaneelissa määrität kolme asiaa: päälle tai pois, kaltevuuden ja sijainnin. Kahdeksan
+painiketta antaa tavalliset kaltevuudet yhdellä klikkauksella. Värin voit valita vapaasti.</p>
+
+<div class="note">
+  <strong>Tavoitekäyrä on vain apuviiva.</strong> Se ei muuta audiota eikä mittausta.
+</div>
+
+<!--== 9 Settings ============================================================-->
+<h2 id="settings">9. Asetuspaneeli</h2>
+
+<figure>
+  <img src="images/03-settings-panel.png" alt="Asetuspaneeli">
+  <figcaption>Kuva 6: Asetuspaneeli. Vasemmalla ANALYSIS ja DISPLAY, oikealla TUNING &amp;
+  READOUT, COMPARE COLOURS ja TARGET CURVE.</figcaption>
+</figure>
+
+<p>Klikkaa yläpalkin SETTINGS-painiketta, niin paneeli avautuu. Sulje se paneelin oikeassa yläkulmassa olevalla X:llä. Siirrä ikkuna mihin tahansa työpöydällä vetämällä paneelin otsikkoriviä. Jokainen säädin tallentuu projektiin tai erilliseen sovellukseen.</p>
+
+<p>Paneelin oikeassa alakulmassa oleva <strong>MANUAL</strong>-painike avaa tämän ohjeen
+PDF-tiedostona. Tiedosto avautuu ohjelmassa, jota tietokone käyttää PDF-tiedostoihin.</p>
+
+<p>Painikkeen yläpuolella oleva <strong>MANUAL LANGUAGE</strong> -valikko valitsee yhden 30
+kielestä. Painike avaa silloin ohjeen tällä kielellä. Jos jonkin kielen ohjetta ei ole
+asennettu, SIGNALIZER avaa englanninkielisen ohjeen.</p>
+
+<h3 id="settings-analysis">9.1 ANALYSIS</h3>
+
+<table>
+  <tr><th>Säädin</th><th>Merkitys</th></tr>
+  <tr><td class="k">FFT Size</td><td>Analyysilohkon pituus: 512, 1024, 2048, 4096,
+      8192 tai 16384 näytettä. Suuri lohko antaa tarkan taajuuserottelun ja hitaamman näytön.
+      Oletusarvo on 8192.</td></tr>
+  <tr><td class="k">FFT Overlap</td><td>Kuinka usein uusi lohko analysoidaan: 0 % (1x),
+      50 % (2x), 75 % (4x), 87,5 % (8x) tai 93,75 % (16x). Suurempi limittyminen antaa nopeamman
+      ja tasaisemman näytön. Oletusarvo on 75 %.</td></tr>
+  <tr><td class="k">Window Type</td><td>Analyysin ikkunafunktio: Rectangular, Hamming, Hann,
+      Blackman, Lanczos, Bartlett, Gauss tai Kaiser. Ikkuna muotoilee huiput ja niiden välisen
+      kohinan. Oletusarvo on Hann.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>Kallistaa koko näyttöä -18:sta +18 dB:iin oktaavia
+      kohden 1 kHz:n ympärillä. Tämä on näytön kaltevuus, joka helpottaa kokonaistasapainon
+      lukemista. Oletusarvo on 0 dB.</td></tr>
+</table>
+
+<h3 id="settings-display">9.2 DISPLAY</h3>
+
+<table>
+  <tr><th>Säädin</th><th>Merkitys</th></tr>
+  <tr><td class="k">dB Range</td><td>Akselin tasoalue, 30:stä 144 dB:iin 0 dB:n alapuolella.
+      Painikkeet 16 BIT (96 dB) ja 24 BIT (144 dB) asettavat kaksi tavallista arvoa.</td></tr>
+  <tr><td class="k">Display Gain</td><td>Siirtää piirrettyä käyrää ja palkkeja -24:stä +24
+      dB:iin. Käytä sitä hiljaisen signaalin tuomiseen kentän keskelle. Audio ja mitatut arvot
+      pysyvät muuttumattomina.</td></tr>
+  <tr><td class="k">FFT Fill</td><td>Täyttää FFT-käyrän alapuolisen alueen.</td></tr>
+  <tr><td class="k">Fill Opacity</td><td>FFT-täytön voimakkuus, 0:sta 100 %:iin.</td></tr>
+  <tr><td class="k">Octave Fill</td><td>Täyttää oktaavipalkit.</td></tr>
+  <tr><td class="k">Octave Opacity</td><td>Palkkien täytön voimakkuus, 0:sta 100 %:iin.</td></tr>
+  <tr><td class="k">Outline (px)</td><td>Käyrän ja palkkien ääriviivojen vahvuus, 0,5:stä 2,0
+      pikseliin. Oletusarvo on 1,0.</td></tr>
+</table>
+
+<h3 id="settings-tuning">9.3 TUNING &amp; READOUT</h3>
+
+<table>
+  <tr><th>Säädin</th><th>Merkitys</th></tr>
+  <tr><td class="k">A4 Reference</td><td>Nuottilukeman vertailusäveltaajuus, 415:stä 465
+      Hz:iin. Oletusarvo on 440 Hz.</td></tr>
+  <tr><td class="k">Show on hover</td><td>Kytkee hiiren lukeman päälle tai pois.</td></tr>
+  <tr><td class="k">Note Names</td><td>Int. MIDI (C3): keski-C on C3, joten 440 Hz näkyy
+      A3:na. Scientific (C4): keski-C on C4, joten 440 Hz näkyy A4:na.</td></tr>
+</table>
+
+<h3 id="settings-colours">9.4 COMPARE COLOURS</h3>
+
+<p>Kolme värikenttää asettaa kolmen tallennetun käyrän värit. Klikkaa kenttää, niin värin
+valinta avautuu. Valitsin on osa paneelia, joten voit jatkaa työtä sen ollessa auki. Sulje se
+pienellä X:llä.</p>
+
+<h3 id="settings-target">9.5 TARGET CURVE</h3>
+
+<table>
+  <tr><th>Säädin</th><th>Merkitys</th></tr>
+  <tr><td class="k">Target Line</td><td>Näyttää tai piilottaa tavoiteviivan.</td></tr>
+  <tr><td class="k">Colour</td><td>Tavoiteviivan väri. Oletusarvo on oranssi.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>Viivan kaltevuus, -6:sta +30 dB:iin oktaavia
+      kohden. Oletusarvo on -4,5 dB oktaavia kohden.</td></tr>
+  <tr><td class="k">Presets</td><td>Yksi klikkaus arvolle -6, -4,5, -3, 0, +3, +4,5, +6
+      tai +12 dB oktaavia kohden.</td></tr>
+  <tr><td class="k">Position (dB)</td><td>Viivan taso taajuudella 1 kHz, -144:stä +12
+      dB:iin. Oletusarvo on -18 dB.</td></tr>
+</table>
+
+<!--== 10 Mouse ==============================================================-->
+<h2 id="mouse">10. Hiiren toiminnot</h2>
+
+<table>
+  <tr><th>Paikka</th><th>Toiminto</th><th>Tulos</th></tr>
+  <tr><td>Yläpalkki</td><td>Klikkaa L/R</td><td>Seuraava kanavatila</td></tr>
+  <tr><td>Yläpalkki</td><td>Klikkaa 16 BIT / 24 BIT</td><td>Seuraava tasoalue</td></tr>
+  <tr><td>Yläpalkki</td><td>Klikkaa lumihiutaletta</td><td>Freeze päälle tai pois</td></tr>
+  <tr><td>Yläpalkki</td><td>Vedä AVERAGE-nuppia</td><td>Muuta tasoitusaikaa</td></tr>
+  <tr><td>Yläpalkki</td><td>Kaksoisklikkaa arvokenttää</td><td>Kirjoita aika</td></tr>
+  <tr><td>Yläpalkki</td><td>Klikkaa N, 1/3 tai 1/1</td><td>Valitse näyttötila</td></tr>
+  <tr><td>Yläpalkki</td><td>Klikkaa COMPARE 1, 2 tai 3</td><td>Tallenna, näytä tai piilota
+      käyrä</td></tr>
+  <tr><td>Yläpalkki</td><td>Oikea klikkaus painikkeeseen COMPARE</td><td>Tyhjennä paikka</td></tr>
+  <tr><td>Yläpalkki</td><td>Klikkaa SETTINGS</td><td>Avaa tai sulje asetuspaneeli</td></tr>
+  <tr><td>Analyysikenttä</td><td>Liikuta hiirtä</td><td>Näytä lukema</td></tr>
+  <tr><td>Analyysikenttä</td><td>Rulla</td><td>Zoomaa taajuusakselia</td></tr>
+  <tr><td>Analyysikenttä</td><td>Shift + rulla</td><td>Zoomaa tasoakselia</td></tr>
+  <tr><td>Analyysikenttä</td><td>Vedä</td><td>Siirrä taajuusnäkymää</td></tr>
+  <tr><td>Analyysikenttä</td><td>Shift + vedä</td><td>Siirrä tasonäkymää</td></tr>
+</table>
+
+<!--== 11 Problems ===========================================================-->
+<h2 id="problems">11. Jos jokin ei toimi</h2>
+
+<h3>Liitännäinen ei näytä käyrää</h3>
+<ul>
+  <li>Tarkista, että raidalla tai väylällä, johon SIGNALIZER on lisätty, kulkee audiota.</li>
+  <li>Tarkista, että DAW ei ole pysäytystilassa ja lähde ei ole äänetön.</li>
+  <li>Avaa asetukset ja tarkista kanavatila: pelkkä L tai R voi olla äänetön
+      yksipuolisessa signaalissa.</li>
+</ul>
+
+<h3>Erillinen sovellus ei näytä käyrää</h3>
+<ul>
+  <li>Toista ääntä tietokoneella. Sovellus analysoi järjestelmän lähdön, ei mikrofonin.</li>
+  <li>Tarkista, että ääni toistuu Windowsin oletuslähtölaitteessa.</li>
+  <li>Hyvin hiljainen materiaali jää kentän alaosaan. Siirrä käyrää ylös Display Gain
+      -asetuksella.</li>
+</ul>
+
+<h3>Käyrä näyttää karkealta</h3>
+<ul>
+  <li>Suurenna AVERAGE-arvoa, niin käyrä rauhoittuu.</li>
+  <li>Käytä suurempaa FFT Overlap -arvoa.</li>
+  <li>Käytä suurempaa FFT Size -arvoa, niin saat tarkemman taajuuserottelun.</li>
+</ul>
+
+<!--== 12 Technical ==========================================================-->
+<h2 id="technical">12. Tekniset tiedot</h2>
+
+<ul>
+  <li><strong>Tasoviite.</strong> Kentän yläreunan 0 dB tarkoittaa täyttä skaalaa
+      (0 dBFS). Siniaalto tasolla -10,5 dBFS näkyy huipussaan arvona -10,50 dB.</li>
+  <li><strong>Monosumma.</strong> Tila L/R käyttää kaavaa (L + R) / 2.</li>
+  <li><strong>Analyysi.</strong> FFT lasketaan nollatäytöllä, joten käyrässä on hienot
+      portaat. Käyrä tasoitetaan täsmälleen yhden analyysikaistan verran ja huipun korkeus
+      palautetaan sen jälkeen. Lukema näyttää mitatun arvon.</li>
+  <li><strong>Vain näyttö.</strong> FFT-asetukset, kaltevuus, Display Gain, täyttöasetukset,
+      värit ja tavoitekäyrä eivät koskaan muuta audiota, joka lähtee liitännäisestä.</li>
+  <li><strong>Tallennus.</strong> Liitännäinen tallentaa tilansa DAW-projektiin. Erillinen
+      sovellus tallentaa tilansa tiedostoon
+      <code>%APPDATA%\SIGNALIZER\SIGNALIZER.settings</code>.</li>
+</ul>
+
+<p class="colophon">
+  SIGNALIZER &ndash; PHITUNEn idea, kirjoitettu ja ohjelmoitu FreeBuffilla ja
+  Gemini 4 Hydrogenilla.<br>
+  Saatavilla ilmaiseksi kaikkialla maailmassa.
+</p>
+
+</body>
+</html>

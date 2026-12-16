@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>SIGNALIZER - Посібник користувача</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    /* Latin, Latin Extended, Cyrillic, Greek, Devanagari, CJK and Hangul. */
+    font-family: "Segoe UI", "Nirmala UI", "Microsoft YaHei", "Yu Gothic UI",
+                 "Malgun Gothic", "Arial", Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #1c1c1c;
+  }
+
+  h1 { font-size: 20pt; margin: 0 0 10pt 0; letter-spacing: 0.2pt; }
+  h2 {
+    font-size: 15pt; margin: 22pt 0 8pt 0; color: #2e6f8e;
+    border-bottom: 1.2pt solid #cfd8dd; padding-bottom: 3pt;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11.5pt; margin: 14pt 0 5pt 0; page-break-after: avoid; }
+  p { margin: 0 0 8pt 0; }
+  ul, ol { margin: 0 0 9pt 0; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt 0; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 0.6pt solid #d8dde0; }
+  th { background: #eef3f5; color: #20495c; font-weight: 600; }
+  td.k { width: 34%; font-weight: 600; }
+
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f2f4f5; padding: 0 2pt; }
+
+  figure { margin: 8pt 0 14pt 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 0.6pt solid #b9c3c8; display: block; }
+  figcaption { font-size: 8.8pt; color: #5a6a72; margin-top: 4pt; }
+
+  .page-break { page-break-after: always; }
+
+  /*== Cover ================================================================*/
+  .cover { height: 252mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  .logo-plate {
+    background: #a6a6a6;
+    padding: 12mm 10mm;
+    border-radius: 3mm;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-plate img { width: 140mm; display: block; }
+
+  .cover-title { margin-top: 26mm; text-align: center; }
+  .cover-title .name { font-size: 30pt; letter-spacing: 6pt; font-weight: 600; color: #1c1c1c; }
+  .cover-title .sub { font-size: 15pt; color: #2e6f8e; margin-top: 6pt; letter-spacing: 0.6pt; }
+  .cover-title .meta { font-size: 10pt; color: #6a777d; margin-top: 18pt; line-height: 1.7; }
+
+  /*== Contents =============================================================*/
+  .toc h2 { margin-top: 0; }
+  .toc ol { list-style: none; padding-left: 0; counter-reset: item; }
+  .toc > ol > li { counter-increment: item; margin: 0 0 7pt 0; font-size: 11pt; }
+  .toc > ol > li::before { content: counter(item) ".  "; color: #2e6f8e; font-weight: 600; }
+  .toc ol ol { margin: 4pt 0 0 14pt; }
+  .toc ol ol li { font-size: 9.8pt; color: #40525a; margin-bottom: 2pt; }
+  .toc a { color: inherit; text-decoration: none; }
+
+  .note {
+    background: #eef3f5; border-left: 2.5pt solid #2e6f8e;
+    padding: 7pt 10pt; margin: 8pt 0 12pt 0; font-size: 9.8pt;
+  }
+  .note strong { color: #20495c; }
+
+  /* Right to left languages: Arabic and Hebrew set dir="rtl" on the html element. */
+  html[dir="rtl"] body, html[dir="rtl"] td, html[dir="rtl"] th { text-align: right; }
+  html[dir="rtl"] ul, html[dir="rtl"] ol { padding-left: 0; padding-right: 16pt; }
+  html[dir="rtl"] .note { border-left: none; border-right: 2.5pt solid #2e6f8e; }
+
+  .colophon {
+    margin-top: 20mm;
+    padding-top: 6mm;
+    border-top: 0.6pt solid #d8dde0;
+    text-align: center;
+    color: #7c858a;
+    font-size: 9.5pt;
+    line-height: 1.6;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<!--== Cover =================================================================-->
+<div class="cover page-break">
+  <div class="logo-plate">
+    <img src="../LOGO - SIGNALIZER.png" alt="SIGNALIZER logo">
+  </div>
+
+  <div class="cover-title">
+    <div class="name">SIGNALIZER</div>
+    <div class="sub">Посібник користувача</div>
+    <div class="meta">
+      Версія 1.0<br>
+      Грудень 2026<br>
+      VST3/AU та Standalone<br>
+      Переклад: FreeBuff
+    </div>
+  </div>
+</div>
+
+<!--== Contents ==============================================================-->
+<div class="toc page-break">
+  <h2>Зміст</h2>
+  <ol>
+    <li><a href="#intro">Що робить SIGNALIZER</a></li>
+    <li><a href="#install">Встановлення та відкриття</a>
+      <ol>
+        <li><a href="#install-vst">Як VST3-плагін у DAW</a></li>
+        <li><a href="#install-standalone">Як окрема програма</a></li>
+        <li><a href="#install-macos">У macOS</a></li>
+      </ol>
+    </li>
+    <li><a href="#window">Головне вікно</a></li>
+    <li><a href="#header">Елементи керування в заголовку</a>
+      <ol>
+        <li><a href="#channel">L/R - канал, що аналізується</a></li>
+        <li><a href="#bitdepth">16 BIT / 24 BIT - діапазон рівня</a></li>
+        <li><a href="#freeze">Кнопка заморожування</a></li>
+        <li><a href="#average">AVERAGE - наскільки швидко рухається крива</a></li>
+        <li><a href="#spectrum">SPECTRUM - N, 1/3 та 1/1</a></li>
+        <li><a href="#compare">COMPARE 1 2 3 - збережені криві</a></li>
+        <li><a href="#settings-button">SETTINGS</a></li>
+      </ol>
+    </li>
+    <li><a href="#reading">Читання дисплея</a></li>
+    <li><a href="#zoom">Масштабування та прокручування</a></li>
+    <li><a href="#octave">Октавний дисплей</a></li>
+    <li><a href="#target">Цільова крива</a></li>
+    <li><a href="#settings">Панель налаштувань</a>
+      <ol>
+        <li><a href="#settings-analysis">ANALYSIS</a></li>
+        <li><a href="#settings-display">DISPLAY</a></li>
+        <li><a href="#settings-tuning">TUNING &amp; READOUT</a></li>
+        <li><a href="#settings-colours">COMPARE COLOURS</a></li>
+        <li><a href="#settings-target">TARGET CURVE</a></li>
+      </ol>
+    </li>
+    <li><a href="#mouse">Довідник миші</a></li>
+    <li><a href="#problems">Якщо щось не працює</a></li>
+    <li><a href="#technical">Технічні примітки</a></li>
+  </ol>
+</div>
+
+<!--== 1 Introduction ========================================================-->
+<h2 id="intro">1. Що робить SIGNALIZER</h2>
+
+<p>SIGNALIZER - це аудіоаналізатор. Він вимірює частотний вміст сигналу і показує його як
+криву або як октавні стовпчики. Дисплей стежить за сигналом у реальному часі.</p>
+
+<p>Ви можете використовувати SIGNALIZER двома способами:</p>
+
+<ul>
+  <li>Як <strong>VST3-плагін</strong> у DAW. Він аналізує аудіо у своєму слоті вставки.</li>
+  <li>Як <strong>окрема програма</strong>. Вона аналізує звук, який відтворює ваш
+      комп'ютер. Програма не відтворює жодного звуку.</li>
+</ul>
+
+<div class="note">
+  <strong>Аудіо ніколи не змінюється.</strong> SIGNALIZER лише вимірює. Він не змінює
+  сигнал, що проходить через нього. Display Gain, цільова крива та всі кольори дисплея
+  рухають лише зображення.
+</div>
+
+<p>Обидві версії виглядають однаково і мають однакові функції. Плагін призначений для
+одного треку або для master-шини. Окрема програма призначена для швидкої перевірки
+будь-якого звуку на комп'ютері без DAW.</p>
+
+<!--== 2 Installing ==========================================================-->
+<h2 id="install">2. Встановлення та відкриття</h2>
+
+<h3 id="install-vst">2.1 Як VST3-плагін у DAW</h3>
+
+<ol>
+  <li>Запустіть інсталятор SIGNALIZER.</li>
+  <li>Інсталятор копіює плагін у
+      <code>C:\Program Files\Common Files\VST3\SIGNALIZER.vst3</code>.</li>
+  <li>Відкрийте вашу DAW. У Cubase відкрийте <em>Studio &gt; VST Plug-in Manager</em> і
+      запустіть повторне сканування, якщо SIGNALIZER ще немає у списку.</li>
+  <li>Вставте SIGNALIZER на трек або на master-шину.</li>
+</ol>
+
+<p>Відкрийте вікно плагіна, щоб побачити аналізатор. SIGNALIZER зберігає свої налаштування
+в проєкті, тому кожен проєкт має власні налаштування аналізатора.</p>
+
+<h3 id="install-standalone">2.2 Як окрема програма</h3>
+
+<ol>
+  <li>Запустіть інсталятор SIGNALIZER і виберіть компонент окремої програми.</li>
+  <li>Запустіть <code>SIGNALIZER.exe</code> з меню «Пуск» або з
+      <code>C:\Program Files\SIGNALIZER</code>.</li>
+  <li>Відтворіть будь-який звук на комп'ютері. Аналізатор його покаже.</li>
+</ol>
+
+<p>Окрема програма пам'ятає останні налаштування, позицію вікна та аудіопристрій. Наступний
+запуск продовжить із тим самим станом.</p>
+
+<h3 id="install-macos">2.3 У macOS</h3>
+
+<p>У macOS запустіть інсталяційний пакет SIGNALIZER. Він встановлює плагін VST3 у <code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>, Audio Unit (AU) у <code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>, окрему програму в <code>/Applications/SIGNALIZER.app</code> та посібники в <code>/Library/Application Support/SIGNALIZER/Manuals</code>.</p>
+
+<p>Окрема програма захоплює системний звук через вхід CoreAudio. Встановіть драйвер loopback, наприклад BlackHole, і спрямуйте системний вихід до нього. SIGNALIZER автоматично вибирає драйвер loopback.</p>
+
+<!--== 3 Main window =========================================================-->
+<h2 id="window">3. Головне вікно</h2>
+
+<figure>
+  <img src="images/01-main-window.png" alt="Головне вікно SIGNALIZER">
+  <figcaption>Рисунок 1: Головне вікно з живою кривою FFT. Заголовок зверху, нижче поле
+  аналізу, смуги масштабування праворуч і знизу.</figcaption>
+</figure>
+
+<p>Вікно має три частини:</p>
+
+<ul>
+  <li><strong>Заголовок</strong> (зверху). Усі елементи керування для аналізу та
+      дисплея.</li>
+  <li><strong>Поле аналізу</strong> (центр). Частотна сітка, крива або стовпчики, цільова
+      лінія та показники миші.</li>
+  <li><strong>Смуги масштабування</strong> (праворуч і знизу). Вони рухають і масштабують
+      видиму частину двох осей.</li>
+</ul>
+
+<p>Вікно можна змінювати за розміром. Перетягніть край або кут. Найменший розмір -
+1064 x 520 пікселів.</p>
+
+<p>Частотна вісь працює від 10 Hz до 25 kHz у логарифмічному масштабі. Вісь рівня йде від
+0 dB угорі вниз до вибраного діапазону, 96 dB або 144 dB. Позначки осі рівня йдуть кроками
+по 10 dB. Тонкі лінії позначають кожні 2 dB.</p>
+
+<!--== 4 Header ==============================================================-->
+<h2 id="header">4. Елементи керування в заголовку</h2>
+
+<figure>
+  <img src="images/02-header.png" alt="Заголовок SIGNALIZER">
+  <figcaption>Рисунок 2: Заголовок. Зліва направо: логотип, AVERAGE, SPECTRUM, COMPARE,
+  L/R, SETTINGS, заморожування та розрядність.</figcaption>
+</figure>
+
+<h3 id="channel">4.1 L/R - канал, що аналізується</h3>
+
+<p>Кнопка показує <strong>L/R</strong>, <strong>L</strong> або <strong>R</strong>. Одне
+натискання перемикає на наступний режим:</p>
+
+<table>
+  <tr><th>Текст</th><th>Що аналізується</th></tr>
+  <tr><td class="k">L/R</td><td>Моно-сума обох каналів: (L + R) / 2.</td></tr>
+  <tr><td class="k">L</td><td>Лише лівий канал.</td></tr>
+  <tr><td class="k">R</td><td>Лише правий канал.</td></tr>
+</table>
+
+<h3 id="bitdepth">4.2 16 BIT / 24 BIT - діапазон рівня</h3>
+
+<p>Кнопка змінює діапазон рівня дисплея. Одне натискання перемикає між двома
+діапазонами:</p>
+
+<table>
+  <tr><th>Текст</th><th>Діапазон рівня</th></tr>
+  <tr><td class="k">16 BIT</td><td>96 dB нижче 0 dB. Звичайний діапазон для 16-бітного
+      аудіо.</td></tr>
+  <tr><td class="k">24 BIT</td><td>144 dB нижче 0 dB. Звичайний діапазон для 24-бітного
+      аудіо.</td></tr>
+</table>
+
+<p>Новий діапазон завжди знову показує повний вид рівня. Те саме налаштування є на панелі
+налаштувань під DISPLAY.</p>
+
+<h3 id="freeze">4.3 Кнопка заморожування</h3>
+
+<p>Кнопка із сніжинкою зупиняє дисплей. Останній кадр залишається на екрані, і ви можете
+його оглянути без змін. Аналіз у фоні продовжує працювати. Ще одне натискання знову
+запускає живий дисплей.</p>
+
+<h3 id="average">4.4 AVERAGE - наскільки швидко рухається крива</h3>
+
+<p>AVERAGE згладжує криву в часі. Ручка задає час у мілісекундах, від 0 до 10000 ms. При
+0 ms крива йде за кожним кадром. Більше значення робить криву спокійнішою і легшою для
+читання.</p>
+
+<p>Маленьке поле під ручкою показує поточне значення. Двічі натисніть на поле, щоб ввести
+число.</p>
+
+<p>Список праворуч від ручки вибирає одиницю:</p>
+
+<ul>
+  <li><strong>ms</strong>: фіксований час у мілісекундах.</li>
+  <li><strong>1/128 ... 8/1</strong>: нотне значення. Тоді час іде за темпом DAW. Без темпу
+      від DAW програма використовує свій внутрішній темп.</li>
+</ul>
+
+<h3 id="spectrum">4.5 SPECTRUM - N, 1/3 та 1/1</h3>
+
+<p>Три кнопки вибирають, що показує поле аналізу:</p>
+
+<table>
+  <tr><th>Кнопка</th><th>Дисплей</th></tr>
+  <tr><td class="k">N</td><td>Звичайна крива FFT. Одне значення для кожного біна частоти.</td></tr>
+  <tr><td class="k">1/3</td><td>Третьоктавні стовпчики, від 10 Hz до 25 kHz.</td></tr>
+  <tr><td class="k">1/1</td><td>Стовпчики повних октав, від 10 Hz до 25 kHz.</td></tr>
+</table>
+
+<p>Усі три режими використовують ту саму вісь рівня, той самий нахил і те саме положення на
+частотній осі. Ви можете перемикатися між ними без нового налаштування.</p>
+
+<h3 id="compare">4.6 COMPARE 1 2 3 - збережені криві</h3>
+
+<p>Три кнопки зберігають криві, щоб ви могли порівняти два сигнали або два моменти.</p>
+
+<table>
+  <tr><th>Дія</th><th>Результат</th></tr>
+  <tr><td class="k">Натиснути порожню кнопку</td><td>Поточна крива зберігається. Кнопка
+      показує криву своїм кольором, і крива з'являється на дисплеї.</td></tr>
+  <tr><td class="k">Натиснути заповнену кнопку</td><td>Збережена крива показується або
+      ховається.</td></tr>
+  <tr><td class="k">Правий клік або утримання близько 0,7 с</td><td>Слот
+      очищується.</td></tr>
+</table>
+
+<p>Маленька точка на заповненій кнопці означає, що крива збережена, але прихована. Кольори
+трьох кривих задаються на панелі налаштувань.</p>
+
+<h3 id="settings-button">4.7 SETTINGS</h3>
+
+<p>Кнопка SETTINGS відкриває і закриває панель налаштувань. Панель — це окреме вікно над вікном плагіна. Потягніть за рядок заголовка панелі, щоб перемістити вікно в будь-яке місце робочого столу. Усі елементи керування дивіться в розділі 9. Кнопка MANUAL у правому нижньому куті панелі відкриває цей посібник, а список MANUAL LANGUAGE над нею задає мову посібника.</p>
+
+<!--== 5 Reading =============================================================-->
+<h2 id="reading">5. Читання дисплея</h2>
+
+<p>Сітка допомагає читати значення:</p>
+
+<ul>
+  <li><strong>Частотні лінії</strong>: тонкі білі лінії з позначками 10, 20, 50, 100, 200,
+      500 Hz і так далі до 25 kHz.</li>
+  <li><strong>Лінії рівня</strong>: тонкі білі лінії кожні 2 dB. Кожна десята лінія має
+      позначку, наприклад 0 dB, -10, -20 і так далі.</li>
+  <li><strong>Крива</strong>: виміряний рівень на кожній частоті, у dB нижче повної шкали
+      (dBFS).</li>
+</ul>
+
+<p>Проведіть мишею над полем аналізу, щоб отримати показники. Біля вказівника з'являються
+три значення:</p>
+
+<ul>
+  <li>частота в Hz,</li>
+  <li>рівень у dB,</li>
+  <li>музична нота цієї частоти.</li>
+</ul>
+
+<p>Показники йдуть за Display Gain, тому показують той самий рівень, що й намальована крива.
+Нота йде за опорним строєм (A4) і за назвами нот, які ви задали в налаштуваннях. Показники
+можна вимкнути під TUNING &amp; READOUT.</p>
+
+<!--== 6 Zoom ================================================================-->
+<h2 id="zoom">6. Масштабування та прокручування</h2>
+
+<figure>
+  <img src="images/07-scrollbars.png" alt="Смуги масштабування обох осей">
+  <figcaption>Рисунок 3: Смуги масштабування. Ліворуч: частотна смуга з - та +. Праворуч:
+  смуга рівня з + та -.</figcaption>
+</figure>
+
+<p>Обидві осі можна масштабувати й рухати. Смуги масштабування показують, яка частина осі
+видима.</p>
+
+<table>
+  <tr><th>Дія</th><th>Результат</th></tr>
+  <tr><td class="k">Колесо миші</td><td>Масштабує частотну вісь навколо вказівника.</td></tr>
+  <tr><td class="k">Shift + колесо миші</td><td>Масштабує вісь рівня навколо
+      вказівника.</td></tr>
+  <tr><td class="k">Перетягнути мишею</td><td>Рухає вид частоти.</td></tr>
+  <tr><td class="k">Shift + перетягування</td><td>Рухає вид рівня.</td></tr>
+  <tr><td class="k">Перетягнути смугу масштабування</td><td>Рухає вид цієї осі.</td></tr>
+  <tr><td class="k">Кнопки + / -</td><td>Наближає та віддаляє цю вісь.</td></tr>
+</table>
+
+<p>Масштаб залишається в межах дисплея: від 10 Hz до 25 kHz і вибраний діапазон рівня.</p>
+
+<!--== 7 Octave ==============================================================-->
+<h2 id="octave">7. Октавний дисплей</h2>
+
+<figure>
+  <img src="images/04-third-octave.png" alt="Третьоктавні стовпчики">
+  <figcaption>Рисунок 4: Третьоктавний дисплей. Кожен стовпчик показує найвищий рівень у
+  своїй смузі.</figcaption>
+</figure>
+
+<p>У режимах 1/3 та 1/1 дисплей показує стовпчики замість кривої. Кожен стовпчик означає
+одну смугу і починається зі свого рівня. Стовпчик закінчується в найвищій точці своєї
+смуги, тому стоїть на піках звичайної кривої і не стрибає між сусідніми бінами.</p>
+
+<p>Стовпчики використовують ту саму вісь рівня, той самий нахил і той самий Display Gain,
+що й крива. Третьоктавні смуги використовують стандартні частоти від 10 Hz до 25 kHz.
+Повнооктавні смуги використовують стандартні центри октав.</p>
+
+<p>Заливка та контур стовпчиків задаються під DISPLAY на панелі налаштувань.</p>
+
+<!--== 8 Target ==============================================================-->
+<h2 id="target">8. Цільова крива</h2>
+
+<figure>
+  <img src="images/06-target-line.png" alt="Цільова лінія над спектром">
+  <figcaption>Рисунок 5: Помаранчева цільова лінія з нахилом -4,5 dB на октаву та
+  положенням -18 dB.</figcaption>
+</figure>
+
+<p>Цільова крива - це пряма напрямна лінія через весь спектр. Вона допомагає оцінити форму
+сигналу. Лінія йде за логарифмічною частотною віссю, тому нахил у dB на октаву є прямою
+лінією.</p>
+
+<p>На панелі налаштувань ви задаєте три речі: увімкнено чи вимкнено, нахил і положення.
+Вісім кнопок дають звичайні нахили одним натисканням. Можна вибрати будь-який колір.</p>
+
+<div class="note">
+  <strong>Цільова крива - лише орієнтир.</strong> Вона не змінює аудіо і не змінює
+  вимірювання.
+</div>
+
+<!--== 9 Settings ============================================================-->
+<h2 id="settings">9. Панель налаштувань</h2>
+
+<figure>
+  <img src="images/03-settings-panel.png" alt="Панель налаштувань">
+  <figcaption>Рисунок 6: Панель налаштувань. Ліворуч ANALYSIS і DISPLAY, праворуч TUNING
+  &amp; READOUT, COMPARE COLOURS і TARGET CURVE.</figcaption>
+</figure>
+
+<p>Натисніть SETTINGS у заголовку, щоб відкрити панель, і X у її правому верхньому куті, щоб закрити. Потягніть за рядок заголовка панелі, щоб перемістити вікно в будь-яке місце робочого столу. Кожен елемент керування зберігається з проєктом або з окремою програмою.</p>
+
+<p>Кнопка <strong>MANUAL</strong> у правому нижньому куті панелі відкриває цей посібник як
+файл PDF. Файл відкривається в програмі, яку ваш комп'ютер використовує для файлів PDF.</p>
+
+<p>Список <strong>MANUAL LANGUAGE</strong> над кнопкою вибирає одну з 30 мов. Тоді кнопка
+відкриває посібник цією мовою. Якщо посібник певної мови не встановлено, SIGNALIZER
+відкриває англійський посібник.</p>
+
+<h3 id="settings-analysis">9.1 ANALYSIS</h3>
+
+<table>
+  <tr><th>Елемент</th><th>Значення</th></tr>
+  <tr><td class="k">FFT Size</td><td>Довжина блоку аналізу: 512, 1024, 2048, 4096, 8192
+      або 16384 семплів. Великий блок дає дрібні частотні деталі та повільніший дисплей.
+      Типове значення - 8192.</td></tr>
+  <tr><td class="k">FFT Overlap</td><td>Як часто аналізується новий блок: 0 % (1x),
+      50 % (2x), 75 % (4x), 87,5 % (8x) або 93,75 % (16x). Більше перекриття дає швидший і
+      плавніший дисплей. Типове значення - 75 %.</td></tr>
+  <tr><td class="k">Window Type</td><td>Віконна функція аналізу: Rectangular, Hamming, Hann,
+      Blackman, Lanczos, Bartlett, Gauss або Kaiser. Вікно формує піки та шум між ними.
+      Типове значення - Hann.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>Нахиляє весь дисплей від -18 до +18 dB на октаву
+      навколо 1 kHz. Це нахил дисплея для легшого читання загального балансу. Типове
+      значення - 0 dB.</td></tr>
+</table>
+
+<h3 id="settings-display">9.2 DISPLAY</h3>
+
+<table>
+  <tr><th>Елемент</th><th>Значення</th></tr>
+  <tr><td class="k">dB Range</td><td>Діапазон рівня осі, від 30 до 144 dB нижче 0 dB.
+      Кнопки 16 BIT (96 dB) і 24 BIT (144 dB) задають два звичайні значення.</td></tr>
+  <tr><td class="k">Display Gain</td><td>Рухає намальовану криву та стовпчики від -24 до
+      +24 dB. Використовуйте, щоб підняти тихий сигнал до середини поля. Аудіо та виміряні
+      значення не змінюються.</td></tr>
+  <tr><td class="k">FFT Fill</td><td>Заповнює область під кривою FFT.</td></tr>
+  <tr><td class="k">Fill Opacity</td><td>Сила заливки FFT, від 0 до 100 %.</td></tr>
+  <tr><td class="k">Octave Fill</td><td>Заповнює октавні стовпчики.</td></tr>
+  <tr><td class="k">Octave Opacity</td><td>Сила заливки стовпчиків, від 0 до 100 %.</td></tr>
+  <tr><td class="k">Outline (px)</td><td>Товщина лінії кривої та контурів стовпчиків, від
+      0,5 до 2,0 пікселів. Типове значення - 1,0.</td></tr>
+</table>
+
+<h3 id="settings-tuning">9.3 TUNING &amp; READOUT</h3>
+
+<table>
+  <tr><th>Елемент</th><th>Значення</th></tr>
+  <tr><td class="k">A4 Reference</td><td>Опорний стрій для показу нот, від 415 до 465 Hz.
+      Типове значення - 440 Hz.</td></tr>
+  <tr><td class="k">Show on hover</td><td>Вмикає або вимикає показники миші.</td></tr>
+  <tr><td class="k">Note Names</td><td>Int. MIDI (C3): середнє C - це C3, тому 440 Hz
+      читається як A3. Scientific (C4): середнє C - це C4, тому 440 Hz читається як
+      A4.</td></tr>
+</table>
+
+<h3 id="settings-colours">9.4 COMPARE COLOURS</h3>
+
+<p>Три поля кольору задають кольори трьох збережених кривих. Натисніть поле, щоб відкрити
+вибір кольору. Вибір є частиною панелі, тому під час роботи з ним можна продовжувати
+працювати. Закрийте його маленьким X.</p>
+
+<h3 id="settings-target">9.5 TARGET CURVE</h3>
+
+<table>
+  <tr><th>Елемент</th><th>Значення</th></tr>
+  <tr><td class="k">Target Line</td><td>Показує або ховає цільову лінію.</td></tr>
+  <tr><td class="k">Colour</td><td>Колір цільової лінії. Типове значення -
+      помаранчевий.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>Нахил лінії, від -6 до +30 dB на октаву. Типове
+      значення - -4,5 dB на октаву.</td></tr>
+  <tr><td class="k">Presets</td><td>Одне натискання для -6, -4,5, -3, 0, +3, +4,5, +6 або
+      +12 dB на октаву.</td></tr>
+  <tr><td class="k">Position (dB)</td><td>Рівень лінії на 1 kHz, від -144 до +12 dB. Типове
+      значення - -18 dB.</td></tr>
+</table>
+
+<!--== 10 Mouse ==============================================================-->
+<h2 id="mouse">10. Довідник миші</h2>
+
+<table>
+  <tr><th>Місце</th><th>Дія</th><th>Результат</th></tr>
+  <tr><td>Заголовок</td><td>Натиснути L/R</td><td>Наступний режим каналу</td></tr>
+  <tr><td>Заголовок</td><td>Натиснути 16 BIT / 24 BIT</td><td>Наступний діапазон рівня</td></tr>
+  <tr><td>Заголовок</td><td>Натиснути сніжинку</td><td>Заморожування увімкнено або вимкнено</td></tr>
+  <tr><td>Заголовок</td><td>Перетягнути ручку AVERAGE</td><td>Змінити час згладжування</td></tr>
+  <tr><td>Заголовок</td><td>Двічі натиснути поле значення</td><td>Ввести час</td></tr>
+  <tr><td>Заголовок</td><td>Натиснути N, 1/3 або 1/1</td><td>Вибрати режим дисплея</td></tr>
+  <tr><td>Заголовок</td><td>Натиснути COMPARE 1, 2 або 3</td><td>Зберегти, показати або сховати криву</td></tr>
+  <tr><td>Заголовок</td><td>Правий клік на COMPARE</td><td>Очистити слот</td></tr>
+  <tr><td>Заголовок</td><td>Натиснути SETTINGS</td><td>Відкрити або закрити панель налаштувань</td></tr>
+  <tr><td>Поле аналізу</td><td>Рухати мишею</td><td>Показати показники</td></tr>
+  <tr><td>Поле аналізу</td><td>Колесо</td><td>Масштабувати частотну вісь</td></tr>
+  <tr><td>Поле аналізу</td><td>Shift + колесо</td><td>Масштабувати вісь рівня</td></tr>
+  <tr><td>Поле аналізу</td><td>Перетягування</td><td>Рухати вид частоти</td></tr>
+  <tr><td>Поле аналізу</td><td>Shift + перетягування</td><td>Рухати вид рівня</td></tr>
+</table>
+
+<!--== 11 Problems ===========================================================-->
+<h2 id="problems">11. Якщо щось не працює</h2>
+
+<h3>Плагін не показує криву</h3>
+<ul>
+  <li>Перевірте, що аудіо йде на треку або шині, де вставлено SIGNALIZER.</li>
+  <li>Перевірте, що DAW не стоїть у режимі зупинки з беззвучним джерелом.</li>
+  <li>Відкрийте налаштування і перевірте режим каналу: лише L або R може бути тихим на
+      однобічному сигналі.</li>
+</ul>
+
+<h3>Окрема програма не показує криву</h3>
+<ul>
+  <li>Відтворіть звук на комп'ютері. Програма аналізує вихід системи, а не
+      мікрофон.</li>
+  <li>Перевірте, що звук іде на типовий пристрій виводу Windows.</li>
+  <li>Дуже тихий матеріал лежить низько в полі. Використовуйте Display Gain, щоб підняти
+      криву.</li>
+</ul>
+
+<h3>Крива виглядає грубою</h3>
+<ul>
+  <li>Підніміть AVERAGE, щоб заспокоїти криву.</li>
+  <li>Використовуйте більше FFT Overlap.</li>
+  <li>Використовуйте більший FFT Size для більшої частотної деталізації.</li>
+</ul>
+
+<!--== 12 Technical ==========================================================-->
+<h2 id="technical">12. Технічні примітки</h2>
+
+<ul>
+  <li><strong>Опорний рівень.</strong> 0 dB угорі поля означає повну шкалу (0 dBFS). Синус
+      на -10,5 dBFS читається як -10,50 dB на своєму піку.</li>
+  <li><strong>Моно-сума.</strong> Режим L/R використовує (L + R) / 2.</li>
+  <li><strong>Аналіз.</strong> FFT працює з доповненням нулями, тому крива має дрібні
+      кроки. Крива згладжується рівно на один бін аналізу, а висоту піку потім
+      відновлюють. Показники показують виміряне значення.</li>
+  <li><strong>Лише дисплей.</strong> Налаштування FFT, нахил, Display Gain, параметри
+      заливки, кольори та цільова крива ніколи не змінюють аудіо, що виходить із
+      плагіна.</li>
+  <li><strong>Зберігання.</strong> Плагін зберігає свій стан у проєкті DAW. Окрема
+      програма зберігає свій стан у
+      <code>%APPDATA%\SIGNALIZER\SIGNALIZER.settings</code>.</li>
+</ul>
+
+<p class="colophon">
+  SIGNALIZER &ndash; ідея PHITUNE, написано й запрограмовано з FreeBuff та
+  Gemini 4 Hydrogen.<br>
+  Доступно безкоштовно в усьому світі.
+</p>
+
+</body>
+</html>

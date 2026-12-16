@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Panduan Pengguna SIGNALIZER</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    /* Latin, Latin Extended, Cyrillic, Greek, Devanagari, CJK and Hangul. */
+    font-family: "Segoe UI", "Nirmala UI", "Microsoft YaHei", "Yu Gothic UI",
+                 "Malgun Gothic", "Arial", Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #1c1c1c;
+  }
+
+  h1 { font-size: 20pt; margin: 0 0 10pt 0; letter-spacing: 0.2pt; }
+  h2 {
+    font-size: 15pt; margin: 22pt 0 8pt 0; color: #2e6f8e;
+    border-bottom: 1.2pt solid #cfd8dd; padding-bottom: 3pt;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11.5pt; margin: 14pt 0 5pt 0; page-break-after: avoid; }
+  p { margin: 0 0 8pt 0; }
+  ul, ol { margin: 0 0 9pt 0; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt 0; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 0.6pt solid #d8dde0; }
+  th { background: #eef3f5; color: #20495c; font-weight: 600; }
+  td.k { width: 34%; font-weight: 600; }
+
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f2f4f5; padding: 0 2pt; }
+
+  figure { margin: 8pt 0 14pt 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 0.6pt solid #b9c3c8; display: block; }
+  figcaption { font-size: 8.8pt; color: #5a6a72; margin-top: 4pt; }
+
+  .page-break { page-break-after: always; }
+
+  /*== Cover ================================================================*/
+  .cover { height: 252mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  .logo-plate {
+    background: #a6a6a6;
+    padding: 12mm 10mm;
+    border-radius: 3mm;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-plate img { width: 140mm; display: block; }
+
+  .cover-title { margin-top: 26mm; text-align: center; }
+  .cover-title .name { font-size: 30pt; letter-spacing: 6pt; font-weight: 600; color: #1c1c1c; }
+  .cover-title .sub { font-size: 15pt; color: #2e6f8e; margin-top: 6pt; letter-spacing: 0.6pt; }
+  .cover-title .meta { font-size: 10pt; color: #6a777d; margin-top: 18pt; line-height: 1.7; }
+
+  /*== Contents =============================================================*/
+  .toc h2 { margin-top: 0; }
+  .toc ol { list-style: none; padding-left: 0; counter-reset: item; }
+  .toc > ol > li { counter-increment: item; margin: 0 0 7pt 0; font-size: 11pt; }
+  .toc > ol > li::before { content: counter(item) ".  "; color: #2e6f8e; font-weight: 600; }
+  .toc ol ol { margin: 4pt 0 0 14pt; }
+  .toc ol ol li { font-size: 9.8pt; color: #40525a; margin-bottom: 2pt; }
+  .toc a { color: inherit; text-decoration: none; }
+
+  .note {
+    background: #eef3f5; border-left: 2.5pt solid #2e6f8e;
+    padding: 7pt 10pt; margin: 8pt 0 12pt 0; font-size: 9.8pt;
+  }
+  .note strong { color: #20495c; }
+
+  /* Right to left languages: Arabic and Hebrew set dir="rtl" on the html element. */
+  html[dir="rtl"] body, html[dir="rtl"] td, html[dir="rtl"] th { text-align: right; }
+  html[dir="rtl"] ul, html[dir="rtl"] ol { padding-left: 0; padding-right: 16pt; }
+  html[dir="rtl"] .note { border-left: none; border-right: 2.5pt solid #2e6f8e; }
+
+  .colophon {
+    margin-top: 20mm;
+    padding-top: 6mm;
+    border-top: 0.6pt solid #d8dde0;
+    text-align: center;
+    color: #7c858a;
+    font-size: 9.5pt;
+    line-height: 1.6;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<!--== Cover =================================================================-->
+<div class="cover page-break">
+  <div class="logo-plate">
+    <img src="../LOGO - SIGNALIZER.png" alt="SIGNALIZER logo">
+  </div>
+
+  <div class="cover-title">
+    <div class="name">SIGNALIZER</div>
+    <div class="sub">Panduan Pengguna</div>
+    <div class="meta">
+      Versi 1.0<br>
+      Desember 2026<br>
+      VST3/AU dan Standalone<br>
+      Diterjemahkan oleh FreeBuff
+    </div>
+  </div>
+</div>
+
+<!--== Contents ==============================================================-->
+<div class="toc page-break">
+  <h2>Daftar Isi</h2>
+  <ol>
+    <li><a href="#intro">Apa yang dilakukan SIGNALIZER</a></li>
+    <li><a href="#install">Memasang dan membuka</a>
+      <ol>
+        <li><a href="#install-vst">Sebagai plugin VST3 di DAW</a></li>
+        <li><a href="#install-standalone">Sebagai aplikasi standalone</a></li>
+        <li><a href="#install-macos">Di macOS</a></li>
+      </ol>
+    </li>
+    <li><a href="#window">Jendela utama</a></li>
+    <li><a href="#header">Kontrol di header</a>
+      <ol>
+        <li><a href="#channel">L/R - kanal yang dianalisis</a></li>
+        <li><a href="#bitdepth">16 BIT / 24 BIT - rentang level</a></li>
+        <li><a href="#freeze">Tombol freeze</a></li>
+        <li><a href="#average">AVERAGE - seberapa cepat kurva bergerak</a></li>
+        <li><a href="#spectrum">SPECTRUM - N, 1/3 dan 1/1</a></li>
+        <li><a href="#compare">COMPARE 1 2 3 - kurva tersimpan</a></li>
+        <li><a href="#settings-button">SETTINGS</a></li>
+      </ol>
+    </li>
+    <li><a href="#reading">Membaca tampilan</a></li>
+    <li><a href="#zoom">Zoom dan menggulir</a></li>
+    <li><a href="#octave">Tampilan oktaf</a></li>
+    <li><a href="#target">Kurva target</a></li>
+    <li><a href="#settings">Panel pengaturan</a>
+      <ol>
+        <li><a href="#settings-analysis">ANALYSIS</a></li>
+        <li><a href="#settings-display">DISPLAY</a></li>
+        <li><a href="#settings-tuning">TUNING &amp; READOUT</a></li>
+        <li><a href="#settings-colours">COMPARE COLOURS</a></li>
+        <li><a href="#settings-target">TARGET CURVE</a></li>
+      </ol>
+    </li>
+    <li><a href="#mouse">Referensi mouse</a></li>
+    <li><a href="#problems">Bila ada yang tidak bekerja</a></li>
+    <li><a href="#technical">Catatan teknis</a></li>
+  </ol>
+</div>
+
+<!--== 1 Introduction ========================================================-->
+<h2 id="intro">1. Apa yang dilakukan SIGNALIZER</h2>
+
+<p>SIGNALIZER adalah penganalisis audio. SIGNALIZER mengukur isi frekuensi sebuah sinyal dan
+menampilkannya sebagai kurva atau sebagai batang oktaf. Tampilan mengikuti sinyal secara
+waktu nyata.</p>
+
+<p>Anda dapat memakai SIGNALIZER dengan dua cara:</p>
+
+<ul>
+  <li>Sebagai <strong>plugin VST3</strong> di DAW. SIGNALIZER menganalisis audio di dalam slot
+      insert-nya.</li>
+  <li>Sebagai <strong>aplikasi standalone</strong>. Aplikasi menganalisis suara yang diputar
+      komputer Anda. Aplikasi tidak memutar audio apa pun.</li>
+</ul>
+
+<div class="note">
+  <strong>Audio tidak pernah diubah.</strong> SIGNALIZER hanya mengukur. SIGNALIZER tidak
+  mengubah sinyal yang melewatinya. Display Gain, kurva target dan semua warna tampilan hanya
+  menggeser gambar.
+</div>
+
+<p>Kedua versi tampak sama dan memiliki fungsi yang sama. Plugin ditujukan untuk satu track atau
+bus master. Aplikasi standalone ditujukan untuk pemeriksaan cepat suara apa pun di komputer,
+tanpa DAW.</p>
+
+<!--== 2 Installing ==========================================================-->
+<h2 id="install">2. Memasang dan membuka</h2>
+
+<h3 id="install-vst">2.1 Sebagai plugin VST3 di DAW</h3>
+
+<ol>
+  <li>Jalankan installer SIGNALIZER.</li>
+  <li>Installer menyalin plugin ke
+      <code>C:\Program Files\Common Files\VST3\SIGNALIZER.vst3</code>.</li>
+  <li>Buka DAW Anda. Di Cubase, buka <em>Studio &gt; VST Plug-in Manager</em> dan mulai
+      rescan bila SIGNALIZER belum ada di daftar.</li>
+  <li>Sisipkan SIGNALIZER pada sebuah track atau pada bus master.</li>
+</ol>
+
+<p>Buka jendela plugin untuk melihat penganalisis. SIGNALIZER menyimpan pengaturannya di proyek,
+jadi setiap proyek menyimpan pengaturan penganalisisnya sendiri.</p>
+
+<h3 id="install-standalone">2.2 Sebagai aplikasi standalone</h3>
+
+<ol>
+  <li>Jalankan installer SIGNALIZER dan pilih komponen standalone.</li>
+  <li>Mulai <code>SIGNALIZER.exe</code> dari menu Start atau dari
+      <code>C:\Program Files\SIGNALIZER</code>.</li>
+  <li>Putar suara apa pun di komputer. Penganalisis menampilkannya.</li>
+</ol>
+
+<p>Aplikasi standalone mengingat pengaturan terakhir, posisi jendela dan perangkat audionya.
+Saat dijalankan berikutnya, aplikasi melanjutkan dengan keadaan yang sama.</p>
+
+<h3 id="install-macos">2.3 Di macOS</h3>
+
+<p>Di macOS, jalankan paket pemasang SIGNALIZER. Paket ini memasang plugin VST3 ke <code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>, Audio Unit (AU) ke <code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>, aplikasi standalone ke <code>/Applications/SIGNALIZER.app</code>, dan panduan pengguna ke <code>/Library/Application Support/SIGNALIZER/Manuals</code>.</p>
+
+<p>Aplikasi standalone menangkap audio sistem melalui input CoreAudio. Pasang driver loopback seperti BlackHole dan arahkan keluaran sistem ke sana. SIGNALIZER memilih driver loopback secara otomatis.</p>
+
+<!--== 3 Main window =========================================================-->
+<h2 id="window">3. Jendela utama</h2>
+
+<figure>
+  <img src="images/01-main-window.png" alt="Jendela utama SIGNALIZER">
+  <figcaption>Gambar 1: Jendela utama dengan kurva FFT langsung. Header di atas, bidang
+  analisis di bawah, batang zoom di kanan dan di bawah.</figcaption>
+</figure>
+
+<p>Jendela memiliki tiga bagian:</p>
+
+<ul>
+  <li><strong>Header</strong> (atas). Semua kontrol untuk analisis dan untuk tampilan.</li>
+  <li><strong>Bidang analisis</strong> (tengah). Kisi frekuensi, kurva atau batang, garis
+      target dan pembacaan mouse.</li>
+  <li><strong>Batang zoom</strong> (kanan dan bawah). Batang ini menggeser dan memperbesar
+      bagian sumbu yang terlihat.</li>
+</ul>
+
+<p>Jendela dapat diubah ukurannya. Tarik tepi atau sudut. Ukuran terkecil 1064 x 520 piksel.</p>
+
+<p>Sumbu frekuensi berjalan dari 10 Hz sampai 25 kHz pada skala logaritmik. Sumbu level berjalan
+dari 0 dB di atas turun ke rentang yang dipilih, 96 dB atau 144 dB. Label sumbu level berjarak
+10 dB. Garis tipis menandai setiap 2 dB.</p>
+
+<!--== 4 Header ==============================================================-->
+<h2 id="header">4. Kontrol di header</h2>
+
+<figure>
+  <img src="images/02-header.png" alt="Header SIGNALIZER">
+  <figcaption>Gambar 2: Header. Dari kiri ke kanan: logo, AVERAGE, SPECTRUM, COMPARE, L/R,
+  SETTINGS, freeze dan kedalaman bit.</figcaption>
+</figure>
+
+<h3 id="channel">4.1 L/R - kanal yang dianalisis</h3>
+
+<p>Tombol menampilkan <strong>L/R</strong>, <strong>L</strong> atau <strong>R</strong>. Satu
+klik pindah ke mode berikutnya:</p>
+
+<table>
+  <tr><th>Teks</th><th>Yang dianalisis</th></tr>
+  <tr><td class="k">L/R</td><td>Jumlah mono kedua kanal: (L + R) / 2.</td></tr>
+  <tr><td class="k">L</td><td>Hanya kanal kiri.</td></tr>
+  <tr><td class="k">R</td><td>Hanya kanal kanan.</td></tr>
+</table>
+
+<h3 id="bitdepth">4.2 16 BIT / 24 BIT - rentang level</h3>
+
+<p>Tombol mengubah rentang level tampilan. Satu klik berpindah antara dua rentang:</p>
+
+<table>
+  <tr><th>Teks</th><th>Rentang level</th></tr>
+  <tr><td class="k">16 BIT</td><td>96 dB di bawah 0 dB. Rentang biasa untuk audio 16 bit.</td></tr>
+  <tr><td class="k">24 BIT</td><td>144 dB di bawah 0 dB. Rentang biasa untuk audio 24 bit.</td></tr>
+</table>
+
+<p>Rentang baru selalu menampilkan tampilan level penuh lagi. Pengaturan yang sama ada di panel
+pengaturan di bawah DISPLAY.</p>
+
+<h3 id="freeze">4.3 Tombol freeze</h3>
+
+<p>Tombol dengan kepingan salju menghentikan tampilan. Bingkai terakhir tetap di layar dan Anda
+dapat memeriksanya tanpa perubahan. Analisis di latar belakang tetap berjalan. Satu klik lagi
+memulai tampilan langsung kembali.</p>
+
+<h3 id="average">4.4 AVERAGE - seberapa cepat kurva bergerak</h3>
+
+<p>AVERAGE menghaluskan kurva sepanjang waktu. Kenop mengatur waktu dalam milidetik, dari 0
+sampai 10000 ms. Pada 0 ms kurva mengikuti setiap bingkai. Nilai lebih tinggi membuat kurva
+lebih tenang dan lebih mudah dibaca.</p>
+
+<p>Bidang kecil di bawah kenop menampilkan nilai saat ini. Klik dua kali bidang itu untuk
+mengetik angka.</p>
+
+<p>Daftar turun di kanan kenop memilih satuan:</p>
+
+<ul>
+  <li><strong>ms</strong>: waktu tetap dalam milidetik.</li>
+  <li><strong>1/128 ... 8/1</strong>: nilai not. Waktu lalu mengikuti tempo DAW. Tanpa tempo
+      dari DAW, aplikasi memakai tempo internalnya.</li>
+</ul>
+
+<h3 id="spectrum">4.5 SPECTRUM - N, 1/3 dan 1/1</h3>
+
+<p>Tiga tombol memilih apa yang ditampilkan bidang analisis:</p>
+
+<table>
+  <tr><th>Tombol</th><th>Tampilan</th></tr>
+  <tr><td class="k">N</td><td>Kurva FFT normal. Satu nilai untuk setiap bin frekuensi.</td></tr>
+  <tr><td class="k">1/3</td><td>Batang sepertiga oktaf, dari 10 Hz sampai 25 kHz.</td></tr>
+  <tr><td class="k">1/1</td><td>Batang oktaf penuh, dari 10 Hz sampai 25 kHz.</td></tr>
+</table>
+
+<p>Ketiga mode memakai sumbu level yang sama, kemiringan yang sama dan posisi yang sama pada
+sumbu frekuensi. Anda dapat berpindah di antaranya tanpa pengaturan baru.</p>
+
+<h3 id="compare">4.6 COMPARE 1 2 3 - kurva tersimpan</h3>
+
+<p>Tiga tombol menyimpan kurva, sehingga Anda dapat membandingkan dua sinyal atau dua momen.</p>
+
+<table>
+  <tr><th>Tindakan</th><th>Hasil</th></tr>
+  <tr><td class="k">Klik tombol kosong</td><td>Kurva saat ini disimpan. Tombol menampilkan
+      kurva dalam warnanya dan kurva muncul di tampilan.</td></tr>
+  <tr><td class="k">Klik tombol terisi</td><td>Kurva tersimpan ditampilkan atau
+      disembunyikan.</td></tr>
+  <tr><td class="k">Klik kanan, atau tahan tekan sekitar 0,7 s</td><td>Slot dikosongkan.</td></tr>
+</table>
+
+<p>Titik kecil pada tombol terisi berarti kurva tersimpan tetapi disembunyikan. Warna ketiga
+kurva diatur di panel pengaturan.</p>
+
+<h3 id="settings-button">4.7 SETTINGS</h3>
+
+<p>Tombol SETTINGS membuka dan menutup panel pengaturan. Panel adalah jendela terpisah di atas jendela plugin. Seret baris judul panel untuk memindahkan jendela ke mana saja di desktop. Lihat bagian 9 untuk setiap kontrol. Tombol MANUAL di kanan bawah panel membuka panduan ini, dan dropdown MANUAL LANGUAGE di atasnya mengatur bahasa panduan.</p>
+
+<!--== 5 Reading =============================================================-->
+<h2 id="reading">5. Membaca tampilan</h2>
+
+<p>Kisi membantu Anda membaca nilai:</p>
+
+<ul>
+  <li><strong>Garis frekuensi</strong>: garis putih tipis dengan label pada 10, 20, 50, 100,
+      200, 500 Hz dan seterusnya sampai 25 kHz.</li>
+  <li><strong>Garis level</strong>: garis putih tipis setiap 2 dB. Setiap garis kesepuluh
+      memiliki label, misalnya 0 dB, -10, -20 dan seterusnya.</li>
+  <li><strong>Kurva</strong>: level terukur pada setiap frekuensi, dalam dB di bawah full
+      scale (dBFS).</li>
+</ul>
+
+<p>Gerakkan mouse di atas bidang analisis untuk mendapat pembacaan. Tiga nilai muncul di dekat
+penunjuk:</p>
+
+<ul>
+  <li>frekuensi dalam Hz,</li>
+  <li>level dalam dB,</li>
+  <li>nada musik dari frekuensi itu.</li>
+</ul>
+
+<p>Pembacaan mengikuti Display Gain, jadi menampilkan level yang sama dengan kurva yang digambar.
+Nada mengikuti nada acuan (A4) dan penamaan nada yang Anda atur di pengaturan. Anda dapat
+mematikan pembacaan di bawah TUNING &amp; READOUT.</p>
+
+<!--== 6 Zoom ================================================================-->
+<h2 id="zoom">6. Zoom dan menggulir</h2>
+
+<figure>
+  <img src="images/07-scrollbars.png" alt="Batang zoom kedua sumbu">
+  <figcaption>Gambar 3: Batang zoom. Kiri: batang frekuensi dengan - dan +. Kanan: batang
+  level dengan + dan -.</figcaption>
+</figure>
+
+<p>Kedua sumbu dapat di-zoom dan digeser. Batang zoom menunjukkan bagian sumbu mana yang
+terlihat.</p>
+
+<table>
+  <tr><th>Tindakan</th><th>Hasil</th></tr>
+  <tr><td class="k">Roda mouse</td><td>Memperbesar sumbu frekuensi di sekitar penunjuk.</td></tr>
+  <tr><td class="k">Shift + roda mouse</td><td>Memperbesar sumbu level di sekitar
+      penunjuk.</td></tr>
+  <tr><td class="k">Tarik dengan mouse</td><td>Menggeser tampilan frekuensi.</td></tr>
+  <tr><td class="k">Shift + tarik</td><td>Menggeser tampilan level.</td></tr>
+  <tr><td class="k">Tarik batang zoom</td><td>Menggeser tampilan sumbu itu.</td></tr>
+  <tr><td class="k">Tombol + / -</td><td>Zoom masuk dan keluar pada sumbu itu.</td></tr>
+</table>
+
+<p>Zoom tetap di dalam batas tampilan: 10 Hz sampai 25 kHz dan rentang level yang dipilih.</p>
+
+<!--== 7 Octave ==============================================================-->
+<h2 id="octave">7. Tampilan oktaf</h2>
+
+<figure>
+  <img src="images/04-third-octave.png" alt="Batang sepertiga oktaf">
+  <figcaption>Gambar 4: Tampilan 1/3 oktaf. Setiap batang menampilkan level tertinggi di
+  dalam bandnya.</figcaption>
+</figure>
+
+<p>Pada mode 1/3 dan 1/1 tampilan menunjukkan batang, bukan kurva. Setiap batang mewakili satu
+band dan mulai pada levelnya. Batang berakhir di titik tertinggi di dalam bandnya, jadi batang
+duduk pada puncak kurva normal dan tidak melompat di antara bin tetangga.</p>
+
+<p>Batang memakai sumbu level yang sama, kemiringan yang sama dan Display Gain yang sama dengan
+kurva. Band sepertiga oktaf memakai frekuensi standar dari 10 Hz sampai 25 kHz. Band oktaf
+penuh memakai pusat oktaf standar.</p>
+
+<p>Isian dan garis tepi batang diatur di bawah DISPLAY di panel pengaturan.</p>
+
+<!--== 8 Target ==============================================================-->
+<h2 id="target">8. Kurva target</h2>
+
+<figure>
+  <img src="images/06-target-line.png" alt="Garis target di atas spektrum">
+  <figcaption>Gambar 5: Garis target oranye dengan kemiringan -4,5 dB per oktaf dan posisi
+  -18 dB.</figcaption>
+</figure>
+
+<p>Kurva target adalah garis panduan lurus di seluruh spektrum. Garis ini membantu Anda menilai
+bentuk sinyal. Garis mengikuti sumbu frekuensi logaritmik, jadi kemiringan dalam dB per oktaf
+adalah garis lurus.</p>
+
+<p>Anda mengatur tiga hal di panel pengaturan: hidup atau mati, kemiringan, dan posisi. Delapan
+tombol memberi kemiringan biasa dengan satu klik. Anda dapat memilih warna apa pun.</p>
+
+<div class="note">
+  <strong>Kurva target hanya panduan.</strong> Kurva ini tidak mengubah audio dan tidak
+  mengubah pengukuran.
+</div>
+
+<!--== 9 Settings ============================================================-->
+<h2 id="settings">9. Panel pengaturan</h2>
+
+<figure>
+  <img src="images/03-settings-panel.png" alt="Panel pengaturan">
+  <figcaption>Gambar 6: Panel pengaturan. ANALYSIS dan DISPLAY di kiri, TUNING &amp; READOUT,
+  COMPARE COLOURS dan TARGET CURVE di kanan.</figcaption>
+</figure>
+
+<p>Klik SETTINGS di header untuk membuka panel, dan X di kanan atas panel untuk menutupnya. Seret baris judul panel untuk memindahkan jendela ke mana saja di desktop. Setiap kontrol disimpan bersama proyek atau bersama aplikasi standalone.</p>
+
+<p>Tombol <strong>MANUAL</strong> di kanan bawah panel membuka panduan ini sebagai berkas PDF.
+Berkas terbuka di program yang dipakai komputer Anda untuk berkas PDF.</p>
+
+<p>Dropdown <strong>MANUAL LANGUAGE</strong> di atas tombol memilih salah satu dari 30 bahasa.
+Tombol lalu membuka panduan dalam bahasa itu. Bila panduan suatu bahasa belum terpasang,
+SIGNALIZER membuka panduan bahasa Inggris.</p>
+
+<h3 id="settings-analysis">9.1 ANALYSIS</h3>
+
+<table>
+  <tr><th>Kontrol</th><th>Arti</th></tr>
+  <tr><td class="k">FFT Size</td><td>Panjang blok analisis: 512, 1024, 2048, 4096, 8192 atau
+      16384 sampel. Blok besar memberi detail frekuensi halus dan tampilan lebih lambat.
+      Bawaannya 8192.</td></tr>
+  <tr><td class="k">FFT Overlap</td><td>Seberapa sering blok baru dianalisis: 0 % (1x),
+      50 % (2x), 75 % (4x), 87,5 % (8x) atau 93,75 % (16x). Overlap lebih besar memberi
+      tampilan lebih cepat dan lebih halus. Bawaannya 75 %.</td></tr>
+  <tr><td class="k">Window Type</td><td>Fungsi jendela analisis: Rectangular, Hamming, Hann,
+      Blackman, Lanczos, Bartlett, Gauss atau Kaiser. Jendela membentuk puncak dan derau di
+      antaranya. Bawaannya Hann.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>Memiringkan seluruh tampilan dari -18 sampai
+      +18 dB per oktaf di sekitar 1 kHz. Ini kemiringan tampilan agar keseimbangan keseluruhan
+      lebih mudah dibaca. Bawaannya 0 dB.</td></tr>
+</table>
+
+<h3 id="settings-display">9.2 DISPLAY</h3>
+
+<table>
+  <tr><th>Kontrol</th><th>Arti</th></tr>
+  <tr><td class="k">dB Range</td><td>Rentang level sumbu, dari 30 sampai 144 dB di bawah
+      0 dB. Tombol 16 BIT (96 dB) dan 24 BIT (144 dB) mengatur dua nilai yang biasa.</td></tr>
+  <tr><td class="k">Display Gain</td><td>Menggeser kurva yang digambar dan batang dari -24
+      sampai +24 dB. Pakai ini untuk membawa sinyal pelan ke tengah bidang. Audio dan nilai
+      terukur tidak berubah.</td></tr>
+  <tr><td class="k">FFT Fill</td><td>Mengisi bidang di bawah kurva FFT.</td></tr>
+  <tr><td class="k">Fill Opacity</td><td>Kekuatan isian FFT, 0 sampai 100 %.</td></tr>
+  <tr><td class="k">Octave Fill</td><td>Mengisi batang oktaf.</td></tr>
+  <tr><td class="k">Octave Opacity</td><td>Kekuatan isian batang, 0 sampai 100 %.</td></tr>
+  <tr><td class="k">Outline (px)</td><td>Ketebalan garis kurva dan garis tepi batang, dari 0,5
+      sampai 2,0 piksel. Bawaannya 1,0.</td></tr>
+</table>
+
+<h3 id="settings-tuning">9.3 TUNING &amp; READOUT</h3>
+
+<table>
+  <tr><th>Kontrol</th><th>Arti</th></tr>
+  <tr><td class="k">A4 Reference</td><td>Nada acuan untuk pembacaan nada, dari 415 sampai
+      465 Hz. Bawaannya 440 Hz.</td></tr>
+  <tr><td class="k">Show on hover</td><td>Menyalakan atau mematikan pembacaan mouse.</td></tr>
+  <tr><td class="k">Note Names</td><td>Int. MIDI (C3): C tengah adalah C3, jadi 440 Hz
+      terbaca A3. Scientific (C4): C tengah adalah C4, jadi 440 Hz terbaca A4.</td></tr>
+</table>
+
+<h3 id="settings-colours">9.4 COMPARE COLOURS</h3>
+
+<p>Tiga bidang warna mengatur warna ketiga kurva tersimpan. Klik sebuah bidang untuk membuka
+pemilih warna. Pemilih adalah bagian dari panel, jadi Anda dapat terus bekerja selama pemilih
+terbuka. Tutup dengan X kecil.</p>
+
+<h3 id="settings-target">9.5 TARGET CURVE</h3>
+
+<table>
+  <tr><th>Kontrol</th><th>Arti</th></tr>
+  <tr><td class="k">Target Line</td><td>Menampilkan atau menyembunyikan garis target.</td></tr>
+  <tr><td class="k">Colour</td><td>Warna garis target. Bawaannya oranye.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>Kemiringan garis, dari -6 sampai +30 dB per oktaf.
+      Bawaannya -4,5 dB per oktaf.</td></tr>
+  <tr><td class="k">Presets</td><td>Satu klik untuk -6, -4,5, -3, 0, +3, +4,5, +6 atau +12 dB
+      per oktaf.</td></tr>
+  <tr><td class="k">Position (dB)</td><td>Level garis pada 1 kHz, dari -144 sampai +12 dB.
+      Bawaannya -18 dB.</td></tr>
+</table>
+
+<!--== 10 Mouse ==============================================================-->
+<h2 id="mouse">10. Referensi mouse</h2>
+
+<table>
+  <tr><th>Tempat</th><th>Tindakan</th><th>Hasil</th></tr>
+  <tr><td>Header</td><td>Klik L/R</td><td>Mode kanal berikutnya</td></tr>
+  <tr><td>Header</td><td>Klik 16 BIT / 24 BIT</td><td>Rentang level berikutnya</td></tr>
+  <tr><td>Header</td><td>Klik kepingan salju</td><td>Freeze hidup atau mati</td></tr>
+  <tr><td>Header</td><td>Tarik knob AVERAGE</td><td>Ubah waktu penghalusan</td></tr>
+  <tr><td>Header</td><td>Klik dua kali bidang nilai</td><td>Ketik waktu</td></tr>
+  <tr><td>Header</td><td>Klik N, 1/3 atau 1/1</td><td>Pilih mode tampilan</td></tr>
+  <tr><td>Header</td><td>Klik COMPARE 1, 2 atau 3</td><td>Simpan, tampilkan atau sembunyikan
+      kurva</td></tr>
+  <tr><td>Header</td><td>Klik kanan COMPARE</td><td>Kosongkan slot</td></tr>
+  <tr><td>Header</td><td>Klik SETTINGS</td><td>Buka atau tutup panel pengaturan</td></tr>
+  <tr><td>Bidang analisis</td><td>Gerakkan mouse</td><td>Tampilkan pembacaan</td></tr>
+  <tr><td>Bidang analisis</td><td>Roda</td><td>Zoom sumbu frekuensi</td></tr>
+  <tr><td>Bidang analisis</td><td>Shift + roda</td><td>Zoom sumbu level</td></tr>
+  <tr><td>Bidang analisis</td><td>Tarik</td><td>Geser tampilan frekuensi</td></tr>
+  <tr><td>Bidang analisis</td><td>Shift + tarik</td><td>Geser tampilan level</td></tr>
+</table>
+
+<!--== 11 Problems ===========================================================-->
+<h2 id="problems">11. Bila ada yang tidak bekerja</h2>
+
+<h3>Plugin tidak menampilkan kurva</h3>
+<ul>
+  <li>Periksa apakah audio berjalan pada track atau bus tempat SIGNALIZER dipasang.</li>
+  <li>Periksa apakah DAW tidak dalam mode stop dengan sumber yang diam.</li>
+  <li>Buka pengaturan dan periksa mode kanal: L atau R saja bisa diam pada sinyal satu
+      sisi.</li>
+</ul>
+
+<h3>Aplikasi standalone tidak menampilkan kurva</h3>
+<ul>
+  <li>Putar suara di komputer. Aplikasi menganalisis keluaran sistem, bukan mikrofon.</li>
+  <li>Periksa apakah suara diputar pada perangkat keluaran bawaan Windows.</li>
+  <li>Materi yang sangat pelan berada rendah di bidang. Pakai Display Gain untuk menaikkan
+      kurva.</li>
+</ul>
+
+<h3>Kurva terlihat kasar</h3>
+<ul>
+  <li>Naikkan AVERAGE untuk menenangkan kurva.</li>
+  <li>Pakai FFT Overlap yang lebih tinggi.</li>
+  <li>Pakai FFT Size yang lebih besar untuk detail frekuensi lebih halus.</li>
+</ul>
+
+<!--== 12 Technical ==========================================================-->
+<h2 id="technical">12. Catatan teknis</h2>
+
+<ul>
+  <li><strong>Acuan level.</strong> 0 dB di atas bidang berarti skala penuh (0 dBFS). Sinus
+      pada -10,5 dBFS terbaca -10,50 dB pada puncaknya.</li>
+  <li><strong>Jumlah mono.</strong> Mode L/R memakai (L + R) / 2.</li>
+  <li><strong>Analisis.</strong> FFT berjalan dengan zero padding, jadi kurva memiliki langkah
+      halus. Kurva dihaluskan tepat satu bin analisis, dan tinggi puncak dipulihkan sesudahnya.
+      Pembacaan menampilkan nilai terukur.</li>
+  <li><strong>Hanya tampilan.</strong> Pengaturan FFT, kemiringan, Display Gain, pilihan
+      isian, warna dan kurva target tidak pernah mengubah audio yang keluar dari plugin.</li>
+  <li><strong>Penyimpanan.</strong> Plugin menyimpan keadaannya di proyek DAW. Aplikasi
+      standalone menyimpan keadaannya di
+      <code>%APPDATA%\SIGNALIZER\SIGNALIZER.settings</code>.</li>
+</ul>
+
+<p class="colophon">
+  SIGNALIZER &ndash; sebuah gagasan dari PHITUNE, ditulis dan diprogram dengan FreeBuff dan
+  Gemini 4 Hydrogen.<br>
+  Tersedia gratis di seluruh dunia.
+</p>
+
+</body>
+</html>

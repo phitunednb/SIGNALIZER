@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<title>SIGNALIZER Brukermanual</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    /* Latin, Latin Extended, Cyrillic, Greek, Devanagari, CJK and Hangul. */
+    font-family: "Segoe UI", "Nirmala UI", "Microsoft YaHei", "Yu Gothic UI",
+                 "Malgun Gothic", "Arial", Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #1c1c1c;
+  }
+
+  h1 { font-size: 20pt; margin: 0 0 10pt 0; letter-spacing: 0.2pt; }
+  h2 {
+    font-size: 15pt; margin: 22pt 0 8pt 0; color: #2e6f8e;
+    border-bottom: 1.2pt solid #cfd8dd; padding-bottom: 3pt;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11.5pt; margin: 14pt 0 5pt 0; page-break-after: avoid; }
+  p { margin: 0 0 8pt 0; }
+  ul, ol { margin: 0 0 9pt 0; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt 0; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 0.6pt solid #d8dde0; }
+  th { background: #eef3f5; color: #20495c; font-weight: 600; }
+  td.k { width: 34%; font-weight: 600; }
+
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f2f4f5; padding: 0 2pt; }
+
+  figure { margin: 8pt 0 14pt 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 0.6pt solid #b9c3c8; display: block; }
+  figcaption { font-size: 8.8pt; color: #5a6a72; margin-top: 4pt; }
+
+  .page-break { page-break-after: always; }
+
+  /*== Cover ================================================================*/
+  .cover { height: 252mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  .logo-plate {
+    background: #a6a6a6;
+    padding: 12mm 10mm;
+    border-radius: 3mm;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-plate img { width: 140mm; display: block; }
+
+  .cover-title { margin-top: 26mm; text-align: center; }
+  .cover-title .name { font-size: 30pt; letter-spacing: 6pt; font-weight: 600; color: #1c1c1c; }
+  .cover-title .sub { font-size: 15pt; color: #2e6f8e; margin-top: 6pt; letter-spacing: 0.6pt; }
+  .cover-title .meta { font-size: 10pt; color: #6a777d; margin-top: 18pt; line-height: 1.7; }
+
+  /*== Contents =============================================================*/
+  .toc h2 { margin-top: 0; }
+  .toc ol { list-style: none; padding-left: 0; counter-reset: item; }
+  .toc > ol > li { counter-increment: item; margin: 0 0 7pt 0; font-size: 11pt; }
+  .toc > ol > li::before { content: counter(item) ".  "; color: #2e6f8e; font-weight: 600; }
+  .toc ol ol { margin: 4pt 0 0 14pt; }
+  .toc ol ol li { font-size: 9.8pt; color: #40525a; margin-bottom: 2pt; }
+  .toc a { color: inherit; text-decoration: none; }
+
+  .note {
+    background: #eef3f5; border-left: 2.5pt solid #2e6f8e;
+    padding: 7pt 10pt; margin: 8pt 0 12pt 0; font-size: 9.8pt;
+  }
+  .note strong { color: #20495c; }
+
+  /* Right to left languages: Arabic and Hebrew set dir="rtl" on the html element. */
+  html[dir="rtl"] body, html[dir="rtl"] td, html[dir="rtl"] th { text-align: right; }
+  html[dir="rtl"] ul, html[dir="rtl"] ol { padding-left: 0; padding-right: 16pt; }
+  html[dir="rtl"] .note { border-left: none; border-right: 2.5pt solid #2e6f8e; }
+
+  .colophon {
+    margin-top: 20mm;
+    padding-top: 6mm;
+    border-top: 0.6pt solid #d8dde0;
+    text-align: center;
+    color: #7c858a;
+    font-size: 9.5pt;
+    line-height: 1.6;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<!--== Cover =================================================================-->
+<div class="cover page-break">
+  <div class="logo-plate">
+    <img src="../LOGO - SIGNALIZER.png" alt="SIGNALIZER logo">
+  </div>
+
+  <div class="cover-title">
+    <div class="name">SIGNALIZER</div>
+    <div class="sub">Brukermanual</div>
+    <div class="meta">
+      Versjon 1.0<br>
+      Desember 2026<br>
+      VST3/AU og Standalone<br>
+      Oversatt av FreeBuff
+    </div>
+  </div>
+</div>
+
+<!--== Contents ==============================================================-->
+<div class="toc page-break">
+  <h2>Innhold</h2>
+  <ol>
+    <li><a href="#intro">Hva SIGNALIZER gjør</a></li>
+    <li><a href="#install">Installere og åpne</a>
+      <ol>
+        <li><a href="#install-vst">Som VST3-plugin i en DAW</a></li>
+        <li><a href="#install-standalone">Som frittstående program</a></li>
+        <li><a href="#install-macos">På macOS</a></li>
+      </ol>
+    </li>
+    <li><a href="#window">Hovedvinduet</a></li>
+    <li><a href="#header">Kontrollene i topplinjen</a>
+      <ol>
+        <li><a href="#channel">L/R - kanalen som analyseres</a></li>
+        <li><a href="#bitdepth">16 BIT / 24 BIT - nivåområdet</a></li>
+        <li><a href="#freeze">Freeze-knappen</a></li>
+        <li><a href="#average">AVERAGE - hvor fort kurven beveger seg</a></li>
+        <li><a href="#spectrum">SPECTRUM - N, 1/3 og 1/1</a></li>
+        <li><a href="#compare">COMPARE 1 2 3 - lagrede kurver</a></li>
+        <li><a href="#settings-button">SETTINGS</a></li>
+      </ol>
+    </li>
+    <li><a href="#reading">Å lese visningen</a></li>
+    <li><a href="#zoom">Zoom og rulling</a></li>
+    <li><a href="#octave">Oktavvisningen</a></li>
+    <li><a href="#target">Target-kurven</a></li>
+    <li><a href="#settings">Innstillingspanelet</a>
+      <ol>
+        <li><a href="#settings-analysis">ANALYSIS</a></li>
+        <li><a href="#settings-display">DISPLAY</a></li>
+        <li><a href="#settings-tuning">TUNING &amp; READOUT</a></li>
+        <li><a href="#settings-colours">COMPARE COLOURS</a></li>
+        <li><a href="#settings-target">TARGET CURVE</a></li>
+      </ol>
+    </li>
+    <li><a href="#mouse">Museoversikt</a></li>
+    <li><a href="#problems">Hvis noe ikke virker</a></li>
+    <li><a href="#technical">Tekniske merknader</a></li>
+  </ol>
+</div>
+
+<!--== 1 Introduction ========================================================-->
+<h2 id="intro">1. Hva SIGNALIZER gjør</h2>
+
+<p>SIGNALIZER er en lydanalysator. Den måler frekvensinnholdet i et signal og viser det
+som en kurve eller som oktavsøyler. Visningen følger signalet i sanntid.</p>
+
+<p>Du kan bruke SIGNALIZER på to måter:</p>
+
+<ul>
+  <li>Som <strong>VST3-plugin</strong> i en DAW. Den analyserer lyden i insert-plassen.</li>
+  <li>Som <strong>frittstående program</strong>. Det analyserer lyden som datamaskinen
+      spiller av. Programmet spiller ikke av noen lyd selv.</li>
+</ul>
+
+<div class="note">
+  <strong>Lyden endres aldri.</strong> SIGNALIZER måler bare. Den endrer ikke signalet
+  som går gjennom den. Display Gain, target-kurven og alle visningsfargene flytter bare
+  bildet.
+</div>
+
+<p>Begge versjonene ser like ut og har de samme funksjonene. Pluginen er beregnet på ett
+spor eller masterbussen. Det frittstående programmet er beregnet på raske kontroller av
+all lyd på datamaskinen, uten en DAW.</p>
+
+<!--== 2 Installing ==========================================================-->
+<h2 id="install">2. Installere og åpne</h2>
+
+<h3 id="install-vst">2.1 Som VST3-plugin i en DAW</h3>
+
+<ol>
+  <li>Kjør SIGNALIZER-installasjonen.</li>
+  <li>Installasjonen kopierer pluginen til
+      <code>C:\Program Files\Common Files\VST3\SIGNALIZER.vst3</code>.</li>
+  <li>Åpne DAW-en. I Cubase åpner du <em>Studio &gt; VST Plug-in Manager</em> og starter en
+      ny skanning hvis SIGNALIZER ikke står i listen ennå.</li>
+  <li>Sett inn SIGNALIZER på et spor eller på masterbussen.</li>
+</ol>
+
+<p>Åpne plugin-vinduet for å se analysatoren. SIGNALIZER lagrer innstillingene i prosjektet,
+så hvert prosjekt beholder sitt eget analysatoroppsett.</p>
+
+<h3 id="install-standalone">2.2 Som frittstående program</h3>
+
+<ol>
+  <li>Kjør SIGNALIZER-installasjonen og velg komponenten for det frittstående programmet.</li>
+  <li>Start <code>SIGNALIZER.exe</code> fra startmenyen eller fra
+      <code>C:\Program Files\SIGNALIZER</code>.</li>
+  <li>Spill av lyd på datamaskinen. Analysatoren viser den.</li>
+</ol>
+
+<p>Det frittstående programmet husker de siste innstillingene, vindusposisjonen og
+lydenheten. Neste start fortsetter med samme tilstand.</p>
+
+<h3 id="install-macos">2.3 På macOS</h3>
+
+<p>På macOS kjører du installasjonspakken til SIGNALIZER. Den installerer VST3-pluginen i <code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>, Audio Unit (AU) i <code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>, det frittstående programmet i <code>/Applications/SIGNALIZER.app</code> og håndbøkene i <code>/Library/Application Support/SIGNALIZER/Manuals</code>.</p>
+
+<p>Det frittstående programmet fanger systemlyden gjennom en CoreAudio-inngang. Installer en loopback-driver som BlackHole og send systemutgangen dit. SIGNALIZER velger loopback-driveren automatisk.</p>
+
+<!--== 3 Main window =========================================================-->
+<h2 id="window">3. Hovedvinduet</h2>
+
+<figure>
+  <img src="images/01-main-window.png" alt="Hovedvinduet i SIGNALIZER">
+  <figcaption>Figur 1: Hovedvinduet med en levende FFT-kurve. Topplinjen øverst,
+  analysefeltet under, zoomstolpene til høyre og nederst.</figcaption>
+</figure>
+
+<p>Vinduet har tre deler:</p>
+
+<ul>
+  <li><strong>Topplinje</strong> (øverst). Alle kontrollene for analysen og for visningen.</li>
+  <li><strong>Analysefelt</strong> (i midten). Frekvensrutenettet, kurven eller søylene,
+      target-linjen og museavlesningen.</li>
+  <li><strong>Zoomstolper</strong> (høyre og nederst). De flytter og zoomer den synlige
+      delen av de to aksene.</li>
+</ul>
+
+<p>Vinduet kan endre størrelse. Dra i en kant eller et hjørne. Minste størrelse er
+1064 x 520 piksler.</p>
+
+<p>Frekvensaksen går fra 10 Hz til 25 kHz på en logaritmisk skala. Nivåaksen går fra 0 dB
+øverst ned til det valgte området, 96 dB eller 144 dB. Etikettene på nivåaksen går i trinn
+på 10 dB. Tynne linjer har 2 dB mellomrom.</p>
+
+<!--== 4 Header ==============================================================-->
+<h2 id="header">4. Kontrollene i topplinjen</h2>
+
+<figure>
+  <img src="images/02-header.png" alt="Topplinjen i SIGNALIZER">
+  <figcaption>Figur 2: Topplinjen. Fra venstre til høyre: logo, AVERAGE, SPECTRUM,
+  COMPARE, L/R, SETTINGS, freeze og bitdybde.</figcaption>
+</figure>
+
+<h3 id="channel">4.1 L/R - kanalen som analyseres</h3>
+
+<p>Knappen viser <strong>L/R</strong>, <strong>L</strong> eller <strong>R</strong>. Ett
+klikk bytter til neste modus:</p>
+
+<table>
+  <tr><th>Tekst</th><th>Hva som analyseres</th></tr>
+  <tr><td class="k">L/R</td><td>Monosummen av begge kanalene: (L + R) / 2.</td></tr>
+  <tr><td class="k">L</td><td>Bare venstre kanal.</td></tr>
+  <tr><td class="k">R</td><td>Bare høyre kanal.</td></tr>
+</table>
+
+<h3 id="bitdepth">4.2 16 BIT / 24 BIT - nivåområdet</h3>
+
+<p>Knappen endrer nivåområdet i visningen. Ett klikk bytter mellom de to områdene:</p>
+
+<table>
+  <tr><th>Tekst</th><th>Nivåområde</th></tr>
+  <tr><td class="k">16 BIT</td><td>96 dB under 0 dB. Det vanlige området for 16 bit lyd.</td></tr>
+  <tr><td class="k">24 BIT</td><td>144 dB under 0 dB. Det vanlige området for 24 bit lyd.</td></tr>
+</table>
+
+<p>Et nytt område viser alltid hele nivået igjen. Den samme innstillingen finnes i
+innstillingspanelet under DISPLAY.</p>
+
+<h3 id="freeze">4.3 Freeze-knappen</h3>
+
+<p>Knappen med snøkrystallen stopper visningen. Det siste bildet blir stående på skjermen,
+og du kan se på det uten endringer. Analysen i bakgrunnen fortsetter. Ett klikk til starter
+den levende visningen igjen.</p>
+
+<h3 id="average">4.4 AVERAGE - hvor fort kurven beveger seg</h3>
+
+<p>AVERAGE glatter kurven over tid. Knappen stiller tiden i millisekunder, fra 0 til
+10000 ms. Ved 0 ms følger kurven hvert bilde. En høyere verdi gjør kurven roligere og
+lettere å lese.</p>
+
+<p>Det lille feltet under knappen viser gjeldende verdi. Dobbeltklikk på feltet for å skrive
+inn et tall.</p>
+
+<p>Rullegardinen til høyre for knappen velger enheten:</p>
+
+<ul>
+  <li><strong>ms</strong>: en fast tid i millisekunder.</li>
+  <li><strong>1/128 ... 8/1</strong>: en noteverdi. Tiden følger da tempoet i DAW-en. Uten
+      tempo fra DAW-en bruker programmet sitt interne tempo.</li>
+</ul>
+
+<h3 id="spectrum">4.5 SPECTRUM - N, 1/3 og 1/1</h3>
+
+<p>De tre knappene velger hva analysefeltet viser:</p>
+
+<table>
+  <tr><th>Knapp</th><th>Visning</th></tr>
+  <tr><td class="k">N</td><td>Den vanlige FFT-kurven. Én verdi for hver frekvensbin.</td></tr>
+  <tr><td class="k">1/3</td><td>Tredelsoktavsøyler, fra 10 Hz til 25 kHz.</td></tr>
+  <tr><td class="k">1/1</td><td>Heloktavsøyler, fra 10 Hz til 25 kHz.</td></tr>
+</table>
+
+<p>Alle tre modusene bruker samme nivåakse, samme helling og samme plass på frekvensaksen.
+Du kan bytte mellom dem uten nytt oppsett.</p>
+
+<h3 id="compare">4.6 COMPARE 1 2 3 - lagrede kurver</h3>
+
+<p>De tre knappene lagrer kurver, slik at du kan sammenligne to signaler eller to
+øyeblikk.</p>
+
+<table>
+  <tr><th>Handling</th><th>Resultat</th></tr>
+  <tr><td class="k">Klikk på en tom knapp</td><td>Den gjeldende kurven lagres. Knappen viser
+      kurven i sin farge, og kurven vises i bildet.</td></tr>
+  <tr><td class="k">Klikk på en fylt knapp</td><td>Den lagrede kurven vises eller
+      skjules.</td></tr>
+  <tr><td class="k">Høyreklikk, eller hold inne ca. 0,7 s</td><td>Plassen tømmes.</td></tr>
+</table>
+
+<p>En liten prikk på en fylt knapp betyr at kurven er lagret, men skjult. Fargene til de tre
+kurvene stilles inn i innstillingspanelet.</p>
+
+<h3 id="settings-button">4.7 SETTINGS</h3>
+
+<p>Knappen SETTINGS åpner og lukker innstillingspanelet. Panelet er et eget vindu over plugin-vinduet. Dra i tittellinjen på panelet for å flytte vinduet hvor som helst på skrivebordet. Se kapittel 9 for alle kontrollene. Knappen MANUAL nederst til høyre i panelet åpner denne brukermanualen, og rullegardinen MANUAL LANGUAGE over den velger språket i manualen.</p>
+
+<!--== 5 Reading =============================================================-->
+<h2 id="reading">5. Å lese visningen</h2>
+
+<p>Rutenettet hjelper deg å lese verdiene:</p>
+
+<ul>
+  <li><strong>Frekvenslinjer</strong>: tynne hvite linjer med etiketter ved 10, 20, 50, 100,
+      200, 500 Hz og så videre opp til 25 kHz.</li>
+  <li><strong>Nivålinjer</strong>: tynne hvite linjer med 2 dB mellomrom. Hver tiende linje har en
+      etikett, for eksempel 0 dB, -10, -20 og så videre.</li>
+  <li><strong>Kurve</strong>: det målte nivået ved hver frekvens, i dB under full skala
+      (dBFS).</li>
+</ul>
+
+<p>Beveg musen over analysefeltet for å få en avlesning. Tre verdier vises ved pekeren:</p>
+
+<ul>
+  <li>frekvensen i Hz,</li>
+  <li>nivået i dB,</li>
+  <li>noten til frekvensen.</li>
+</ul>
+
+<p>Avlesningen følger Display Gain, så den viser samme nivå som den tegnede kurven. Noten
+følger referansetonen (A4) og notenavnet du velger i innstillingene. Du kan slå av
+avlesningen under TUNING &amp; READOUT.</p>
+
+<!--== 6 Zoom ================================================================-->
+<h2 id="zoom">6. Zoom og rulling</h2>
+
+<figure>
+  <img src="images/07-scrollbars.png" alt="Zoomstolper for begge aksene">
+  <figcaption>Figur 3: Zoomstolpene. Venstre: frekvensstolpen med - og +. Høyre:
+  nivåstolpen med + og -.</figcaption>
+</figure>
+
+<p>Begge aksene kan zoomes og flyttes. Zoomstolpene viser hvilken del av aksen som er
+synlig.</p>
+
+<table>
+  <tr><th>Handling</th><th>Resultat</th></tr>
+  <tr><td class="k">Musehjulet</td><td>Zoomer frekvensaksen rundt pekeren.</td></tr>
+  <tr><td class="k">Shift + musehjulet</td><td>Zoomer nivåaksen rundt pekeren.</td></tr>
+  <tr><td class="k">Dra med musen</td><td>Flytter frekvensvisningen.</td></tr>
+  <tr><td class="k">Shift + dra</td><td>Flytter nivåvisningen.</td></tr>
+  <tr><td class="k">Dra i en zoomstolpe</td><td>Flytter visningen av den aksen.</td></tr>
+  <tr><td class="k">+ / - knappene</td><td>Zoomer inn og ut på den aksen.</td></tr>
+</table>
+
+<p>Zoomen holder seg innenfor grensene i visningen: 10 Hz til 25 kHz og det valgte
+nivåområdet.</p>
+
+<!--== 7 Octave ==============================================================-->
+<h2 id="octave">7. Oktavvisningen</h2>
+
+<figure>
+  <img src="images/04-third-octave.png" alt="Tredelsoktavsøyler">
+  <figcaption>Figur 4: Tredelsoktavvisningen. Hver søyle viser det høyeste nivået inne i
+  sitt bånd.</figcaption>
+</figure>
+
+<p>I modusene 1/3 og 1/1 viser feltet søyler i stedet for en kurve. Hver søyle står for ett
+bånd og starter på nivået sitt. En søyle slutter på det høyeste punktet inne i båndet, så
+søylen sitter på toppene i den vanlige kurven og hopper ikke mellom nabobins.</p>
+
+<p>Søylene bruker samme nivåakse, samme helling og samme Display Gain som kurven.
+Tredelsoktavbåndene bruker standardfrekvensene fra 10 Hz til 25 kHz. Heloktavbåndene bruker
+standard oktavsentre.</p>
+
+<p>Fyll og kant på søylene stilles inn under DISPLAY i innstillingspanelet.</p>
+
+<!--== 8 Target ==============================================================-->
+<h2 id="target">8. Target-kurven</h2>
+
+<figure>
+  <img src="images/06-target-line.png" alt="Target-linje over spekteret">
+  <figcaption>Figur 5: Den oransje target-linjen med en helling på -4,5 dB per oktav og en
+  posisjon på -18 dB.</figcaption>
+</figure>
+
+<p>Target-kurven er en rett hjelpelinje over hele spekteret. Den hjelper deg å vurdere
+formen på et signal. Linjen følger den logaritmiske frekvensaksen, så en helling i dB per
+oktav er en rett linje.</p>
+
+<p>Du stiller inn tre ting i innstillingspanelet: på eller av, hellingen og posisjonen. Åtte
+knapper gir de vanlige hellingene med ett klikk. Du kan velge hvilken som helst farge.</p>
+
+<div class="note">
+  <strong>Target-kurven er bare en hjelp.</strong> Den endrer ikke lyden og den endrer ikke
+  målingen.
+</div>
+
+<!--== 9 Settings ============================================================-->
+<h2 id="settings">9. Innstillingspanelet</h2>
+
+<figure>
+  <img src="images/03-settings-panel.png" alt="Innstillingspanelet">
+  <figcaption>Figur 6: Innstillingspanelet. ANALYSIS og DISPLAY til venstre, TUNING &amp;
+  READOUT, COMPARE COLOURS og TARGET CURVE til høyre.</figcaption>
+</figure>
+
+<p>Klikk på SETTINGS i topplinjen for å åpne panelet, og på X øverst til høyre for å lukke det. Dra i tittellinjen på panelet for å flytte vinduet hvor som helst på skrivebordet. Hver kontroll lagres med prosjektet eller med det frittstående programmet.</p>
+
+<p>Knappen <strong>MANUAL</strong> nederst til høyre i panelet åpner denne manualen som en
+PDF-fil. Filen åpnes i programmet som datamaskinen bruker for PDF-filer.</p>
+
+<p>Rullegardinen <strong>MANUAL LANGUAGE</strong> over knappen velger ett av 30 språk.
+Knappen åpner da manualen på det språket. Hvis manualen for et språk ikke er installert,
+åpner SIGNALIZER den engelske manualen.</p>
+
+<h3 id="settings-analysis">9.1 ANALYSIS</h3>
+
+<table>
+  <tr><th>Kontroll</th><th>Betydning</th></tr>
+  <tr><td class="k">FFT Size</td><td>Lengden på analyseblokken: 512, 1024, 2048, 4096,
+      8192 eller 16384 samples. En stor blokk gir fin frekvensdetalj og en tregere visning.
+      Standard er 8192.</td></tr>
+  <tr><td class="k">FFT Overlap</td><td>Hvor ofte en ny blokk analyseres: 0 % (1x), 50 % (2x),
+      75 % (4x), 87,5 % (8x) eller 93,75 % (16x). Mer overlapping gir en raskere og jevnere
+      visning. Standard er 75 %.</td></tr>
+  <tr><td class="k">Window Type</td><td>Vindusfunksjonen i analysen: Rectangular, Hamming,
+      Hann, Blackman, Lanczos, Bartlett, Gauss eller Kaiser. Vinduet former toppene og
+      støyen mellom dem. Standard er Hann.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>Vipper hele visningen fra -18 til +18 dB per
+      oktav rundt 1 kHz. Dette er en visningshelling for lettere å lese den totale
+      balansen. Standard er 0 dB.</td></tr>
+</table>
+
+<h3 id="settings-display">9.2 DISPLAY</h3>
+
+<table>
+  <tr><th>Kontroll</th><th>Betydning</th></tr>
+  <tr><td class="k">dB Range</td><td>Nivåområdet på aksen, fra 30 til 144 dB under 0 dB.
+      Knappene 16 BIT (96 dB) og 24 BIT (144 dB) setter de to vanlige verdiene.</td></tr>
+  <tr><td class="k">Display Gain</td><td>Flytter den tegnede kurven og søylene fra -24 til
+      +24 dB. Bruk den til å bringe et svakt signal mot midten av feltet. Lyden og de målte
+      verdiene er uendret.</td></tr>
+  <tr><td class="k">FFT Fill</td><td>Fyller området under FFT-kurven.</td></tr>
+  <tr><td class="k">Fill Opacity</td><td>Styrken på FFT-fyllet, 0 til 100 %.</td></tr>
+  <tr><td class="k">Octave Fill</td><td>Fyller oktavsøylene.</td></tr>
+  <tr><td class="k">Octave Opacity</td><td>Styrken på søylefyllet, 0 til 100 %.</td></tr>
+  <tr><td class="k">Outline (px)</td><td>Linjestyrken på kurven og på søylekantene, fra 0,5
+      til 2,0 piksler. Standard er 1,0.</td></tr>
+</table>
+
+<h3 id="settings-tuning">9.3 TUNING &amp; READOUT</h3>
+
+<table>
+  <tr><th>Kontroll</th><th>Betydning</th></tr>
+  <tr><td class="k">A4 Reference</td><td>Referansetonen for noteavlesningen, fra 415 til
+      465 Hz. Standard er 440 Hz.</td></tr>
+  <tr><td class="k">Show on hover</td><td>Slår museavlesningen på eller av.</td></tr>
+  <tr><td class="k">Note Names</td><td>Int. MIDI (C3): midterste C er C3, så 440 Hz leses som
+      A3. Scientific (C4): midterste C er C4, så 440 Hz leses som A4.</td></tr>
+</table>
+
+<h3 id="settings-colours">9.4 COMPARE COLOURS</h3>
+
+<p>Tre fargefelt stiller inn fargene til de tre lagrede kurvene. Klikk på et felt for å åpne
+fargevelgeren. Velgeren er en del av panelet, så du kan arbeide videre mens den er åpen.
+Lukk den med den lille X.</p>
+
+<h3 id="settings-target">9.5 TARGET CURVE</h3>
+
+<table>
+  <tr><th>Kontroll</th><th>Betydning</th></tr>
+  <tr><td class="k">Target Line</td><td>Viser eller skjuler target-linjen.</td></tr>
+  <tr><td class="k">Colour</td><td>Fargen på target-linjen. Standard er oransje.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>Hellingen på linjen, fra -6 til +30 dB per oktav.
+      Standard er -4,5 dB per oktav.</td></tr>
+  <tr><td class="k">Presets</td><td>Ett klikk for -6, -4,5, -3, 0, +3, +4,5, +6 eller
+      +12 dB per oktav.</td></tr>
+  <tr><td class="k">Position (dB)</td><td>Nivået på linjen ved 1 kHz, fra -144 til +12 dB.
+      Standard er -18 dB.</td></tr>
+</table>
+
+<!--== 10 Mouse ==============================================================-->
+<h2 id="mouse">10. Museoversikt</h2>
+
+<table>
+  <tr><th>Sted</th><th>Handling</th><th>Resultat</th></tr>
+  <tr><td>Topplinje</td><td>Klikk på L/R</td><td>Neste kanalmodus</td></tr>
+  <tr><td>Topplinje</td><td>Klikk på 16 BIT / 24 BIT</td><td>Neste nivåområde</td></tr>
+  <tr><td>Topplinje</td><td>Klikk på snøkrystallen</td><td>Freeze på eller av</td></tr>
+  <tr><td>Topplinje</td><td>Dra i AVERAGE-knappen</td><td>Endre glattingstiden</td></tr>
+  <tr><td>Topplinje</td><td>Dobbeltklikk på verdifeltet</td><td>Skriv inn en tid</td></tr>
+  <tr><td>Topplinje</td><td>Klikk på N, 1/3 eller 1/1</td><td>Velg visningsmodus</td></tr>
+  <tr><td>Topplinje</td><td>Klikk på COMPARE 1, 2 eller 3</td><td>Lagre, vis eller skjul en kurve</td></tr>
+  <tr><td>Topplinje</td><td>Høyreklikk på COMPARE</td><td>Tøm plassen</td></tr>
+  <tr><td>Topplinje</td><td>Klikk på SETTINGS</td><td>Åpne eller lukk innstillingspanelet</td></tr>
+  <tr><td>Analysefelt</td><td>Beveg musen</td><td>Vis avlesningen</td></tr>
+  <tr><td>Analysefelt</td><td>Hjul</td><td>Zoom frekvensaksen</td></tr>
+  <tr><td>Analysefelt</td><td>Shift + hjul</td><td>Zoom nivåaksen</td></tr>
+  <tr><td>Analysefelt</td><td>Dra</td><td>Flytt frekvensvisningen</td></tr>
+  <tr><td>Analysefelt</td><td>Shift + dra</td><td>Flytt nivåvisningen</td></tr>
+</table>
+
+<!--== 11 Problems ===========================================================-->
+<h2 id="problems">11. Hvis noe ikke virker</h2>
+
+<h3>Pluginen viser ingen kurve</h3>
+<ul>
+  <li>Kontroller at det går lyd på sporet eller bussen der SIGNALIZER er satt inn.</li>
+  <li>Kontroller at DAW-en ikke står stille med en taus kilde.</li>
+  <li>Åpne innstillingene og kontroller kanalmodus: L eller R alene kan være stille på et
+      ensidig signal.</li>
+</ul>
+
+<h3>Det frittstående programmet viser ingen kurve</h3>
+<ul>
+  <li>Spill av lyd på datamaskinen. Programmet analyserer utgangen fra systemet, ikke en
+      mikrofon.</li>
+  <li>Kontroller at lyden spilles på standard utdataenhet i Windows.</li>
+  <li>Svært svakt materiale ligger lavt i feltet. Bruk Display Gain til å flytte kurven
+      opp.</li>
+</ul>
+
+<h3>Kurven ser ujevn ut</h3>
+<ul>
+  <li>Øk AVERAGE for å glatte kurven.</li>
+  <li>Bruk høyere FFT Overlap.</li>
+  <li>Bruk større FFT Size for mer frekvensdetalj.</li>
+</ul>
+
+<!--== 12 Technical ==========================================================-->
+<h2 id="technical">12. Tekniske merknader</h2>
+
+<ul>
+  <li><strong>Nivåreferanse.</strong> 0 dB øverst i feltet betyr full skala (0 dBFS). En
+      sinus på -10,5 dBFS leses som -10,50 dB på toppen.</li>
+  <li><strong>Monosum.</strong> Modusen L/R bruker (L + R) / 2.</li>
+  <li><strong>Analyse.</strong> FFT-en kjører med nullutfylling, så kurven har fine trinn.
+      Kurven glattes med nøyaktig én analysebin, og topphøyden gjenopprettes etterpå.
+      Avlesningen viser den målte verdien.</li>
+  <li><strong>Bare visning.</strong> FFT-innstillingene, hellingen, Display Gain,
+      fyllvalgene, fargene og target-kurven endrer aldri lyden som forlater pluginen.</li>
+  <li><strong>Lagring.</strong> Pluginen lagrer tilstanden i DAW-prosjektet. Det
+      frittstående programmet lagrer tilstanden i
+      <code>%APPDATA%\SIGNALIZER\SIGNALIZER.settings</code>.</li>
+</ul>
+
+<p class="colophon">
+  SIGNALIZER &ndash; en idé av PHITUNE, skrevet og programmert med FreeBuff og
+  Gemini 4 Hydrogen.<br>
+  Tilgjengelig gratis over hele verden.
+</p>
+
+</body>
+</html>

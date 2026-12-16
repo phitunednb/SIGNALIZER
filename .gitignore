@@ -1,0 +1,137 @@
+# ---------------------------------------------------------------------------
+# Build folders
+# ---------------------------------------------------------------------------
+build/
+build-*/
+cmake-build-*/
+out/
+bin/
+obj/
+artefacts/
+dist/
+DerivedData/
+
+# Visual Studio / MSBuild output folders in the repository root
+/[Dd]ebug/
+/[Rr]elease/
+/x64/
+/x86/
+/Win32/
+
+# ---------------------------------------------------------------------------
+# CMake caches and generated files
+# ---------------------------------------------------------------------------
+CMakeCache.txt
+CMakeFiles/
+CMakeUserPresets.json
+cmake_install.cmake
+install_manifest*.txt
+CTestTestfile.cmake
+Testing/
+compile_commands.json
+_deps/
+CPackConfig.cmake
+CPackSourceConfig.cmake
+build.ninja
+.ninja_deps
+.ninja_log
+
+# ---------------------------------------------------------------------------
+# Compiled binaries and build products
+# ---------------------------------------------------------------------------
+*.exe
+*.dll
+*.lib
+*.obj
+*.o
+*.lo
+*.a
+*.so
+*.so.*
+*.dylib
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.iobj
+*.ipdb
+*.res
+*.dmp
+*.vst3
+*.component
+*.app
+*.pkg
+*.msi
+*.dSYM/
+*.dSYM.zip
+*.log
+*.tmp
+
+# ---------------------------------------------------------------------------
+# Visual Studio
+# ---------------------------------------------------------------------------
+.vs/
+*.sln
+*.slnx
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.vcproj
+*.suo
+*.user
+*.aps
+*.ncb
+*.ipch
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.VC.opendb
+*.tlog/
+
+# ---------------------------------------------------------------------------
+# VS Code
+# ---------------------------------------------------------------------------
+.vscode/
+*.code-workspace
+
+# ---------------------------------------------------------------------------
+# Xcode
+# ---------------------------------------------------------------------------
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.moved-aside
+*.hmap
+*.ipa
+
+# ---------------------------------------------------------------------------
+# Other IDEs and editors
+# ---------------------------------------------------------------------------
+.idea/
+*.iml
+.cache/
+.clangd/
+*.swp
+*.swo
+*~
+
+# ---------------------------------------------------------------------------
+# Operating system files
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Local tool folders
+# ---------------------------------------------------------------------------
+.freebuff/
+.cloud-attachments/

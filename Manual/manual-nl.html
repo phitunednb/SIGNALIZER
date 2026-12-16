@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>SIGNALIZER Gebruikershandleiding</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    /* Latin, Latin Extended, Cyrillic, Greek, Devanagari, CJK and Hangul. */
+    font-family: "Segoe UI", "Nirmala UI", "Microsoft YaHei", "Yu Gothic UI",
+                 "Malgun Gothic", "Arial", Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #1c1c1c;
+  }
+
+  h1 { font-size: 20pt; margin: 0 0 10pt 0; letter-spacing: 0.2pt; }
+  h2 {
+    font-size: 15pt; margin: 22pt 0 8pt 0; color: #2e6f8e;
+    border-bottom: 1.2pt solid #cfd8dd; padding-bottom: 3pt;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11.5pt; margin: 14pt 0 5pt 0; page-break-after: avoid; }
+  p { margin: 0 0 8pt 0; }
+  ul, ol { margin: 0 0 9pt 0; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt 0; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 0.6pt solid #d8dde0; }
+  th { background: #eef3f5; color: #20495c; font-weight: 600; }
+  td.k { width: 34%; font-weight: 600; }
+
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f2f4f5; padding: 0 2pt; }
+
+  figure { margin: 8pt 0 14pt 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 0.6pt solid #b9c3c8; display: block; }
+  figcaption { font-size: 8.8pt; color: #5a6a72; margin-top: 4pt; }
+
+  .page-break { page-break-after: always; }
+
+  /*== Cover ================================================================*/
+  .cover { height: 252mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  .logo-plate {
+    background: #a6a6a6;
+    padding: 12mm 10mm;
+    border-radius: 3mm;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-plate img { width: 140mm; display: block; }
+
+  .cover-title { margin-top: 26mm; text-align: center; }
+  .cover-title .name { font-size: 30pt; letter-spacing: 6pt; font-weight: 600; color: #1c1c1c; }
+  .cover-title .sub { font-size: 15pt; color: #2e6f8e; margin-top: 6pt; letter-spacing: 0.6pt; }
+  .cover-title .meta { font-size: 10pt; color: #6a777d; margin-top: 18pt; line-height: 1.7; }
+
+  /*== Contents =============================================================*/
+  .toc h2 { margin-top: 0; }
+  .toc ol { list-style: none; padding-left: 0; counter-reset: item; }
+  .toc > ol > li { counter-increment: item; margin: 0 0 7pt 0; font-size: 11pt; }
+  .toc > ol > li::before { content: counter(item) ".  "; color: #2e6f8e; font-weight: 600; }
+  .toc ol ol { margin: 4pt 0 0 14pt; }
+  .toc ol ol li { font-size: 9.8pt; color: #40525a; margin-bottom: 2pt; }
+  .toc a { color: inherit; text-decoration: none; }
+
+  .note {
+    background: #eef3f5; border-left: 2.5pt solid #2e6f8e;
+    padding: 7pt 10pt; margin: 8pt 0 12pt 0; font-size: 9.8pt;
+  }
+  .note strong { color: #20495c; }
+
+  /* Right to left languages: Arabic and Hebrew set dir="rtl" on the html element. */
+  html[dir="rtl"] body, html[dir="rtl"] td, html[dir="rtl"] th { text-align: right; }
+  html[dir="rtl"] ul, html[dir="rtl"] ol { padding-left: 0; padding-right: 16pt; }
+  html[dir="rtl"] .note { border-left: none; border-right: 2.5pt solid #2e6f8e; }
+
+  .colophon {
+    margin-top: 20mm;
+    padding-top: 6mm;
+    border-top: 0.6pt solid #d8dde0;
+    text-align: center;
+    color: #7c858a;
+    font-size: 9.5pt;
+    line-height: 1.6;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<!--== Cover =================================================================-->
+<div class="cover page-break">
+  <div class="logo-plate">
+    <img src="../LOGO - SIGNALIZER.png" alt="SIGNALIZER logo">
+  </div>
+
+  <div class="cover-title">
+    <div class="name">SIGNALIZER</div>
+    <div class="sub">Gebruikershandleiding</div>
+    <div class="meta">
+      Versie 1.0<br>
+      December 2026<br>
+      VST3/AU en Standalone<br>
+      Vertaald door FreeBuff
+    </div>
+  </div>
+</div>
+
+<!--== Contents ==============================================================-->
+<div class="toc page-break">
+  <h2>Inhoud</h2>
+  <ol>
+    <li><a href="#intro">Wat SIGNALIZER doet</a></li>
+    <li><a href="#install">Installeren en openen</a>
+      <ol>
+        <li><a href="#install-vst">Als VST3-plugin in een DAW</a></li>
+        <li><a href="#install-standalone">Als zelfstandig programma</a></li>
+        <li><a href="#install-macos">Op macOS</a></li>
+      </ol>
+    </li>
+    <li><a href="#window">Het hoofdvenster</a></li>
+    <li><a href="#header">De bediening in de kopregel</a>
+      <ol>
+        <li><a href="#channel">L/R - het geanalyseerde kanaal</a></li>
+        <li><a href="#bitdepth">16 BIT / 24 BIT - het niveaubreik</a></li>
+        <li><a href="#freeze">De freeze-knop</a></li>
+        <li><a href="#average">AVERAGE - hoe snel de curve beweegt</a></li>
+        <li><a href="#spectrum">SPECTRUM - N, 1/3 en 1/1</a></li>
+        <li><a href="#compare">COMPARE 1 2 3 - opgeslagen curves</a></li>
+        <li><a href="#settings-button">SETTINGS</a></li>
+      </ol>
+    </li>
+    <li><a href="#reading">Het beeld aflezen</a></li>
+    <li><a href="#zoom">Zoomen en schuiven</a></li>
+    <li><a href="#octave">Het octaafbeeld</a></li>
+    <li><a href="#target">De target-curve</a></li>
+    <li><a href="#settings">Het instellingenpaneel</a>
+      <ol>
+        <li><a href="#settings-analysis">ANALYSIS</a></li>
+        <li><a href="#settings-display">DISPLAY</a></li>
+        <li><a href="#settings-tuning">TUNING &amp; READOUT</a></li>
+        <li><a href="#settings-colours">COMPARE COLOURS</a></li>
+        <li><a href="#settings-target">TARGET CURVE</a></li>
+      </ol>
+    </li>
+    <li><a href="#mouse">Muisoverzicht</a></li>
+    <li><a href="#problems">Als iets niet werkt</a></li>
+    <li><a href="#technical">Technische opmerkingen</a></li>
+  </ol>
+</div>
+
+<!--== 1 Introduction ========================================================-->
+<h2 id="intro">1. Wat SIGNALIZER doet</h2>
+
+<p>SIGNALIZER is een audio-analyser. Hij meet de frequentie-inhoud van een signaal en
+toont die als een curve of als octaafbalken. Het beeld volgt het signaal in realtime.</p>
+
+<p>U kunt SIGNALIZER op twee manieren gebruiken:</p>
+
+<ul>
+  <li>Als <strong>VST3-plugin</strong> in een DAW. Hij analyseert de audio in zijn insert-slot.</li>
+  <li>Als <strong>zelfstandig programma</strong>. Hij analyseert het geluid dat uw computer
+      afspeelt. Het programma geeft zelf geen audio weer.</li>
+</ul>
+
+<div class="note">
+  <strong>De audio wordt nooit veranderd.</strong> SIGNALIZER meet alleen. Hij verandert
+  het signaal dat erdoorheen loopt niet. Display Gain, de target-curve en alle
+  weergavekleuren verplaatsen alleen het beeld.
+</div>
+
+<p>Beide versies zien er hetzelfde uit en hebben dezelfde functies. De plugin is bedoeld
+voor één spoor of de masterbus. Het zelfstandige programma is bedoeld voor snelle
+controles van elk geluid op de computer, zonder DAW.</p>
+
+<!--== 2 Installing ==========================================================-->
+<h2 id="install">2. Installeren en openen</h2>
+
+<h3 id="install-vst">2.1 Als VST3-plugin in een DAW</h3>
+
+<ol>
+  <li>Start de SIGNALIZER-installer.</li>
+  <li>De installer kopieert de plugin naar
+      <code>C:\Program Files\Common Files\VST3\SIGNALIZER.vst3</code>.</li>
+  <li>Open uw DAW. Open in Cubase <em>Studio &gt; VST Plug-in Manager</em> en start een
+      nieuwe scan als SIGNALIZER nog niet in de lijst staat.</li>
+  <li>Plaats SIGNALIZER op een spoor of op de masterbus.</li>
+</ol>
+
+<p>Open het plug-invenster om de analyser te zien. SIGNALIZER bewaart zijn instellingen in
+het project, dus elk project houdt zijn eigen analyser-instellingen.</p>
+
+<h3 id="install-standalone">2.2 Als zelfstandig programma</h3>
+
+<ol>
+  <li>Start de SIGNALIZER-installer en kies de component voor het zelfstandige programma.</li>
+  <li>Start <code>SIGNALIZER.exe</code> via het startmenu of via
+      <code>C:\Program Files\SIGNALIZER</code>.</li>
+  <li>Speel geluid af op de computer. De analyser toont het.</li>
+</ol>
+
+<p>Het zelfstandige programma onthoudt zijn laatste instellingen, zijn vensterpositie en
+zijn audiodevice. De volgende start gaat verder met dezelfde toestand.</p>
+
+<h3 id="install-macos">2.3 Op macOS</h3>
+
+<p>Voer op macOS het installatiepakket van SIGNALIZER uit. Het installeert de VST3-plug-in in <code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>, de Audio Unit (AU) in <code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>, de zelfstandige app in <code>/Applications/SIGNALIZER.app</code> en de handleidingen in <code>/Library/Application Support/SIGNALIZER/Manuals</code>.</p>
+
+<p>De zelfstandige app vangt de systeemaudio op via een CoreAudio-ingang. Installeer een loopback-stuurprogramma zoals BlackHole en stuur de systeemuitgang daarnaartoe. SIGNALIZER kiest het loopback-stuurprogramma automatisch.</p>
+
+<!--== 3 Main window =========================================================-->
+<h2 id="window">3. Het hoofdvenster</h2>
+
+<figure>
+  <img src="images/01-main-window.png" alt="Het hoofdvenster van SIGNALIZER">
+  <figcaption>Figuur 1: Het hoofdvenster met een live FFT-curve. Kopregel boven,
+  analyseveld daaronder, zoombalken rechts en onder.</figcaption>
+</figure>
+
+<p>Het venster heeft drie delen:</p>
+
+<ul>
+  <li><strong>Kopregel</strong> (boven). Alle bediening voor de analyse en voor het beeld.</li>
+  <li><strong>Analyseveld</strong> (midden). Het frequentierooster, de curve of de balken,
+      de target-lijn en de muisuitlezing.</li>
+  <li><strong>Zoombalken</strong> (rechts en onder). Ze verschuiven en zoomen het zichtbare
+      deel van de twee assen.</li>
+</ul>
+
+<p>Het venster is te vergroten en te verkleinen. Sleep aan een rand of een hoek. De kleinste
+maat is 1064 x 520 pixels.</p>
+
+<p>De frequentieas loopt van 10 Hz tot 25 kHz op een logaritmische schaal. De niveauas loopt
+van 0 dB bovenaan tot het gekozen bereik, 96 dB of 144 dB. De labels van de niveauas gaan
+in stappen van 10 dB. Dunne lijnen markeren elke 2 dB.</p>
+
+<!--== 4 Header ==============================================================-->
+<h2 id="header">4. De bediening in de kopregel</h2>
+
+<figure>
+  <img src="images/02-header.png" alt="De kopregel van SIGNALIZER">
+  <figcaption>Figuur 2: De kopregel. Van links naar rechts: logo, AVERAGE, SPECTRUM,
+  COMPARE, L/R, SETTINGS, freeze en bitdiepte.</figcaption>
+</figure>
+
+<h3 id="channel">4.1 L/R - het geanalyseerde kanaal</h3>
+
+<p>De knop toont <strong>L/R</strong>, <strong>L</strong> of <strong>R</strong>. Eén klik
+schakelt naar de volgende modus:</p>
+
+<table>
+  <tr><th>Tekst</th><th>Wat wordt geanalyseerd</th></tr>
+  <tr><td class="k">L/R</td><td>De monosom van beide kanalen: (L + R) / 2.</td></tr>
+  <tr><td class="k">L</td><td>Alleen het linkerkanaal.</td></tr>
+  <tr><td class="k">R</td><td>Alleen het rechterkanaal.</td></tr>
+</table>
+
+<h3 id="bitdepth">4.2 16 BIT / 24 BIT - het niveaubreik</h3>
+
+<p>De knop verandert het niveaubreik van het beeld. Eén klik schakelt tussen de twee
+bereiken:</p>
+
+<table>
+  <tr><th>Tekst</th><th>Niveaubreik</th></tr>
+  <tr><td class="k">16 BIT</td><td>96 dB onder 0 dB. Het gebruikelijke bereik voor 16 bit audio.</td></tr>
+  <tr><td class="k">24 BIT</td><td>144 dB onder 0 dB. Het gebruikelijke bereik voor 24 bit audio.</td></tr>
+</table>
+
+<p>Een nieuw bereik toont altijd weer het volledige niveau. Dezelfde instelling staat in
+het instellingenpaneel onder DISPLAY.</p>
+
+<h3 id="freeze">4.3 De freeze-knop</h3>
+
+<p>De knop met het sneeuwvlokje stopt het beeld. Het laatste frame blijft op het scherm
+staan en u kunt het rustig bekijken. De analyse op de achtergrond loopt door. Nog één klik
+start het live beeld weer.</p>
+
+<h3 id="average">4.4 AVERAGE - hoe snel de curve beweegt</h3>
+
+<p>AVERAGE vlakt de curve in de tijd af. De knop stelt de tijd in milliseconden in, van 0 tot
+10000 ms. Bij 0 ms volgt de curve elk frame. Een hogere waarde maakt de curve rustiger en
+makkelijker af te lezen.</p>
+
+<p>Het kleine veld onder de knop toont de huidige waarde. Dubbelklik op het veld om een
+getal te typen.</p>
+
+<p>De keuzelijst rechts van de knop stelt de eenheid in:</p>
+
+<ul>
+  <li><strong>ms</strong>: een vaste tijd in milliseconden.</li>
+  <li><strong>1/128 ... 8/1</strong>: een notenwaarde. De tijd volgt dan het tempo van de
+      DAW. Zonder tempo van de DAW gebruikt het programma zijn interne tempo.</li>
+</ul>
+
+<h3 id="spectrum">4.5 SPECTRUM - N, 1/3 en 1/1</h3>
+
+<p>De drie knoppen kiezen wat het analyseveld toont:</p>
+
+<table>
+  <tr><th>Knop</th><th>Beeld</th></tr>
+  <tr><td class="k">N</td><td>De normale FFT-curve. Eén waarde voor elke frequentiebak.</td></tr>
+  <tr><td class="k">1/3</td><td>Tertsbandbalken, van 10 Hz tot 25 kHz.</td></tr>
+  <tr><td class="k">1/1</td><td>Octaafbalken, van 10 Hz tot 25 kHz.</td></tr>
+</table>
+
+<p>Alle drie de modi gebruiken dezelfde niveauas, dezelfde helling en dezelfde positie op
+de frequentieas. U kunt zonder nieuwe instelling tussen hen wisselen.</p>
+
+<h3 id="compare">4.6 COMPARE 1 2 3 - opgeslagen curves</h3>
+
+<p>De drie knoppen bewaren curves, zodat u twee signalen of twee momenten kunt
+vergelijken.</p>
+
+<table>
+  <tr><th>Actie</th><th>Resultaat</th></tr>
+  <tr><td class="k">Klik op een lege knop</td><td>De huidige curve wordt bewaard. De knop
+      toont de curve in zijn kleur en de curve verschijnt in het beeld.</td></tr>
+  <tr><td class="k">Klik op een gevulde knop</td><td>De bewaarde curve wordt getoond of
+      verborgen.</td></tr>
+  <tr><td class="k">Rechtsklikken, of ongeveer 0,7 s ingedrukt houden</td><td>Het vak wordt
+      gewist.</td></tr>
+</table>
+
+<p>Een kleine punt op een gevulde knop betekent dat de curve bewaard maar verborgen is. De
+kleuren van de drie curves stelt u in het instellingenpaneel in.</p>
+
+<h3 id="settings-button">4.7 SETTINGS</h3>
+
+<p>De knop SETTINGS opent en sluit het instellingenpaneel. Het paneel is een apart venster boven het plug-invenster. Sleep de titelbalk van het paneel om het venster naar een willekeurige plek op het bureaublad te verplaatsen. Zie hoofdstuk 9 voor alle bediening. De knop MANUAL rechtsonder in het paneel opent deze handleiding, en de keuzelijst MANUAL LANGUAGE daarboven stelt de taal van de handleiding in.</p>
+
+<!--== 5 Reading =============================================================-->
+<h2 id="reading">5. Het beeld aflezen</h2>
+
+<p>Het rooster helpt u de waarden af te lezen:</p>
+
+<ul>
+  <li><strong>Frequentielijnen</strong>: dunne witte lijnen met labels bij 10, 20, 50, 100,
+      200, 500 Hz enzovoort tot 25 kHz.</li>
+  <li><strong>Niveaulijnen</strong>: dunne witte lijnen elke 2 dB. Elke tiende lijn heeft
+      een label, bijvoorbeeld 0 dB, -10, -20 enzovoort.</li>
+  <li><strong>Curve</strong>: het gemeten niveau bij elke frequentie, in dB onder full scale
+      (dBFS).</li>
+</ul>
+
+<p>Beweeg de muis over het analyseveld voor een uitlezing. Drie waarden verschijnen naast
+de aanwijzer:</p>
+
+<ul>
+  <li>de frequentie in Hz,</li>
+  <li>het niveau in dB,</li>
+  <li>de muzieknoot van die frequentie.</li>
+</ul>
+
+<p>De uitlezing volgt Display Gain, dus toont hetzelfde niveau als de getekende curve. De
+noot volgt de referentietoonhoogte (A4) en de nootnamen die u in de instellingen kiest. U
+kunt de uitlezing uitzetten onder TUNING &amp; READOUT.</p>
+
+<!--== 6 Zoom ================================================================-->
+<h2 id="zoom">6. Zoomen en schuiven</h2>
+
+<figure>
+  <img src="images/07-scrollbars.png" alt="Zoombalken van beide assen">
+  <figcaption>Figuur 3: De zoombalken. Links: de frequentiebalk met - en +. Rechts: de
+  niveaubalk met + en -.</figcaption>
+</figure>
+
+<p>Beide assen zijn te zoomen en te verschuiven. De zoombalken tonen welk deel van de as
+zichtbaar is.</p>
+
+<table>
+  <tr><th>Actie</th><th>Resultaat</th></tr>
+  <tr><td class="k">Muiswiel</td><td>Zoomt de frequentieas rond de aanwijzer.</td></tr>
+  <tr><td class="k">Shift + muiswiel</td><td>Zoomt de niveauas rond de aanwijzer.</td></tr>
+  <tr><td class="k">Slepen met de muis</td><td>Verschuift het frequentiebeeld.</td></tr>
+  <tr><td class="k">Shift + slepen</td><td>Verschuift het niveaubeeld.</td></tr>
+  <tr><td class="k">Een zoombalk slepen</td><td>Verschuift het beeld van die as.</td></tr>
+  <tr><td class="k">+ / - knoppen</td><td>In- en uitzoomen op die as.</td></tr>
+</table>
+
+<p>Het zoomen blijft binnen de grenzen van het beeld: 10 Hz tot 25 kHz en het gekozen
+niveaubreik.</p>
+
+<!--== 7 Octave ==============================================================-->
+<h2 id="octave">7. Het octaafbeeld</h2>
+
+<figure>
+  <img src="images/04-third-octave.png" alt="Tertsbandbalken">
+  <figcaption>Figuur 4: Het 1/3-octaafbeeld. Elke balk toont het hoogste niveau binnen zijn
+  band.</figcaption>
+</figure>
+
+<p>In de modi 1/3 en 1/1 toont het beeld balken in plaats van een curve. Elke balk staat
+voor één band en begint bij zijn niveau. Een balk eindigt op het hoogste punt binnen zijn
+band, dus een balk staat op de pieken van de normale curve en springt niet tussen naburige
+bakken.</p>
+
+<p>De balken gebruiken dezelfde niveauas, dezelfde helling en dezelfde Display Gain als de
+curve. De tertsbanden gebruiken de standaardfrequenties van 10 Hz tot 25 kHz. De
+octaafbanden gebruiken de standaard octaafmiddenfrequenties.</p>
+
+<p>Vulling en rand van de balken stelt u onder DISPLAY in het instellingenpaneel in.</p>
+
+<!--== 8 Target ==============================================================-->
+<h2 id="target">8. De target-curve</h2>
+
+<figure>
+  <img src="images/06-target-line.png" alt="Target-lijn over het spectrum">
+  <figcaption>Figuur 5: De oranje target-lijn met een helling van -4,5 dB per octaaf en een
+  positie van -18 dB.</figcaption>
+</figure>
+
+<p>De target-curve is een rechte hulplijn over het hele spectrum. Hij helpt u de vorm van
+een signaal te beoordelen. De lijn volgt de logaritmische frequentieas, dus een helling in
+dB per octaaf is een rechte lijn.</p>
+
+<p>U stelt drie dingen in het instellingenpaneel in: aan of uit, de helling en de positie.
+Acht knoppen geven de gebruikelijke hellingen met één klik. De kleur is vrij.</p>
+
+<div class="note">
+  <strong>De target-curve is alleen een hulp.</strong> Hij verandert het audio niet en hij
+  verandert de meting niet.
+</div>
+
+<!--== 9 Settings ============================================================-->
+<h2 id="settings">9. Het instellingenpaneel</h2>
+
+<figure>
+  <img src="images/03-settings-panel.png" alt="Het instellingenpaneel">
+  <figcaption>Figuur 6: Het instellingenpaneel. ANALYSIS en DISPLAY links, TUNING &amp;
+  READOUT, COMPARE COLOURS en TARGET CURVE rechts.</figcaption>
+</figure>
+
+<p>Klik op SETTINGS in de kopregel om het paneel te openen, en op de X rechtsboven om het te sluiten. Sleep de titelbalk van het paneel om het venster naar een willekeurige plek op het bureaublad te verplaatsen. Elke instelling wordt bewaard met het project of met het zelfstandige programma.</p>
+
+<p>De knop <strong>MANUAL</strong> rechtsonder in het paneel opent deze handleiding als
+PDF-bestand. Het bestand opent in het programma dat uw computer voor PDF-bestanden
+gebruikt.</p>
+
+<p>De keuzelijst <strong>MANUAL LANGUAGE</strong> boven de knop kiest een van de 30 talen.
+De knop opent de handleiding dan in die taal. Is de handleiding van een taal niet
+geïnstalleerd, dan opent SIGNALIZER de Engelse handleiding.</p>
+
+<h3 id="settings-analysis">9.1 ANALYSIS</h3>
+
+<table>
+  <tr><th>Bediening</th><th>Betekenis</th></tr>
+  <tr><td class="k">FFT Size</td><td>De lengte van het analyseblok: 512, 1024, 2048, 4096,
+      8192 of 16384 samples. Een groot blok geeft fijn frequentiedetail en een trager beeld.
+      De standaardwaarde is 8192.</td></tr>
+  <tr><td class="k">FFT Overlap</td><td>Hoe vaak een nieuw blok wordt geanalyseerd: 0 % (1x),
+      50 % (2x), 75 % (4x), 87,5 % (8x) of 93,75 % (16x). Meer overlap geeft een sneller en
+      gladder beeld. De standaardwaarde is 75 %.</td></tr>
+  <tr><td class="k">Window Type</td><td>De vensterfunctie van de analyse: Rectangular,
+      Hamming, Hann, Blackman, Lanczos, Bartlett, Gauss of Kaiser. Het venster vormt de
+      pieken en de ruis ertussen. De standaardwaarde is Hann.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>Kantelt het hele beeld van -18 tot +18 dB per
+      octaaf rond 1 kHz. Dit is een weergavehelling om de totale balans makkelijker af te
+      lezen. De standaardwaarde is 0 dB.</td></tr>
+</table>
+
+<h3 id="settings-display">9.2 DISPLAY</h3>
+
+<table>
+  <tr><th>Bediening</th><th>Betekenis</th></tr>
+  <tr><td class="k">dB Range</td><td>Het niveaubreik van de as, van 30 tot 144 dB onder
+      0 dB. De knoppen 16 BIT (96 dB) en 24 BIT (144 dB) zetten de twee gangbare
+      waarden.</td></tr>
+  <tr><td class="k">Display Gain</td><td>Verschuift de getekende curve en de balken van -24
+      tot +24 dB. Gebruik het om een zacht signaal naar het midden van het veld te brengen.
+      De audio en de gemeten waarden blijven gelijk.</td></tr>
+  <tr><td class="k">FFT Fill</td><td>Vult het vlak onder de FFT-curve.</td></tr>
+  <tr><td class="k">Fill Opacity</td><td>De sterkte van de FFT-vulling, 0 tot 100 %.</td></tr>
+  <tr><td class="k">Octave Fill</td><td>Vult de octaafbalken.</td></tr>
+  <tr><td class="k">Octave Opacity</td><td>De sterkte van de balkvulling, 0 tot 100 %.</td></tr>
+  <tr><td class="k">Outline (px)</td><td>De lijnsterkte van de curve en van de balkranden,
+      van 0,5 tot 2,0 pixels. De standaardwaarde is 1,0.</td></tr>
+</table>
+
+<h3 id="settings-tuning">9.3 TUNING &amp; READOUT</h3>
+
+<table>
+  <tr><th>Bediening</th><th>Betekenis</th></tr>
+  <tr><td class="k">A4 Reference</td><td>De referentietoonhoogte voor de nootuitlezing, van
+      415 tot 465 Hz. De standaardwaarde is 440 Hz.</td></tr>
+  <tr><td class="k">Show on hover</td><td>Zet de muisuitlezing aan of uit.</td></tr>
+  <tr><td class="k">Note Names</td><td>Int. MIDI (C3): de centrale C is C3, dus 440 Hz leest
+      als A3. Scientific (C4): de centrale C is C4, dus 440 Hz leest als A4.</td></tr>
+</table>
+
+<h3 id="settings-colours">9.4 COMPARE COLOURS</h3>
+
+<p>Drie kleurvelden stellen de kleuren van de drie bewaarde curves in. Klik op een veld om
+de kleurkiezer te openen. De kiezer hoort bij het paneel, dus u kunt blijven werken terwijl
+hij open is. Sluit hem met de kleine X.</p>
+
+<h3 id="settings-target">9.5 TARGET CURVE</h3>
+
+<table>
+  <tr><th>Bediening</th><th>Betekenis</th></tr>
+  <tr><td class="k">Target Line</td><td>Toont of verbergt de target-lijn.</td></tr>
+  <tr><td class="k">Colour</td><td>De kleur van de target-lijn. De standaardwaarde is
+      oranje.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>De helling van de lijn, van -6 tot +30 dB per
+      octaaf. De standaardwaarde is -4,5 dB per octaaf.</td></tr>
+  <tr><td class="k">Presets</td><td>Eén klik voor -6, -4,5, -3, 0, +3, +4,5, +6 of +12 dB
+      per octaaf.</td></tr>
+  <tr><td class="k">Position (dB)</td><td>Het niveau van de lijn bij 1 kHz, van -144 tot
+      +12 dB. De standaardwaarde is -18 dB.</td></tr>
+</table>
+
+<!--== 10 Mouse ==============================================================-->
+<h2 id="mouse">10. Muisoverzicht</h2>
+
+<table>
+  <tr><th>Plaats</th><th>Actie</th><th>Resultaat</th></tr>
+  <tr><td>Kopregel</td><td>Klik op L/R</td><td>Volgende kanaalmodus</td></tr>
+  <tr><td>Kopregel</td><td>Klik op 16 BIT / 24 BIT</td><td>Volgend niveaubreik</td></tr>
+  <tr><td>Kopregel</td><td>Klik op het sneeuwvlokje</td><td>Freeze aan of uit</td></tr>
+  <tr><td>Kopregel</td><td>Sleep aan de knop AVERAGE</td><td>Wijzig de afvlaktijd</td></tr>
+  <tr><td>Kopregel</td><td>Dubbelklik op het waardeveld</td><td>Typ een tijd</td></tr>
+  <tr><td>Kopregel</td><td>Klik op N, 1/3 of 1/1</td><td>Kies de weergavemodus</td></tr>
+  <tr><td>Kopregel</td><td>Klik op COMPARE 1, 2 of 3</td><td>Bewaar, toon of verberg een curve</td></tr>
+  <tr><td>Kopregel</td><td>Rechtsklik op COMPARE</td><td>Wis het vak</td></tr>
+  <tr><td>Kopregel</td><td>Klik op SETTINGS</td><td>Open of sluit het instellingenpaneel</td></tr>
+  <tr><td>Analyseveld</td><td>Beweeg de muis</td><td>Toon de uitlezing</td></tr>
+  <tr><td>Analyseveld</td><td>Wiel</td><td>Zoom de frequentieas</td></tr>
+  <tr><td>Analyseveld</td><td>Shift + wiel</td><td>Zoom de niveauas</td></tr>
+  <tr><td>Analyseveld</td><td>Slepen</td><td>Verschuif het frequentiebeeld</td></tr>
+  <tr><td>Analyseveld</td><td>Shift + slepen</td><td>Verschuif het niveaubeeld</td></tr>
+</table>
+
+<!--== 11 Problems ===========================================================-->
+<h2 id="problems">11. Als iets niet werkt</h2>
+
+<h3>De plugin toont geen curve</h3>
+<ul>
+  <li>Controleer of er audio loopt op het spoor of de bus waar SIGNALIZER staat.</li>
+  <li>Controleer of de DAW niet gestopt is met een stille bron.</li>
+  <li>Open de instellingen en controleer de kanaalmodus: L of R alleen kan stil zijn bij een
+      eenzijdig signaal.</li>
+</ul>
+
+<h3>Het zelfstandige programma toont geen curve</h3>
+<ul>
+  <li>Speel een geluid af op de computer. Het programma analyseert de uitgang van het
+      systeem, niet een microfoon.</li>
+  <li>Controleer of het geluid op het standaard uitvoerapparaat van Windows speelt.</li>
+  <li>Zeer zacht materiaal staat laag in het veld. Gebruik Display Gain om de curve omhoog
+      te brengen.</li>
+</ul>
+
+<h3>De curve ziet er ruw uit</h3>
+<ul>
+  <li>Verhoog AVERAGE om de curve te dempen.</li>
+  <li>Gebruik een hogere FFT Overlap.</li>
+  <li>Gebruik een grotere FFT Size voor meer frequentiedetail.</li>
+</ul>
+
+<!--== 12 Technical ==========================================================-->
+<h2 id="technical">12. Technische opmerkingen</h2>
+
+<ul>
+  <li><strong>Niveaureferentie.</strong> 0 dB bovenaan het veld betekent full scale
+      (0 dBFS). Een sinus op -10,5 dBFS leest -10,50 dB op zijn piek.</li>
+  <li><strong>Monosom.</strong> De modus L/R gebruikt (L + R) / 2.</li>
+  <li><strong>Analyse.</strong> De FFT loopt met zero padding, dus de curve heeft fijne
+      stappen. De curve wordt met precies één analysebak gedempt en de piekhoogte wordt
+      daarna hersteld. De uitlezing toont de gemeten waarde.</li>
+  <li><strong>Alleen weergave.</strong> De FFT-instellingen, de helling, Display Gain, de
+      vulopties, de kleuren en de target-curve veranderen nooit het audio dat de plugin
+      verlaat.</li>
+  <li><strong>Opslag.</strong> De plugin bewaart zijn toestand in het DAW-project. Het
+      zelfstandige programma bewaart zijn toestand in
+      <code>%APPDATA%\SIGNALIZER\SIGNALIZER.settings</code>.</li>
+</ul>
+
+<p class="colophon">
+  SIGNALIZER &ndash; een idee van PHITUNE, geschreven en geprogrammeerd met FreeBuff en
+  Gemini 4 Hydrogen.<br>
+  Wereldwijd gratis beschikbaar.
+</p>
+
+</body>
+</html>

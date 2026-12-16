@@ -1,0 +1,144 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Builds SIGNALIZER for Windows and macOS in Release mode when a version tag
+# (for example v1.0 or v1.0.0) is pushed. The VST3 plugins and the standalone
+# apps are packed into Signalizer-Windows.zip and Signalizer-macOS.zip and
+# attached to the GitHub Release for that tag.
+
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: Windows
+            archive: Signalizer-Windows.zip
+          - os: macos-latest
+            name: macOS
+            archive: Signalizer-macOS.zip
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Verify tag matches project version
+        shell: bash
+        run: |
+          set -euo pipefail
+          project_version="$(awk '$1 == "VERSION" { print $2; exit }' CMakeLists.txt)"
+          tag_version="${GITHUB_REF_NAME#v}"
+          if [ -z "$project_version" ]; then
+            echo "::error::Could not read the project version from CMakeLists.txt."
+            exit 1
+          fi
+          # Accept v1.0 and v1.0.0 for project version 1.0.0.
+          case "$tag_version" in
+            "$project_version"|"${project_version%.0}") ;;
+            *)
+              echo "::error::Tag ${GITHUB_REF_NAME} does not match the project version (${project_version}) in CMakeLists.txt."
+              exit 1
+              ;;
+          esac
+
+      - name: Configure (Windows)
+        if: runner.os == 'Windows'
+        # JUCE 8.0.9 is downloaded by CMake FetchContent; no local path is needed.
+        # Static C runtime: the binaries in the ZIP run without the VC++ redistributable.
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+
+      - name: Build (Windows)
+        if: runner.os == 'Windows'
+        run: cmake --build build --config Release --target SIGNALIZER_Standalone SIGNALIZER_VST3
+
+      - name: Configure (macOS)
+        if: runner.os == 'macOS'
+        # JUCE 8.0.9 is downloaded by CMake FetchContent; no local path is needed.
+        # Universal binary for Intel and Apple Silicon Macs.
+        run: cmake -S . -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"
+
+      - name: Build (macOS)
+        if: runner.os == 'macOS'
+        # Only the formats that are shipped; the AU build is not part of the ZIP.
+        run: |
+          cmake --build build --config Release --target SIGNALIZER_Standalone
+          cmake --build build --config Release --target SIGNALIZER_VST3
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          ARCHIVE: ${{ matrix.archive }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $artefacts = 'build/SIGNALIZER_artefacts/Release'
+          $stage = 'dist/Signalizer-Windows'
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "$artefacts/VST3/SIGNALIZER.vst3" "$stage/SIGNALIZER.vst3" -Recurse
+          Copy-Item "$artefacts/Standalone/SIGNALIZER.exe" "$stage/SIGNALIZER.exe"
+          Compress-Archive -Path "$stage/*" -DestinationPath "dist/$env:ARCHIVE" -Force
+
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        env:
+          ARCHIVE: ${{ matrix.archive }}
+        # The bundles are ad-hoc signed. Add Developer ID signing and notarization
+        # here when certificates and secrets are available.
+        run: |
+          set -euo pipefail
+          artefacts="build/SIGNALIZER_artefacts/Release"
+          stage="dist/Signalizer-macOS"
+          mkdir -p "$stage"
+          cp -R "$artefacts/VST3/SIGNALIZER.vst3" "$stage/SIGNALIZER.vst3"
+          cp -R "$artefacts/Standalone/SIGNALIZER.app" "$stage/SIGNALIZER.app"
+          ditto -c -k --sequesterRsrc "$stage" "dist/$ARCHIVE"
+
+      - name: Upload archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: Signalizer-${{ matrix.name }}
+          path: dist/${{ matrix.archive }}
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download archives
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Attach archives to release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dist/*.zip --clobber
+          else
+            gh release create "$tag" --generate-notes dist/*.zip
+          fi

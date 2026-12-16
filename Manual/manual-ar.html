@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل مستخدم SIGNALIZER</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    /* Latin, Latin Extended, Cyrillic, Greek, Devanagari, CJK and Hangul. */
+    font-family: "Segoe UI", "Nirmala UI", "Microsoft YaHei", "Yu Gothic UI",
+                 "Malgun Gothic", "Arial", Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #1c1c1c;
+  }
+
+  h1 { font-size: 20pt; margin: 0 0 10pt 0; letter-spacing: 0.2pt; }
+  h2 {
+    font-size: 15pt; margin: 22pt 0 8pt 0; color: #2e6f8e;
+    border-bottom: 1.2pt solid #cfd8dd; padding-bottom: 3pt;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11.5pt; margin: 14pt 0 5pt 0; page-break-after: avoid; }
+  p { margin: 0 0 8pt 0; }
+  ul, ol { margin: 0 0 9pt 0; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt 0; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 0.6pt solid #d8dde0; }
+  th { background: #eef3f5; color: #20495c; font-weight: 600; }
+  td.k { width: 34%; font-weight: 600; }
+
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f2f4f5; padding: 0 2pt; }
+
+  figure { margin: 8pt 0 14pt 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 0.6pt solid #b9c3c8; display: block; }
+  figcaption { font-size: 8.8pt; color: #5a6a72; margin-top: 4pt; }
+
+  .page-break { page-break-after: always; }
+
+  /*== Cover ================================================================*/
+  .cover { height: 252mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  .logo-plate {
+    background: #a6a6a6;
+    padding: 12mm 10mm;
+    border-radius: 3mm;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-plate img { width: 140mm; display: block; }
+
+  .cover-title { margin-top: 26mm; text-align: center; }
+  .cover-title .name { font-size: 30pt; letter-spacing: 6pt; font-weight: 600; color: #1c1c1c; }
+  .cover-title .sub { font-size: 15pt; color: #2e6f8e; margin-top: 6pt; letter-spacing: 0.6pt; }
+  .cover-title .meta { font-size: 10pt; color: #6a777d; margin-top: 18pt; line-height: 1.7; }
+
+  /*== Contents =============================================================*/
+  .toc h2 { margin-top: 0; }
+  .toc ol { list-style: none; padding-left: 0; counter-reset: item; }
+  .toc > ol > li { counter-increment: item; margin: 0 0 7pt 0; font-size: 11pt; }
+  .toc > ol > li::before { content: counter(item) ".  "; color: #2e6f8e; font-weight: 600; }
+  .toc ol ol { margin: 4pt 0 0 14pt; }
+  .toc ol ol li { font-size: 9.8pt; color: #40525a; margin-bottom: 2pt; }
+  .toc a { color: inherit; text-decoration: none; }
+
+  .note {
+    background: #eef3f5; border-left: 2.5pt solid #2e6f8e;
+    padding: 7pt 10pt; margin: 8pt 0 12pt 0; font-size: 9.8pt;
+  }
+  .note strong { color: #20495c; }
+
+  /* Right to left languages: Arabic and Hebrew set dir="rtl" on the html element. */
+  html[dir="rtl"] body, html[dir="rtl"] td, html[dir="rtl"] th { text-align: right; }
+  html[dir="rtl"] ul, html[dir="rtl"] ol { padding-left: 0; padding-right: 16pt; }
+  html[dir="rtl"] .note { border-left: none; border-right: 2.5pt solid #2e6f8e; }
+
+  .colophon {
+    margin-top: 20mm;
+    padding-top: 6mm;
+    border-top: 0.6pt solid #d8dde0;
+    text-align: center;
+    color: #7c858a;
+    font-size: 9.5pt;
+    line-height: 1.6;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<!--== Cover =================================================================-->
+<div class="cover page-break">
+  <div class="logo-plate">
+    <img src="../LOGO - SIGNALIZER.png" alt="شعار SIGNALIZER">
+  </div>
+
+  <div class="cover-title">
+    <div class="name">SIGNALIZER</div>
+    <div class="sub">دليل المستخدم</div>
+    <div class="meta">
+      الإصدار 1.0<br>
+      ديسمبر 2026<br>
+      VST3/AU وStandalone<br>
+      ترجمة: FreeBuff
+    </div>
+  </div>
+</div>
+
+<!--== Contents ==============================================================-->
+<div class="toc page-break">
+  <h2>المحتويات</h2>
+  <ol>
+    <li><a href="#intro">ما يفعله SIGNALIZER</a></li>
+    <li><a href="#install">التثبيت والفتح</a>
+      <ol>
+        <li><a href="#install-vst">كإضافة VST3 في محطة عمل صوتية</a></li>
+        <li><a href="#install-standalone">كتطبيق مستقل</a></li>
+        <li><a href="#install-macos">على macOS</a></li>
+      </ol>
+    </li>
+    <li><a href="#window">النافذة الرئيسية</a></li>
+    <li><a href="#header">عناصر التحكم في الشريط العلوي</a>
+      <ol>
+        <li><a href="#channel">L/R - القناة التي يتم تحليلها</a></li>
+        <li><a href="#bitdepth">16 BIT / 24 BIT - نطاق المستوى</a></li>
+        <li><a href="#freeze">زر التجميد</a></li>
+        <li><a href="#average">AVERAGE - سرعة حركة المنحنى</a></li>
+        <li><a href="#spectrum">SPECTRUM - N و1/3 و1/1</a></li>
+        <li><a href="#compare">COMPARE 1 2 3 - المنحنيات المحفوظة</a></li>
+        <li><a href="#settings-button">SETTINGS</a></li>
+      </ol>
+    </li>
+    <li><a href="#reading">قراءة العرض</a></li>
+    <li><a href="#zoom">التكبير والتحريك</a></li>
+    <li><a href="#octave">عرض الأوكتاف</a></li>
+    <li><a href="#target">منحنى الهدف</a></li>
+    <li><a href="#settings">لوحة الإعدادات</a>
+      <ol>
+        <li><a href="#settings-analysis">ANALYSIS</a></li>
+        <li><a href="#settings-display">DISPLAY</a></li>
+        <li><a href="#settings-tuning">TUNING &amp; READOUT</a></li>
+        <li><a href="#settings-colours">COMPARE COLOURS</a></li>
+        <li><a href="#settings-target">TARGET CURVE</a></li>
+      </ol>
+    </li>
+    <li><a href="#mouse">مرجع الفأرة</a></li>
+    <li><a href="#problems">إذا لم يعمل شيء</a></li>
+    <li><a href="#technical">ملاحظات تقنية</a></li>
+  </ol>
+</div>
+
+<!--== 1 Introduction ========================================================-->
+<h2 id="intro">1. ما يفعله SIGNALIZER</h2>
+
+<p>SIGNALIZER محلل صوتي. يقيس محتوى الترددات في الإشارة ويعرضه كمنحنى أو كأعمدة أوكتاف.
+يتابع العرض الإشارة في الوقت الحقيقي.</p>
+
+<p>يمكنك استخدام SIGNALIZER بطريقتين:</p>
+
+<ul>
+  <li>كـ<strong>إضافة VST3</strong> في محطة عمل صوتية (DAW). يحلل الصوت في خانة الإدراج
+      الخاصة به.</li>
+  <li>كـ<strong>تطبيق مستقل</strong>. يحلل الصوت الذي يشغله حاسوبك. لا يشغّل التطبيق أي
+      صوت.</li>
+</ul>
+
+<div class="note">
+  <strong>لا يتم تغيير الصوت أبدًا.</strong> يقيس SIGNALIZER فقط. لا يغيّر الإشارة التي تمر
+  عبره. Display Gain ومنحنى الهدف وكل ألوان العرض تحرّك الصورة فقط.
+</div>
+
+<p>النسختان تبدوان متطابقتين ولهما الوظائف نفسها. الإضافة مخصصة لمسار واحد أو لمسار
+الماستر. التطبيق المستقل مخصص لفحص سريع لأي صوت على الحاسوب، بدون محطة عمل صوتية.</p>
+
+<!--== 2 Installing ==========================================================-->
+<h2 id="install">2. التثبيت والفتح</h2>
+
+<h3 id="install-vst">2.1 كإضافة VST3 في محطة عمل صوتية</h3>
+
+<ol>
+  <li>شغّل برنامج تثبيت SIGNALIZER.</li>
+  <li>ينسخ برنامج التثبيت الإضافة إلى
+      <code>C:\Program Files\Common Files\VST3\SIGNALIZER.vst3</code>.</li>
+  <li>افتح محطة العمل. في Cubase، افتح <em>Studio &gt; VST Plug-in Manager</em> وابدأ
+      إعادة فحص إذا لم يظهر SIGNALIZER في القائمة بعد.</li>
+  <li>أدرج SIGNALIZER على مسار أو على مسار الماستر.</li>
+</ol>
+
+<p>افتح نافذة الإضافة لترى المحلل. يحفظ SIGNALIZER إعداداته في المشروع، فيحتفظ كل مشروع
+بإعداد المحلل الخاص به.</p>
+
+<h3 id="install-standalone">2.2 كتطبيق مستقل</h3>
+
+<ol>
+  <li>شغّل برنامج تثبيت SIGNALIZER واختر المكوّن المستقل.</li>
+  <li>ابدأ <code>SIGNALIZER.exe</code> من قائمة ابدأ أو من
+      <code>C:\Program Files\SIGNALIZER</code>.</li>
+  <li>شغّل أي صوت على الحاسوب. يعرضه المحلل.</li>
+</ol>
+
+<p>يتذكر التطبيق المستقل آخر إعداداته وموضع نافذته وجهاز الصوت. يتابع التشغيل التالي
+بالحالة نفسها.</p>
+
+<h3 id="install-macos">2.3 على macOS</h3>
+
+<p>على macOS، شغّل حزمة تثبيت SIGNALIZER. تثبّت إضافة VST3 في <code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>، ووحدة الصوت (AU) في <code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>، والتطبيق المستقل في <code>/Applications/SIGNALIZER.app</code>، وأدلة المستخدم في <code>/Library/Application Support/SIGNALIZER/Manuals</code>.</p>
+
+<p>يلتقط التطبيق المستقل صوت النظام عبر مدخل CoreAudio. ثبّت برنامج تشغيل loopback مثل BlackHole ووجّه خرج النظام إليه. يختار SIGNALIZER برنامج تشغيل loopback تلقائيًا.</p>
+
+<!--== 3 Main window =========================================================-->
+<h2 id="window">3. النافذة الرئيسية</h2>
+
+<figure>
+  <img src="images/01-main-window.png" alt="النافذة الرئيسية لـ SIGNALIZER">
+  <figcaption>الشكل 1: النافذة الرئيسية بمنحنى FFT حي. الشريط العلوي في الأعلى، وحقل
+  التحليل في الأسفل، وأشرطة التكبير على اليمين وفي الأسفل.</figcaption>
+</figure>
+
+<p>للنافذة ثلاثة أجزاء:</p>
+
+<ul>
+  <li><strong>الشريط العلوي</strong> (في الأعلى). كل عناصر التحكم في التحليل والعرض.</li>
+  <li><strong>حقل التحليل</strong> (في الوسط). شبكة الترددات، والمنحنى أو الأعمدة، وخط
+      الهدف، وقراءة الفأرة.</li>
+  <li><strong>أشرطة التكبير</strong> (على اليمين وفي الأسفل). تحرّك وتكبّر الجزء المرئي
+      من المحورين.</li>
+</ul>
+
+<p>يمكن تغيير حجم النافذة. اسحب حافة أو زاوية. أصغر حجم هو 1064 x 520 بكسل.</p>
+
+<p>يمتد محور الترددات من 10 Hz إلى 25 kHz على مقياس لوغاريتمي. يمتد محور المستوى من 0 dB
+في الأعلى إلى النطاق المختار، 96 dB أو 144 dB. تأتي تسميات محور المستوى بخطوات 10 dB.
+خطوط رقيقة تعلّم كل 2 dB.</p>
+
+<!--== 4 Header ==============================================================-->
+<h2 id="header">4. عناصر التحكم في الشريط العلوي</h2>
+
+<figure>
+  <img src="images/02-header.png" alt="الشريط العلوي لـ SIGNALIZER">
+  <figcaption>الشكل 2: الشريط العلوي. من اليسار إلى اليمين: الشعار، AVERAGE، SPECTRUM،
+  COMPARE، L/R، SETTINGS، التجميد وعمق البِت.</figcaption>
+</figure>
+
+<h3 id="channel">4.1 L/R - القناة التي يتم تحليلها</h3>
+
+<p>يعرض الزر <strong>L/R</strong> أو <strong>L</strong> أو <strong>R</strong>. نقرة واحدة
+تنقل إلى الوضع التالي:</p>
+
+<table>
+  <tr><th>النص</th><th>ما يتم تحليله</th></tr>
+  <tr><td class="k">L/R</td><td>المجموع المونو للقناتين: (L + R) / 2.</td></tr>
+  <tr><td class="k">L</td><td>القناة اليسرى فقط.</td></tr>
+  <tr><td class="k">R</td><td>القناة اليمنى فقط.</td></tr>
+</table>
+
+<h3 id="bitdepth">4.2 16 BIT / 24 BIT - نطاق المستوى</h3>
+
+<p>يغيّر الزر نطاق المستوى في العرض. نقرة واحدة تنقل بين النطاقين:</p>
+
+<table>
+  <tr><th>النص</th><th>نطاق المستوى</th></tr>
+  <tr><td class="k">16 BIT</td><td>96 dB تحت 0 dB. النطاق المعتاد لصوت 16 بت.</td></tr>
+  <tr><td class="k">24 BIT</td><td>144 dB تحت 0 dB. النطاق المعتاد لصوت 24 بت.</td></tr>
+</table>
+
+<p>يعرض النطاق الجديد دائمًا العرض الكامل للمستوى مرة أخرى. الإعداد نفسه موجود في لوحة
+الإعدادات تحت DISPLAY.</p>
+
+<h3 id="freeze">4.3 زر التجميد</h3>
+
+<p>الزر الذي عليه رقاقة ثلج يوقف العرض. تبقى آخر صورة على الشاشة، ويمكنك فحصها بدون
+تغييرات. يستمر التحليل في الخلفية. نقرة أخرى تبدأ العرض الحي مرة أخرى.</p>
+
+<h3 id="average">4.4 AVERAGE - سرعة حركة المنحنى</h3>
+
+<p>يُنعّم AVERAGE المنحنى على مدى الزمن. يضبط المقبض الزمن بالمللي ثانية، من 0 إلى
+10000 ms. عند 0 ms يتبع المنحنى كل صورة. القيمة الأعلى تجعل المنحنى أهدأ وأسهل في
+القراءة.</p>
+
+<p>يعرض الحقل الصغير تحت المقبض القيمة الحالية. انقر نقرًا مزدوجًا على الحقل لتكتب
+رقمًا.</p>
+
+<p>تختار القائمة المنسدلة على يمين المقبض الوحدة:</p>
+
+<ul>
+  <li><strong>ms</strong>: زمن ثابت بالمللي ثانية.</li>
+  <li><strong>1/128 ... 8/1</strong>: قيمة نوتة. يتبع الزمن عندئذ إيقاع محطة العمل. بدون
+      إيقاع من محطة العمل، يستخدم التطبيق إيقاعه الداخلي.</li>
+</ul>
+
+<h3 id="spectrum">4.5 SPECTRUM - N و1/3 و1/1</h3>
+
+<p>تختار الأزرار الثلاثة ما يعرضه حقل التحليل:</p>
+
+<table>
+  <tr><th>الزر</th><th>العرض</th></tr>
+  <tr><td class="k">N</td><td>منحنى FFT العادي. قيمة واحدة لكل حزمة تردد.</td></tr>
+  <tr><td class="k">1/3</td><td>أعمدة ثلث الأوكتاف، من 10 Hz إلى 25 kHz.</td></tr>
+  <tr><td class="k">1/1</td><td>أعمدة الأوكتاف الكامل، من 10 Hz إلى 25 kHz.</td></tr>
+</table>
+
+<p>تستخدم الأوضاع الثلاثة المحور نفسه للمستوى والانحدار نفسه والموضع نفسه على محور
+الترددات. يمكنك التنقل بينها بدون إعداد جديد.</p>
+
+<h3 id="compare">4.6 COMPARE 1 2 3 - المنحنيات المحفوظة</h3>
+
+<p>تحفظ الأزرار الثلاثة منحنيات، لتقارن إشارتين أو لحظتين.</p>
+
+<table>
+  <tr><th>الإجراء</th><th>النتيجة</th></tr>
+  <tr><td class="k">نقرة على زر فارغ</td><td>يُحفظ المنحنى الحالي. يعرض الزر المنحنى بلونه
+      ويظهر المنحنى في العرض.</td></tr>
+  <tr><td class="k">نقرة على زر ممتلئ</td><td>يُعرض المنحنى المحفوظ أو يُخفى.</td></tr>
+  <tr><td class="k">نقرة يمنى، أو الضغط مع الاستمرار نحو 0.7 s</td><td>تُفرّغ الخانة.</td></tr>
+</table>
+
+<p>نقطة صغيرة على زر ممتلئ تعني أن المنحنى محفوظ لكنه مخفي. تُضبط ألوان المنحنيات الثلاثة
+في لوحة الإعدادات.</p>
+
+<h3 id="settings-button">4.7 SETTINGS</h3>
+
+<p>يفتح زر SETTINGS لوحة الإعدادات ويغلقها. اللوحة نافذة مستقلة فوق نافذة المكون الإضافي. اسحب صف العنوان في اللوحة لنقل النافذة إلى أي مكان على سطح المكتب. انظر القسم 9 لكل عنصر تحكم. يفتح زر MANUAL في أسفل يمين اللوحة هذا الدليل، وتحدد القائمة المنسدلة MANUAL LANGUAGE فوقه لغة الدليل.</p>
+
+<!--== 5 Reading =============================================================-->
+<h2 id="reading">5. قراءة العرض</h2>
+
+<p>تساعدك الشبكة على قراءة القيم:</p>
+
+<ul>
+  <li><strong>خطوط الترددات</strong>: خطوط بيضاء رقيقة مع تسميات عند 10 و20 و50 و100
+      و200 و500 Hz وهكذا حتى 25 kHz.</li>
+  <li><strong>خطوط المستوى</strong>: خطوط بيضاء رقيقة كل 2 dB. كل خط عاشر له تسمية،
+      مثل 0 dB و-10 و-20 وهكذا.</li>
+  <li><strong>المنحنى</strong>: المستوى المقاس عند كل تردد، بوحدة dB تحت المستوى الأقصى
+      (dBFS).</li>
+</ul>
+
+<p>حرّك الفأرة فوق حقل التحليل لتحصل على قراءة. تظهر ثلاث قيم بجانب المؤشر:</p>
+
+<ul>
+  <li>التردد بوحدة Hz،</li>
+  <li>المستوى بوحدة dB،</li>
+  <li>النوتة الموسيقية لهذا التردد.</li>
+</ul>
+
+<p>تتبع القراءة قيمة Display Gain، فتعرض المستوى نفسه الذي يعرضه المنحنى المرسوم. تتبع
+النوتة درجة الصوت المرجعية (A4) وتسمية النوتات التي تضبطها في الإعدادات. يمكنك إيقاف
+القراءة تحت TUNING &amp; READOUT.</p>
+
+<!--== 6 Zoom ================================================================-->
+<h2 id="zoom">6. التكبير والتحريك</h2>
+
+<figure>
+  <img src="images/07-scrollbars.png" alt="أشرطة التكبير للمحورين">
+  <figcaption>الشكل 3: أشرطة التكبير. على اليسار: شريط الترددات مع - و +. على اليمين:
+  شريط المستوى مع + و -.</figcaption>
+</figure>
+
+<p>يمكن تكبير المحورين وتحريكهما. تعرض أشرطة التكبير الجزء المرئي من المحور.</p>
+
+<table>
+  <tr><th>الإجراء</th><th>النتيجة</th></tr>
+  <tr><td class="k">عجلة الفأرة</td><td>تكبّر محور الترددات حول المؤشر.</td></tr>
+  <tr><td class="k">Shift + عجلة الفأرة</td><td>تكبّر محور المستوى حول المؤشر.</td></tr>
+  <tr><td class="k">السحب بالفأرة</td><td>يحرّك عرض الترددات.</td></tr>
+  <tr><td class="k">Shift + سحب</td><td>يحرّك عرض المستوى.</td></tr>
+  <tr><td class="k">سحب شريط تكبير</td><td>يحرّك عرض هذا المحور.</td></tr>
+  <tr><td class="k">أزرار + / -</td><td>تكبير وتصغير على هذا المحور.</td></tr>
+</table>
+
+<p>يبقى التكبير داخل حدود العرض: من 10 Hz إلى 25 kHz ونطاق المستوى المختار.</p>
+
+<!--== 7 Octave ==============================================================-->
+<h2 id="octave">7. عرض الأوكتاف</h2>
+
+<figure>
+  <img src="images/04-third-octave.png" alt="أعمدة ثلث الأوكتاف">
+  <figcaption>الشكل 4: عرض ثلث الأوكتاف. كل عمود يعرض أعلى مستوى داخل نطاقه.</figcaption>
+</figure>
+
+<p>في الوضعين 1/3 و1/1 يعرض الحقل أعمدة بدلًا من منحنى. كل عمود يمثل نطاقًا واحدًا ويبدأ
+عند مستواه. ينتهي العمود عند أعلى نقطة داخل نطاقه، فيجلس العمود على قمم المنحنى العادي
+ولا يقفز بين الحزم المجاورة.</p>
+
+<p>تستخدم الأعمدة محور المستوى نفسه والانحدار نفسه وقيمة Display Gain نفسها كما في
+المنحنى. تستخدم نطاقات ثلث الأوكتاف الترددات القياسية من 10 Hz إلى 25 kHz. تستخدم نطاقات
+الأوكتاف الكامل مراكز الأوكتاف القياسية.</p>
+
+<p>يُضبط الملء والإطار الخارجي للأعمدة تحت DISPLAY في لوحة الإعدادات.</p>
+
+<!--== 8 Target ==============================================================-->
+<h2 id="target">8. منحنى الهدف</h2>
+
+<figure>
+  <img src="images/06-target-line.png" alt="خط الهدف فوق الطيف">
+  <figcaption>الشكل 5: خط الهدف البرتقالي بانحدار -4.5 dB لكل أوكتاف وموضع -18 dB.</figcaption>
+</figure>
+
+<p>منحنى الهدف خط إرشادي مستقيم فوق الطيف كله. يساعدك على تقدير شكل الإشارة. يتبع الخط
+محور الترددات اللوغاريتمي، فيكون الانحدار بوحدة dB لكل أوكتاف خطًا مستقيمًا.</p>
+
+<p>تضبط ثلاثة أشياء في لوحة الإعدادات: التشغيل أو الإيقاف، والانحدار، والموضع. ثمانية
+أزرار تعطي الانحدارات المعتادة بنقرة واحدة. يمكنك اختيار أي لون.</p>
+
+<div class="note">
+  <strong>منحنى الهدف دليل فقط.</strong> لا يغيّر الصوت ولا يغيّر القياس.
+</div>
+
+<!--== 9 Settings ============================================================-->
+<h2 id="settings">9. لوحة الإعدادات</h2>
+
+<figure>
+  <img src="images/03-settings-panel.png" alt="لوحة الإعدادات">
+  <figcaption>الشكل 6: لوحة الإعدادات. ANALYSIS وDISPLAY على اليسار، وTUNING &amp;
+  READOUT وCOMPARE COLOURS وTARGET CURVE على اليمين.</figcaption>
+</figure>
+
+<p>انقر SETTINGS في الشريط العلوي لفتح اللوحة، وX في أعلاها يمينًا لإغلاقها. اسحب صف العنوان في اللوحة لنقل النافذة إلى أي مكان على سطح المكتب. يُحفظ كل عنصر تحكم مع المشروع أو مع التطبيق المستقل.</p>
+
+<p>يفتح زر <strong>MANUAL</strong> في أسفل يمين اللوحة هذا الدليل كملف PDF. يُفتح الملف
+في البرنامج الذي يستخدمه حاسوبك لملفات PDF.</p>
+
+<p>تختار القائمة المنسدلة <strong>MANUAL LANGUAGE</strong> فوق الزر واحدة من 30 لغة.
+يفتح الزر عندئذ الدليل بتلك اللغة. إذا لم يكن دليل اللغة مثبتًا، يفتح SIGNALIZER الدليل
+الإنجليزي.</p>
+
+<h3 id="settings-analysis">9.1 ANALYSIS</h3>
+
+<table>
+  <tr><th>عنصر التحكم</th><th>المعنى</th></tr>
+  <tr><td class="k">FFT Size</td><td>طول كتلة التحليل: 512 أو 1024 أو 2048 أو 4096 أو 8192
+      أو 16384 عينة. الكتلة الكبيرة تعطي تفصيلًا أدق في الترددات وعرضًا أبطأ. القيمة
+      الافتراضية 8192.</td></tr>
+  <tr><td class="k">FFT Overlap</td><td>معدل تحليل كتلة جديدة: 0 % (1x) أو 50 % (2x) أو
+      75 % (4x) أو 87.5 % (8x) أو 93.75 % (16x). التراكب الأكبر يعطي عرضًا أسرع وأنعم.
+      القيمة الافتراضية 75 %.</td></tr>
+  <tr><td class="k">Window Type</td><td>دالة النافذة في التحليل: Rectangular أو Hamming أو
+      Hann أو Blackman أو Lanczos أو Bartlett أو Gauss أو Kaiser. تصوغ النافذة القمم
+      والضجيج بينها. القيمة الافتراضية Hann.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>يميل العرض كله من -18 إلى +18 dB لكل أوكتاف حول
+      1 kHz. هذا انحدار للعرض لتسهيل قراءة التوازن العام. القيمة الافتراضية 0 dB.</td></tr>
+</table>
+
+<h3 id="settings-display">9.2 DISPLAY</h3>
+
+<table>
+  <tr><th>عنصر التحكم</th><th>المعنى</th></tr>
+  <tr><td class="k">dB Range</td><td>نطاق المستوى للمحور، من 30 إلى 144 dB تحت 0 dB.
+      الزرّان 16 BIT (96 dB) و24 BIT (144 dB) يضبطان القيمتين المعتادتين.</td></tr>
+  <tr><td class="k">Display Gain</td><td>يحرّك المنحنى المرسوم والأعمدة من -24 إلى
+      +24 dB. استخدمه لإحضار إشارة هادئة إلى وسط الحقل. يبقى الصوت والقيم المقاسة بدون
+      تغيير.</td></tr>
+  <tr><td class="k">FFT Fill</td><td>يملأ المساحة تحت منحنى FFT.</td></tr>
+  <tr><td class="k">Fill Opacity</td><td>قوة ملء FFT، من 0 إلى 100 %.</td></tr>
+  <tr><td class="k">Octave Fill</td><td>يملأ أعمدة الأوكتاف.</td></tr>
+  <tr><td class="k">Octave Opacity</td><td>قوة ملء الأعمدة، من 0 إلى 100 %.</td></tr>
+  <tr><td class="k">Outline (px)</td><td>قوة خط المنحنى وإطارات الأعمدة، من 0.5 إلى 2.0
+      بكسل. القيمة الافتراضية 1.0.</td></tr>
+</table>
+
+<h3 id="settings-tuning">9.3 TUNING &amp; READOUT</h3>
+
+<table>
+  <tr><th>عنصر التحكم</th><th>المعنى</th></tr>
+  <tr><td class="k">A4 Reference</td><td>درجة الصوت المرجعية لقراءة النوتة، من 415 إلى
+      465 Hz. القيمة الافتراضية 440 Hz.</td></tr>
+  <tr><td class="k">Show on hover</td><td>يشغّل أو يوقف قراءة الفأرة.</td></tr>
+  <tr><td class="k">Note Names</td><td>Int. MIDI (C3): دو الوسطى هي C3، فيُقرأ 440 Hz
+      كـ A3. Scientific (C4): دو الوسطى هي C4، فيُقرأ 440 Hz كـ A4.</td></tr>
+</table>
+
+<h3 id="settings-colours">9.4 COMPARE COLOURS</h3>
+
+<p>ثلاثة حقول ألوان تضبط ألوان المنحنيات المحفوظة الثلاثة. انقر على حقل لفتح منتقي
+الألوان. المنتقي جزء من اللوحة، فيمكنك متابعة العمل وهو مفتوح. أغلقه بـX الصغير.</p>
+
+<h3 id="settings-target">9.5 TARGET CURVE</h3>
+
+<table>
+  <tr><th>عنصر التحكم</th><th>المعنى</th></tr>
+  <tr><td class="k">Target Line</td><td>يعرض أو يخفي خط الهدف.</td></tr>
+  <tr><td class="k">Colour</td><td>لون خط الهدف. القيمة الافتراضية برتقالي.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>انحدار الخط، من -6 إلى +30 dB لكل أوكتاف.
+      القيمة الافتراضية -4.5 dB لكل أوكتاف.</td></tr>
+  <tr><td class="k">Presets</td><td>نقرة واحدة لـ-6 أو -4.5 أو -3 أو 0 أو +3 أو +4.5 أو
+      +6 أو +12 dB لكل أوكتاف.</td></tr>
+  <tr><td class="k">Position (dB)</td><td>مستوى الخط عند 1 kHz، من -144 إلى +12 dB.
+      القيمة الافتراضية -18 dB.</td></tr>
+</table>
+
+<!--== 10 Mouse ==============================================================-->
+<h2 id="mouse">10. مرجع الفأرة</h2>
+
+<table>
+  <tr><th>الموضع</th><th>الإجراء</th><th>النتيجة</th></tr>
+  <tr><td>الشريط العلوي</td><td>نقرة على L/R</td><td>وضع القناة التالي</td></tr>
+  <tr><td>الشريط العلوي</td><td>نقرة على 16 BIT / 24 BIT</td><td>نطاق المستوى التالي</td></tr>
+  <tr><td>الشريط العلوي</td><td>نقرة على رقاقة الثلج</td><td>التجميد يعمل أو يتوقف</td></tr>
+  <tr><td>الشريط العلوي</td><td>سحب مقبض AVERAGE</td><td>تغيير زمن التنعيم</td></tr>
+  <tr><td>الشريط العلوي</td><td>نقر مزدوج على حقل القيمة</td><td>كتابة زمن</td></tr>
+  <tr><td>الشريط العلوي</td><td>نقرة على N أو 1/3 أو 1/1</td><td>اختيار وضع العرض</td></tr>
+  <tr><td>الشريط العلوي</td><td>نقرة على COMPARE 1 أو 2 أو 3</td><td>حفظ منحنى أو عرضه أو
+      إخفاؤه</td></tr>
+  <tr><td>الشريط العلوي</td><td>نقرة يمنى على COMPARE</td><td>تفريغ الخانة</td></tr>
+  <tr><td>الشريط العلوي</td><td>نقرة على SETTINGS</td><td>فتح أو إغلاق لوحة الإعدادات</td></tr>
+  <tr><td>حقل التحليل</td><td>تحريك الفأرة</td><td>عرض القراءة</td></tr>
+  <tr><td>حقل التحليل</td><td>العجلة</td><td>تكبير محور الترددات</td></tr>
+  <tr><td>حقل التحليل</td><td>Shift + العجلة</td><td>تكبير محور المستوى</td></tr>
+  <tr><td>حقل التحليل</td><td>السحب</td><td>تحريك عرض الترددات</td></tr>
+  <tr><td>حقل التحليل</td><td>Shift + السحب</td><td>تحريك عرض المستوى</td></tr>
+</table>
+
+<!--== 11 Problems ===========================================================-->
+<h2 id="problems">11. إذا لم يعمل شيء</h2>
+
+<h3>الإضافة لا تعرض أي منحنى</h3>
+<ul>
+  <li>تأكد من أن الصوت يعمل على المسار أو الناقل حيث أُدرج SIGNALIZER.</li>
+  <li>تأكد من أن محطة العمل ليست في وضع الإيقاف مع مصدر صامت.</li>
+  <li>افتح الإعدادات وتأكد من وضع القناة: L أو R وحده قد يكون صامتًا في إشارة أحادية
+      الجانب.</li>
+</ul>
+
+<h3>التطبيق المستقل لا يعرض أي منحنى</h3>
+<ul>
+  <li>شغّل صوتًا على الحاسوب. يحلل التطبيق خرج النظام، لا ميكروفونًا.</li>
+  <li>تأكد من أن الصوت يُشغّل على جهاز الخرج الافتراضي في Windows.</li>
+  <li>المواد الهادئة جدًا تقع منخفضة في الحقل. استخدم Display Gain لرفع المنحنى.</li>
+</ul>
+
+<h3>المنحنى يبدو خشنًا</h3>
+<ul>
+  <li>ارفع AVERAGE لتهدئة المنحنى.</li>
+  <li>استخدم FFT Overlap أعلى.</li>
+  <li>استخدم FFT Size أكبر لتفصيل أكثر في الترددات.</li>
+</ul>
+
+<!--== 12 Technical ==========================================================-->
+<h2 id="technical">12. ملاحظات تقنية</h2>
+
+<ul>
+  <li><strong>مرجع المستوى.</strong> 0 dB في أعلى الحقل يعني المستوى الأقصى (0 dBFS).
+      موجة جيبية عند -10.5 dBFS تُقرأ -10.50 dB عند قمتها.</li>
+  <li><strong>المجموع المونو.</strong> الوضع L/R يستخدم (L + R) / 2.</li>
+  <li><strong>التحليل.</strong> يعمل FFT بحشو أصفار، فيكون للمنحنى خطوات دقيقة. يُنعّم
+      المنحنى بحزمة تحليل واحدة بالضبط، ثم يُعاد ارتفاع القمة. تعرض القراءة القيمة
+      المقاسة.</li>
+  <li><strong>للعرض فقط.</strong> إعدادات FFT والانحدار وDisplay Gain وخيارات الملء
+      والألوان ومنحنى الهدف لا تغيّر أبدًا الصوت الذي يخرج من الإضافة.</li>
+  <li><strong>التخزين.</strong> تحفظ الإضافة حالتها في مشروع محطة العمل. يحفظ التطبيق
+      المستقل حالته في
+      <code>%APPDATA%\SIGNALIZER\SIGNALIZER.settings</code>.</li>
+</ul>
+
+<p class="colophon">
+  SIGNALIZER &ndash; فكرة من PHITUNE، مكتوب ومبرمج بـFreeBuff وGemini 4 Hydrogen.<br>
+  متاح مجانًا في كل أنحاء العالم.
+</p>
+
+</body>
+</html>

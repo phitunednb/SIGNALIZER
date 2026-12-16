@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<title>SIGNALIZER – uporabniški priročnik</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    /* Latin, Latin Extended, Cyrillic, Greek, Devanagari, CJK and Hangul. */
+    font-family: "Segoe UI", "Nirmala UI", "Microsoft YaHei", "Yu Gothic UI",
+                 "Malgun Gothic", "Arial", Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #1c1c1c;
+  }
+
+  h1 { font-size: 20pt; margin: 0 0 10pt 0; letter-spacing: 0.2pt; }
+  h2 {
+    font-size: 15pt; margin: 22pt 0 8pt 0; color: #2e6f8e;
+    border-bottom: 1.2pt solid #cfd8dd; padding-bottom: 3pt;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11.5pt; margin: 14pt 0 5pt 0; page-break-after: avoid; }
+  p { margin: 0 0 8pt 0; }
+  ul, ol { margin: 0 0 9pt 0; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt 0; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 0.6pt solid #d8dde0; }
+  th { background: #eef3f5; color: #20495c; font-weight: 600; }
+  td.k { width: 34%; font-weight: 600; }
+
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f2f4f5; padding: 0 2pt; }
+
+  figure { margin: 8pt 0 14pt 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 0.6pt solid #b9c3c8; display: block; }
+  figcaption { font-size: 8.8pt; color: #5a6a72; margin-top: 4pt; }
+
+  .page-break { page-break-after: always; }
+
+  /*== Cover ================================================================*/
+  .cover { height: 252mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  .logo-plate {
+    background: #a6a6a6;
+    padding: 12mm 10mm;
+    border-radius: 3mm;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-plate img { width: 140mm; display: block; }
+
+  .cover-title { margin-top: 26mm; text-align: center; }
+  .cover-title .name { font-size: 30pt; letter-spacing: 6pt; font-weight: 600; color: #1c1c1c; }
+  .cover-title .sub { font-size: 15pt; color: #2e6f8e; margin-top: 6pt; letter-spacing: 0.6pt; }
+  .cover-title .meta { font-size: 10pt; color: #6a777d; margin-top: 18pt; line-height: 1.7; }
+
+  /*== Contents =============================================================*/
+  .toc h2 { margin-top: 0; }
+  .toc ol { list-style: none; padding-left: 0; counter-reset: item; }
+  .toc > ol > li { counter-increment: item; margin: 0 0 7pt 0; font-size: 11pt; }
+  .toc > ol > li::before { content: counter(item) ".  "; color: #2e6f8e; font-weight: 600; }
+  .toc ol ol { margin: 4pt 0 0 14pt; }
+  .toc ol ol li { font-size: 9.8pt; color: #40525a; margin-bottom: 2pt; }
+  .toc a { color: inherit; text-decoration: none; }
+
+  .note {
+    background: #eef3f5; border-left: 2.5pt solid #2e6f8e;
+    padding: 7pt 10pt; margin: 8pt 0 12pt 0; font-size: 9.8pt;
+  }
+  .note strong { color: #20495c; }
+
+  /* Right to left languages: Arabic and Hebrew set dir="rtl" on the html element. */
+  html[dir="rtl"] body, html[dir="rtl"] td, html[dir="rtl"] th { text-align: right; }
+  html[dir="rtl"] ul, html[dir="rtl"] ol { padding-left: 0; padding-right: 16pt; }
+  html[dir="rtl"] .note { border-left: none; border-right: 2.5pt solid #2e6f8e; }
+
+  .colophon {
+    margin-top: 20mm;
+    padding-top: 6mm;
+    border-top: 0.6pt solid #d8dde0;
+    text-align: center;
+    color: #7c858a;
+    font-size: 9.5pt;
+    line-height: 1.6;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<!--== Cover =================================================================-->
+<div class="cover page-break">
+  <div class="logo-plate">
+    <img src="../LOGO - SIGNALIZER.png" alt="SIGNALIZER logo">
+  </div>
+
+  <div class="cover-title">
+    <div class="name">SIGNALIZER</div>
+    <div class="sub">Uporabniški priročnik</div>
+    <div class="meta">
+      Različica 1.0<br>
+      December 2026<br>
+      VST3/AU in samostojna različica<br>
+      Prevedel FreeBuff
+    </div>
+  </div>
+</div>
+
+<!--== Contents ==============================================================-->
+<div class="toc page-break">
+  <h2>Vsebina</h2>
+  <ol>
+    <li><a href="#intro">Kaj SIGNALIZER počne</a></li>
+    <li><a href="#install">Namestitev in zagon</a>
+      <ol>
+        <li><a href="#install-vst">Kot vtičnik VST3 v glasbeni aplikaciji</a></li>
+        <li><a href="#install-standalone">Kot samostojna aplikacija</a></li>
+        <li><a href="#install-macos">V sistemu macOS</a></li>
+      </ol>
+    </li>
+    <li><a href="#window">Glavno okno</a></li>
+    <li><a href="#header">Kontrolniki v glavi</a>
+      <ol>
+        <li><a href="#channel">L/R - analizirani kanal</a></li>
+        <li><a href="#bitdepth">16 BIT / 24 BIT - obseg ravni</a></li>
+        <li><a href="#freeze">Gumb za zamrznitev</a></li>
+        <li><a href="#average">AVERAGE - kako hitro se krivulja premika</a></li>
+        <li><a href="#spectrum">SPECTRUM - N, 1/3 in 1/1</a></li>
+        <li><a href="#compare">COMPARE 1 2 3 - shranjene krivulje</a></li>
+        <li><a href="#settings-button">SETTINGS</a></li>
+      </ol>
+    </li>
+    <li><a href="#reading">Branje prikaza</a></li>
+    <li><a href="#zoom">Povečava in pomikanje</a></li>
+    <li><a href="#octave">Prikaz oktav</a></li>
+    <li><a href="#target">Ciljna krivulja</a></li>
+    <li><a href="#settings">Plošča z nastavitvami</a>
+      <ol>
+        <li><a href="#settings-analysis">ANALYSIS</a></li>
+        <li><a href="#settings-display">DISPLAY</a></li>
+        <li><a href="#settings-tuning">TUNING &amp; READOUT</a></li>
+        <li><a href="#settings-colours">COMPARE COLOURS</a></li>
+        <li><a href="#settings-target">TARGET CURVE</a></li>
+      </ol>
+    </li>
+    <li><a href="#mouse">Pregled z miško</a></li>
+    <li><a href="#problems">Če kaj ne deluje</a></li>
+    <li><a href="#technical">Tehnične opombe</a></li>
+  </ol>
+</div>
+
+<!--== 1 Introduction ========================================================-->
+<h2 id="intro">1. Kaj SIGNALIZER počne</h2>
+
+<p>SIGNALIZER je analizator zvoka. Izmeri frekvenčno vsebino signala in jo prikaže kot
+krivuljo ali kot oktavne stolpce. Prikaz sledi signalu v realnem času.</p>
+
+<p>SIGNALIZER lahko uporabljate na dva načina:</p>
+
+<ul>
+  <li>Kot <strong>vtičnik VST3</strong> v glasbeni aplikaciji (DAW). Analizira zvok na svojem
+      mestu vstavka.</li>
+  <li>Kot <strong>samostojno aplikacijo</strong>. Analizira zvok, ki ga predvaja vaš
+      računalnik. Aplikacija ne predvaja nobenega zvoka.</li>
+</ul>
+
+<div class="note">
+  <strong>Zvok se nikoli ne spremeni.</strong> SIGNALIZER samo meri. Ne spremeni signala, ki
+  gre skozi njega. Display Gain, ciljna krivulja in vse barve prikaza premaknejo samo sliko.
+</div>
+
+<p>Obe različici sta videti enako in imata enake funkcije. Vtičnik je namenjen enemu posnetku
+ali glavnemu vodilu (master). Samostojna aplikacija je namenjena hitremu pregledu katerega
+koli zvoka v računalniku, brez glasbene aplikacije.</p>
+
+<!--== 2 Installing ==========================================================-->
+<h2 id="install">2. Namestitev in zagon</h2>
+
+<h3 id="install-vst">2.1 Kot vtičnik VST3 v glasbeni aplikaciji</h3>
+
+<ol>
+  <li>Zaženite namestitveni program SIGNALIZER.</li>
+  <li>Namestitveni program kopira vtičnik v
+      <code>C:\Program Files\Common Files\VST3\SIGNALIZER.vst3</code>.</li>
+  <li>Odprite svojo glasbeno aplikacijo. V Cubaseu odprite <em>Studio &gt; VST Plug-in
+      Manager</em> in začnite novo iskanje, če SIGNALIZER še ni na seznamu.</li>
+  <li>Vstavite SIGNALIZER na posnetek ali na glavno vodilo.</li>
+</ol>
+
+<p>Odprite okno vtičnika, da vidite analizator. SIGNALIZER shrani svoje nastavitve v projekt,
+zato vsak projekt obdrži svojo postavitev analizatorja.</p>
+
+<h3 id="install-standalone">2.2 Kot samostojna aplikacija</h3>
+
+<ol>
+  <li>Zaženite namestitveni program SIGNALIZER in izberite samostojno komponento.</li>
+  <li>Zaženite <code>SIGNALIZER.exe</code> iz menija Start ali iz mape
+      <code>C:\Program Files\SIGNALIZER</code>.</li>
+  <li>Predvajajte zvok v računalniku. Analizator ga prikaže.</li>
+</ol>
+
+<p>Samostojna aplikacija si zapomni zadnje nastavitve, položaj okna in zvočno napravo.
+Naslednji zagon se nadaljuje v enakem stanju.</p>
+
+<h3 id="install-macos">2.3 V sistemu macOS</h3>
+
+<p>V sistemu macOS zaženite namestitveni paket SIGNALIZER. Namesti vtičnik VST3 v <code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>, Audio Unit (AU) v <code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>, samostojno aplikacijo v <code>/Applications/SIGNALIZER.app</code> in priročnike v <code>/Library/Application Support/SIGNALIZER/Manuals</code>.</p>
+
+<p>Samostojna aplikacija zajema sistemski zvok prek vhoda CoreAudio. Namestite gonilnik loopback, kot je BlackHole, in usmerite sistemski izhod vanj. SIGNALIZER gonilnik loopback izbere samodejno.</p>
+
+<!--== 3 Main window =========================================================-->
+<h2 id="window">3. Glavno okno</h2>
+
+<figure>
+  <img src="images/01-main-window.png" alt="Glavno okno SIGNALIZER">
+  <figcaption>Slika 1: Glavno okno z živo krivuljo FFT. Glava zgoraj, polje analize spodaj,
+  vrstici za povečavo desno in spodaj.</figcaption>
+</figure>
+
+<p>Okno ima tri dele:</p>
+
+<ul>
+  <li><strong>Glava</strong> (zgoraj). Vsi kontrolniki za analizo in za prikaz.</li>
+  <li><strong>Polje analize</strong> (na sredini). Frekvenčna mreža, krivulja ali stolpci,
+      ciljna črta in odčitek z miško.</li>
+  <li><strong>Vrstici za povečavo</strong> (desno in spodaj). Premikata in povečujeta vidni
+      del obeh osi.</li>
+</ul>
+
+<p>Okno lahko spreminjate po velikosti. Povlecite rob ali vogal. Najmanjša velikost je
+1064 x 520 pik.</p>
+
+<p>Frekvenčna os poteka od 10 Hz do 25 kHz v logaritemskem merilu. Os ravni poteka od 0 dB
+zgoraj navzdol do izbranega obsega, 96 dB ali 144 dB. Oznake na osi ravni si sledijo v korakih
+po 10 dB. Tanke črte so v razmikih po 2 dB.</p>
+
+<!--== 4 Header ==============================================================-->
+<h2 id="header">4. Kontrolniki v glavi</h2>
+
+<figure>
+  <img src="images/02-header.png" alt="Glava SIGNALIZER">
+  <figcaption>Slika 2: Glava. Od leve proti desni: logotip, AVERAGE, SPECTRUM, COMPARE,
+  L/R, SETTINGS, zamrznitev in bitna globina.</figcaption>
+</figure>
+
+<h3 id="channel">4.1 L/R - analizirani kanal</h3>
+
+<p>Gumb prikazuje <strong>L/R</strong>, <strong>L</strong> ali <strong>R</strong>. En klik
+preklopi na naslednji način:</p>
+
+<table>
+  <tr><th>Besedilo</th><th>Kaj se analizira</th></tr>
+  <tr><td class="k">L/R</td><td>Mono vsota obeh kanalov: (L + R) / 2.</td></tr>
+  <tr><td class="k">L</td><td>Samo levi kanal.</td></tr>
+  <tr><td class="k">R</td><td>Samo desni kanal.</td></tr>
+</table>
+
+<h3 id="bitdepth">4.2 16 BIT / 24 BIT - obseg ravni</h3>
+
+<p>Gumb spremeni obseg ravni prikaza. En klik preklopi med obsegoma:</p>
+
+<table>
+  <tr><th>Besedilo</th><th>Obseg ravni</th></tr>
+  <tr><td class="k">16 BIT</td><td>96 dB pod 0 dB. Običajen obseg za 16-bitni zvok.</td></tr>
+  <tr><td class="k">24 BIT</td><td>144 dB pod 0 dB. Običajen obseg za 24-bitni zvok.</td></tr>
+</table>
+
+<p>Nov obseg vedno znova pokaže celoten pogled ravni. Ista nastavitev je na plošči z
+nastavitvami pod DISPLAY.</p>
+
+<h3 id="freeze">4.3 Gumb za zamrznitev</h3>
+
+<p>Gumb s snežinko ustavi prikaz. Zadnja slika ostane na zaslonu in si jo lahko ogledate brez
+sprememb. Analiza v ozadju se nadaljuje. Še en klik znova zažene živi prikaz.</p>
+
+<h3 id="average">4.4 AVERAGE - kako hitro se krivulja premika</h3>
+
+<p>AVERAGE gladi krivuljo skozi čas. Vrtljivi gumb nastavi čas v milisekundah, od 0 do
+10000 ms. Pri 0 ms krivulja sledi vsaki sliki. Višja vrednost naredi krivuljo mirnejšo in
+lažje berljivo.</p>
+
+<p>Majhno polje pod gumbom prikazuje trenutno vrednost. Dvakrat kliknite polje, da vnesete
+številko.</p>
+
+<p>Spustni seznam desno od gumba izbere enoto:</p>
+
+<ul>
+  <li><strong>ms</strong>: fiksni čas v milisekundah.</li>
+  <li><strong>1/128 ... 8/1</strong>: notna vrednost. Čas se nato ravna po tempu glasbene
+      aplikacije. Če glasbena aplikacija ne pošlje tempa, uporabi aplikacija svoj notranji
+      tempo.</li>
+</ul>
+
+<h3 id="spectrum">4.5 SPECTRUM - N, 1/3 in 1/1</h3>
+
+<p>Trije gumbi izberejo, kaj polje analize prikazuje:</p>
+
+<table>
+  <tr><th>Gumb</th><th>Prikaz</th></tr>
+  <tr><td class="k">N</td><td>Običajna krivulja FFT. Ena vrednost za vsak frekvenčni
+      razdelek.</td></tr>
+  <tr><td class="k">1/3</td><td>Stolpci tretjinske oktave, od 10 Hz do 25 kHz.</td></tr>
+  <tr><td class="k">1/1</td><td>Stolpci cele oktave, od 10 Hz do 25 kHz.</td></tr>
+</table>
+
+<p>Vsi trije načini uporabljajo isto os ravni, isti naklon in isti položaj na frekvenčni osi.
+Med njimi lahko preklapljate brez nove nastavitve.</p>
+
+<h3 id="compare">4.6 COMPARE 1 2 3 - shranjene krivulje</h3>
+
+<p>Trije gumbi shranjujejo krivulje, tako da lahko primerjate dva signala ali dva trenutka.</p>
+
+<table>
+  <tr><th>Dejanje</th><th>Rezultat</th></tr>
+  <tr><td class="k">Klik na prazen gumb</td><td>Trenutna krivulja se shrani. Gumb prikaže
+      krivuljo v svoji barvi in krivulja se pojavi na prikazu.</td></tr>
+  <tr><td class="k">Klik na poln gumb</td><td>Shranjena krivulja se pokaže ali skrije.</td></tr>
+  <tr><td class="k">Desni klik ali držite pritisnjeno približno 0,7 s</td><td>Mesto se izprazni.</td></tr>
+</table>
+
+<p>Majhna pika na polnem gumbu pomeni, da je krivulja shranjena, a skrita. Barve treh krivulj
+nastavite na plošči z nastavitvami.</p>
+
+<h3 id="settings-button">4.7 SETTINGS</h3>
+
+<p>Gumb SETTINGS odpre in zapre ploščo z nastavitvami. Plošča je ločeno okno nad oknom vtičnika. Povlecite vrstico z naslovom plošče, da okno premaknete kamor koli na namizju. Vse kontrolnike najdete v poglavju 9. Gumb MANUAL spodaj desno na plošči odpre ta priročnik, spustni seznam MANUAL LANGUAGE nad njim pa nastavi jezik priročnika.</p>
+
+<!--== 5 Reading =============================================================-->
+<h2 id="reading">5. Branje prikaza</h2>
+
+<p>Mreža vam pomaga brati vrednosti:</p>
+
+<ul>
+  <li><strong>Frekvenčne črte</strong>: tanke bele črte z oznakami pri 10, 20, 50, 100,
+      200, 500 Hz in tako naprej do 25 kHz.</li>
+  <li><strong>Črte ravni</strong>: tanke bele črte v razmikih po 2 dB. Vsaka deseta črta ima oznako,
+      na primer 0 dB, -10, -20 in tako naprej.</li>
+  <li><strong>Krivulja</strong>: izmerjena raven pri vsaki frekvenci, v dB pod polnim obsegom
+      (dBFS).</li>
+</ul>
+
+<p>Premaknite miško nad polje analize, da dobite odčitek. Ob kazalcu se pokažejo tri
+vrednosti:</p>
+
+<ul>
+  <li>frekvenca v Hz,</li>
+  <li>raven v dB,</li>
+  <li>glasbena nota te frekvence.</li>
+</ul>
+
+<p>Odčitek sledi Display Gain, zato kaže isto raven kot narisana krivulja. Nota sledi
+referenčni višini (A4) in poimenovanju not, ki ju nastavite v nastavitvah. Odčitek lahko
+izklopite pod TUNING &amp; READOUT.</p>
+
+<!--== 6 Zoom ================================================================-->
+<h2 id="zoom">6. Povečava in pomikanje</h2>
+
+<figure>
+  <img src="images/07-scrollbars.png" alt="Vrstici za povečavo obeh osi">
+  <figcaption>Slika 3: Vrstici za povečavo. Levo: frekvenčna vrstica z - in +. Desno:
+  vrstica ravni s + in -.</figcaption>
+</figure>
+
+<p>Obe osi lahko povečate in premaknete. Vrstici za povečavo kažeta, kateri del osi je
+viden.</p>
+
+<table>
+  <tr><th>Dejanje</th><th>Rezultat</th></tr>
+  <tr><td class="k">Kolesce miške</td><td>Poveča frekvenčno os okoli kazalca.</td></tr>
+  <tr><td class="k">Shift + kolesce miške</td><td>Poveča os ravni okoli kazalca.</td></tr>
+  <tr><td class="k">Vlečenje z miško</td><td>Premakne pogled frekvence.</td></tr>
+  <tr><td class="k">Shift + vlečenje</td><td>Premakne pogled ravni.</td></tr>
+  <tr><td class="k">Vlečenje vrstice za povečavo</td><td>Premakne pogled te osi.</td></tr>
+  <tr><td class="k">Gumba + / -</td><td>Povečata in pomanjšata to os.</td></tr>
+</table>
+
+<p>Povečava ostane znotraj meja prikaza: od 10 Hz do 25 kHz in v izbranem obsegu ravni.</p>
+
+<!--== 7 Octave ==============================================================-->
+<h2 id="octave">7. Prikaz oktav</h2>
+
+<figure>
+  <img src="images/04-third-octave.png" alt="Stolpci tretjinske oktave">
+  <figcaption>Slika 4: Prikaz tretjinske oktave. Vsak stolpec kaže najvišjo raven v svojem
+  pasu.</figcaption>
+</figure>
+
+<p>V načinih 1/3 in 1/1 prikaz pokaže stolpce namesto krivulje. Vsak stolpec predstavlja en
+pas in se začne pri svoji ravni. Stolpec se konča na najvišji točki v svojem pasu, zato stoji
+na vrhovih običajne krivulje in ne skače med sosednjimi razdelki.</p>
+
+<p>Stolpci uporabljajo isto os ravni, isti naklon in isti Display Gain kot krivulja. Pasovi
+tretjinske oktave uporabljajo standardne frekvence od 10 Hz do 25 kHz. Pasovi cele oktave
+uporabljajo standardna središča oktav.</p>
+
+<p>Polnjenje in obrobo stolpcev nastavite pod DISPLAY na plošči z nastavitvami.</p>
+
+<!--== 8 Target ==============================================================-->
+<h2 id="target">8. Ciljna krivulja</h2>
+
+<figure>
+  <img src="images/06-target-line.png" alt="Ciljna črta nad spektrom">
+  <figcaption>Slika 5: Oranžna ciljna črta z naklonom -4,5 dB na oktavo in položajem
+  -18 dB.</figcaption>
+</figure>
+
+<p>Ciljna krivulja je ravna vodilna črta čez celoten spekter. Pomaga vam oceniti obliko
+signala. Črta sledi logaritemski frekvenčni osi, zato je naklon v dB na oktavo ravna
+črta.</p>
+
+<p>Na plošči z nastavitvami nastavite tri stvari: vklop ali izklop, naklon in položaj. Osem
+gumbov ponudi običajne naklone z enim klikom. Izberete lahko poljubno barvo.</p>
+
+<div class="note">
+  <strong>Ciljna krivulja je samo vodilo.</strong> Ne spremeni zvoka in ne spremeni
+  meritve.
+</div>
+
+<!--== 9 Settings ============================================================-->
+<h2 id="settings">9. Plošča z nastavitvami</h2>
+
+<figure>
+  <img src="images/03-settings-panel.png" alt="Plošča z nastavitvami">
+  <figcaption>Slika 6: Plošča z nastavitvami. ANALYSIS in DISPLAY levo, TUNING &amp;
+  READOUT, COMPARE COLOURS in TARGET CURVE desno.</figcaption>
+</figure>
+
+<p>Kliknite SETTINGS v glavi, da odprete ploščo, in X zgoraj desno, da jo zaprete. Povlecite vrstico z naslovom plošče, da okno premaknete kamor koli na namizju. Vsak kontrolnik se shrani s projektom ali s samostojno aplikacijo.</p>
+
+<p>Gumb <strong>MANUAL</strong> spodaj desno na plošči odpre ta priročnik kot datoteko PDF.
+Datoteka se odpre v programu, ki ga vaš računalnik uporablja za datoteke PDF.</p>
+
+<p>Spustni seznam <strong>MANUAL LANGUAGE</strong> nad gumbom izbere enega od 30 jezikov.
+Gumb nato odpre priročnik v tem jeziku. Če priročnik za jezik ni nameščen, SIGNALIZER odpre
+angleški priročnik.</p>
+
+<h3 id="settings-analysis">9.1 ANALYSIS</h3>
+
+<table>
+  <tr><th>Kontrolnik</th><th>Pomen</th></tr>
+  <tr><td class="k">FFT Size</td><td>Dolžina bloka analize: 512, 1024, 2048, 4096,
+      8192 ali 16384 vzorcev. Velik blok da natančne frekvenčne podrobnosti in počasnejši
+      prikaz. Privzeto je 8192.</td></tr>
+  <tr><td class="k">FFT Overlap</td><td>Kako pogosto se analizira nov blok: 0 % (1x),
+      50 % (2x), 75 % (4x), 87,5 % (8x) ali 93,75 % (16x). Večje prekrivanje da hitrejši in
+      gladkejši prikaz. Privzeto je 75 %.</td></tr>
+  <tr><td class="k">Window Type</td><td>Okenska funkcija analize: Rectangular, Hamming,
+      Hann, Blackman, Lanczos, Bartlett, Gauss ali Kaiser. Okno oblikuje vrhove in šum med
+      njimi. Privzeto je Hann.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>Nagne celoten prikaz od -18 do +18 dB na oktavo
+      okoli 1 kHz. To je naklon prikaza za lažje branje skupnega ravnovesja. Privzeto je
+      0 dB.</td></tr>
+</table>
+
+<h3 id="settings-display">9.2 DISPLAY</h3>
+
+<table>
+  <tr><th>Kontrolnik</th><th>Pomen</th></tr>
+  <tr><td class="k">dB Range</td><td>Obseg ravni osi, od 30 do 144 dB pod 0 dB. Gumba
+      16 BIT (96 dB) in 24 BIT (144 dB) nastavita dve običajni vrednosti.</td></tr>
+  <tr><td class="k">Display Gain</td><td>Premakne narisano krivuljo in stolpce od -24 do
+      +24 dB. Uporabite ga, da tih signal pripeljete na sredino polja. Zvok in izmerjene
+      vrednosti ostaneta nespremenjena.</td></tr>
+  <tr><td class="k">FFT Fill</td><td>Zapolni območje pod krivuljo FFT.</td></tr>
+  <tr><td class="k">Fill Opacity</td><td>Moč polnjenja FFT, od 0 do 100 %.</td></tr>
+  <tr><td class="k">Octave Fill</td><td>Zapolni oktavne stolpce.</td></tr>
+  <tr><td class="k">Octave Opacity</td><td>Moč polnjenja stolpcev, od 0 do 100 %.</td></tr>
+  <tr><td class="k">Outline (px)</td><td>Debelina črte krivulje in obrob stolpcev, od 0,5
+      do 2,0 pik. Privzeto je 1,0.</td></tr>
+</table>
+
+<h3 id="settings-tuning">9.3 TUNING &amp; READOUT</h3>
+
+<table>
+  <tr><th>Kontrolnik</th><th>Pomen</th></tr>
+  <tr><td class="k">A4 Reference</td><td>Referenčna višina za odčitek note, od 415 do
+      465 Hz. Privzeto je 440 Hz.</td></tr>
+  <tr><td class="k">Show on hover</td><td>Vklopi ali izklopi odčitek z miško.</td></tr>
+  <tr><td class="k">Note Names</td><td>Int. MIDI (C3): srednji C je C3, zato 440 Hz kaže
+      A3. Scientific (C4): srednji C je C4, zato 440 Hz kaže A4.</td></tr>
+</table>
+
+<h3 id="settings-colours">9.4 COMPARE COLOURS</h3>
+
+<p>Tri barvna polja nastavijo barve treh shranjenih krivulj. Kliknite polje, da odprete
+izbirnik barv. Izbirnik je del plošče, zato lahko medtem delate naprej. Zaprite ga z majhnim
+X.</p>
+
+<h3 id="settings-target">9.5 TARGET CURVE</h3>
+
+<table>
+  <tr><th>Kontrolnik</th><th>Pomen</th></tr>
+  <tr><td class="k">Target Line</td><td>Prikaže ali skrije ciljno črto.</td></tr>
+  <tr><td class="k">Colour</td><td>Barva ciljne črte. Privzeto je oranžna.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>Naklon črte, od -6 do +30 dB na oktavo.
+      Privzeto je -4,5 dB na oktavo.</td></tr>
+  <tr><td class="k">Presets</td><td>En klik za -6, -4,5, -3, 0, +3, +4,5, +6 ali +12 dB
+      na oktavo.</td></tr>
+  <tr><td class="k">Position (dB)</td><td>Raven črte pri 1 kHz, od -144 do +12 dB. Privzeto
+      je -18 dB.</td></tr>
+</table>
+
+<!--== 10 Mouse ==============================================================-->
+<h2 id="mouse">10. Pregled z miško</h2>
+
+<table>
+  <tr><th>Mesto</th><th>Dejanje</th><th>Rezultat</th></tr>
+  <tr><td>Glava</td><td>Klik na L/R</td><td>Naslednji način kanala</td></tr>
+  <tr><td>Glava</td><td>Klik na 16 BIT / 24 BIT</td><td>Naslednji obseg ravni</td></tr>
+  <tr><td>Glava</td><td>Klik na snežinko</td><td>Zamrznitev vklop ali izklop</td></tr>
+  <tr><td>Glava</td><td>Vlečenje vrtljivega gumba AVERAGE</td><td>Spremeni čas glajenja</td></tr>
+  <tr><td>Glava</td><td>Dvakrat kliknite polje vrednosti</td><td>Vnesite čas</td></tr>
+  <tr><td>Glava</td><td>Klik na N, 1/3 ali 1/1</td><td>Izberite način prikaza</td></tr>
+  <tr><td>Glava</td><td>Klik na COMPARE 1, 2 ali 3</td><td>Shrani, pokaže ali skrije krivuljo</td></tr>
+  <tr><td>Glava</td><td>Desni klik na COMPARE</td><td>Izprazni mesto</td></tr>
+  <tr><td>Glava</td><td>Klik na SETTINGS</td><td>Odpre ali zapre ploščo z nastavitvami</td></tr>
+  <tr><td>Polje analize</td><td>Premaknite miško</td><td>Pokaže odčitek</td></tr>
+  <tr><td>Polje analize</td><td>Kolesce</td><td>Poveča frekvenčno os</td></tr>
+  <tr><td>Polje analize</td><td>Shift + kolesce</td><td>Poveča os ravni</td></tr>
+  <tr><td>Polje analize</td><td>Vlečenje</td><td>Premakne pogled frekvence</td></tr>
+  <tr><td>Polje analize</td><td>Shift + vlečenje</td><td>Premakne pogled ravni</td></tr>
+</table>
+
+<!--== 11 Problems ===========================================================-->
+<h2 id="problems">11. Če kaj ne deluje</h2>
+
+<h3>Vtičnik ne kaže krivulje</h3>
+<ul>
+  <li>Preverite, ali zvok teče po kanalu ali izhodu, kjer je vstavljen SIGNALIZER.</li>
+  <li>Preverite, ali glasbena aplikacija ni ustavljena s tihim virom.</li>
+  <li>Odprite nastavitve in preverite način kanala: L ali R sama sta lahko tiha pri
+      enostranskem signalu.</li>
+</ul>
+
+<h3>Samostojna aplikacija ne kaže krivulje</h3>
+<ul>
+  <li>Predvajajte zvok v računalniku. Aplikacija analizira izhod sistema, ne mikrofona.</li>
+  <li>Preverite, ali se zvok predvaja na privzeti izhodni napravi sistema Windows.</li>
+  <li>Zelo tih material je nizko v polju. Z Display Gain premaknite krivuljo navzgor.</li>
+</ul>
+
+<h3>Krivulja je groba</h3>
+<ul>
+  <li>Povečajte AVERAGE, da umirite krivuljo.</li>
+  <li>Uporabite večje FFT Overlap.</li>
+  <li>Uporabite večji FFT Size za več frekvenčnih podrobnosti.</li>
+</ul>
+
+<!--== 12 Technical ==========================================================-->
+<h2 id="technical">12. Tehnične opombe</h2>
+
+<ul>
+  <li><strong>Referenca ravni.</strong> 0 dB na vrhu polja pomeni polni obseg (0 dBFS).
+      Sinus pri -10,5 dBFS kaže -10,50 dB na svojem vrhu.</li>
+  <li><strong>Mono vsota.</strong> Način L/R uporablja (L + R) / 2.</li>
+  <li><strong>Analiza.</strong> FFT teče z dodajanjem ničel, zato ima krivulja drobne
+      korake. Krivulja je zglajena natanko za en razdelek analize, višina vrha pa je nato
+      obnovljena. Odčitek kaže izmerjeno vrednost.</li>
+  <li><strong>Samo prikaz.</strong> Nastavitve FFT, naklon, Display Gain, možnosti
+      polnjenja, barve in ciljna krivulja nikoli ne spremenijo zvoka, ki zapusti
+      vtičnik.</li>
+  <li><strong>Shranjevanje.</strong> Vtičnik shrani svoje stanje v projekt glasbene
+      aplikacije. Samostojna aplikacija shrani svoje stanje v
+      <code>%APPDATA%\SIGNALIZER\SIGNALIZER.settings</code>.</li>
+</ul>
+
+<p class="colophon">
+  SIGNALIZER &ndash; ideja PHITUNE, napisana in programirana s FreeBuff in
+  Gemini 4 Hydrogen.<br>
+  Na voljo brezplačno po vsem svetu.
+</p>
+
+</body>
+</html>

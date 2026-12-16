@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Manuale utente di SIGNALIZER</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    /* Latin, Latin Extended, Cyrillic, Greek, Devanagari, CJK and Hangul. */
+    font-family: "Segoe UI", "Nirmala UI", "Microsoft YaHei", "Yu Gothic UI",
+                 "Malgun Gothic", "Arial", Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #1c1c1c;
+  }
+
+  h1 { font-size: 20pt; margin: 0 0 10pt 0; letter-spacing: 0.2pt; }
+  h2 {
+    font-size: 15pt; margin: 22pt 0 8pt 0; color: #2e6f8e;
+    border-bottom: 1.2pt solid #cfd8dd; padding-bottom: 3pt;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11.5pt; margin: 14pt 0 5pt 0; page-break-after: avoid; }
+  p { margin: 0 0 8pt 0; }
+  ul, ol { margin: 0 0 9pt 0; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt 0; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 0.6pt solid #d8dde0; }
+  th { background: #eef3f5; color: #20495c; font-weight: 600; }
+  td.k { width: 34%; font-weight: 600; }
+
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f2f4f5; padding: 0 2pt; }
+
+  figure { margin: 8pt 0 14pt 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 0.6pt solid #b9c3c8; display: block; }
+  figcaption { font-size: 8.8pt; color: #5a6a72; margin-top: 4pt; }
+
+  .page-break { page-break-after: always; }
+
+  /*== Cover ================================================================*/
+  .cover { height: 252mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  .logo-plate {
+    background: #a6a6a6;
+    padding: 12mm 10mm;
+    border-radius: 3mm;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-plate img { width: 140mm; display: block; }
+
+  .cover-title { margin-top: 26mm; text-align: center; }
+  .cover-title .name { font-size: 30pt; letter-spacing: 6pt; font-weight: 600; color: #1c1c1c; }
+  .cover-title .sub { font-size: 15pt; color: #2e6f8e; margin-top: 6pt; letter-spacing: 0.6pt; }
+  .cover-title .meta { font-size: 10pt; color: #6a777d; margin-top: 18pt; line-height: 1.7; }
+
+  /*== Contents =============================================================*/
+  .toc h2 { margin-top: 0; }
+  .toc ol { list-style: none; padding-left: 0; counter-reset: item; }
+  .toc > ol > li { counter-increment: item; margin: 0 0 7pt 0; font-size: 11pt; }
+  .toc > ol > li::before { content: counter(item) ".  "; color: #2e6f8e; font-weight: 600; }
+  .toc ol ol { margin: 4pt 0 0 14pt; }
+  .toc ol ol li { font-size: 9.8pt; color: #40525a; margin-bottom: 2pt; }
+  .toc a { color: inherit; text-decoration: none; }
+
+  .note {
+    background: #eef3f5; border-left: 2.5pt solid #2e6f8e;
+    padding: 7pt 10pt; margin: 8pt 0 12pt 0; font-size: 9.8pt;
+  }
+  .note strong { color: #20495c; }
+
+  /* Right to left languages: Arabic and Hebrew set dir="rtl" on the html element. */
+  html[dir="rtl"] body, html[dir="rtl"] td, html[dir="rtl"] th { text-align: right; }
+  html[dir="rtl"] ul, html[dir="rtl"] ol { padding-left: 0; padding-right: 16pt; }
+  html[dir="rtl"] .note { border-left: none; border-right: 2.5pt solid #2e6f8e; }
+
+  .colophon {
+    margin-top: 20mm;
+    padding-top: 6mm;
+    border-top: 0.6pt solid #d8dde0;
+    text-align: center;
+    color: #7c858a;
+    font-size: 9.5pt;
+    line-height: 1.6;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<!--== Cover =================================================================-->
+<div class="cover page-break">
+  <div class="logo-plate">
+    <img src="../LOGO - SIGNALIZER.png" alt="Logo di SIGNALIZER">
+  </div>
+
+  <div class="cover-title">
+    <div class="name">SIGNALIZER</div>
+    <div class="sub">Manuale utente</div>
+    <div class="meta">
+      Versione 1.0<br>
+      Dicembre 2026<br>
+      VST3/AU e standalone<br>
+      Tradotto da FreeBuff
+    </div>
+  </div>
+</div>
+
+<!--== Contents ==============================================================-->
+<div class="toc page-break">
+  <h2>Indice</h2>
+  <ol>
+    <li><a href="#intro">Che cosa fa SIGNALIZER</a></li>
+    <li><a href="#install">Installazione e avvio</a>
+      <ol>
+        <li><a href="#install-vst">Come plugin VST3 in una DAW</a></li>
+        <li><a href="#install-standalone">Come app standalone</a></li>
+        <li><a href="#install-macos">Su macOS</a></li>
+      </ol>
+    </li>
+    <li><a href="#window">La finestra principale</a></li>
+    <li><a href="#header">I comandi della barra superiore</a>
+      <ol>
+        <li><a href="#channel">L/R - il canale analizzato</a></li>
+        <li><a href="#bitdepth">16 BIT / 24 BIT - l'intervallo di livello</a></li>
+        <li><a href="#freeze">Il pulsante freeze</a></li>
+        <li><a href="#average">AVERAGE - la velocità della curva</a></li>
+        <li><a href="#spectrum">SPECTRUM - N, 1/3 e 1/1</a></li>
+        <li><a href="#compare">COMPARE 1 2 3 - curve memorizzate</a></li>
+        <li><a href="#settings-button">SETTINGS</a></li>
+      </ol>
+    </li>
+    <li><a href="#reading">Come leggere il display</a></li>
+    <li><a href="#zoom">Zoom e scorrimento</a></li>
+    <li><a href="#octave">Il display a ottave</a></li>
+    <li><a href="#target">La curva target</a></li>
+    <li><a href="#settings">Il pannello delle impostazioni</a>
+      <ol>
+        <li><a href="#settings-analysis">ANALYSIS</a></li>
+        <li><a href="#settings-display">DISPLAY</a></li>
+        <li><a href="#settings-tuning">TUNING &amp; READOUT</a></li>
+        <li><a href="#settings-colours">COMPARE COLOURS</a></li>
+        <li><a href="#settings-target">TARGET CURVE</a></li>
+      </ol>
+    </li>
+    <li><a href="#mouse">Riferimento del mouse</a></li>
+    <li><a href="#problems">Se qualcosa non funziona</a></li>
+    <li><a href="#technical">Note tecniche</a></li>
+  </ol>
+</div>
+
+<!--== 1 Introduction ========================================================-->
+<h2 id="intro">1. Che cosa fa SIGNALIZER</h2>
+
+<p>SIGNALIZER è un analizzatore audio. Misura il contenuto in frequenza di un segnale e lo
+mostra come curva o come barre per ottave. Il display segue il segnale in tempo reale.</p>
+
+<p>Puoi usare SIGNALIZER in due modi:</p>
+
+<ul>
+  <li>Come <strong>plugin VST3</strong> in una DAW. Analizza l'audio che passa nello slot di inserimento.</li>
+  <li>Come <strong>app standalone</strong>. Analizza il suono che il computer riproduce.
+      L'app non riproduce alcun audio.</li>
+</ul>
+
+<div class="note">
+  <strong>L'audio non viene mai modificato.</strong> SIGNALIZER misura soltanto. Non modifica
+  il segnale che lo attraversa. Display Gain, la curva target e tutti i colori del display
+  cambiano solo l'immagine.
+</div>
+
+<p>Le due versioni hanno lo stesso aspetto e le stesse funzioni. Il plugin è pensato per una
+traccia o per il bus master. L'app standalone serve per controlli rapidi di qualsiasi suono
+del computer, senza una DAW.</p>
+
+<!--== 2 Installing ==========================================================-->
+<h2 id="install">2. Installazione e avvio</h2>
+
+<h3 id="install-vst">2.1 Come plugin VST3 in una DAW</h3>
+
+<ol>
+  <li>Avvia il programma di installazione di SIGNALIZER.</li>
+  <li>Il programma di installazione copia il plugin in
+      <code>C:\Program Files\Common Files\VST3\SIGNALIZER.vst3</code>.</li>
+  <li>Apri la tua DAW. In Cubase apri <em>Studio &gt; VST Plug-in Manager</em> e avvia una
+      nuova scansione se SIGNALIZER non è ancora nell'elenco.</li>
+  <li>Inserisci SIGNALIZER su una traccia o sul bus master.</li>
+</ol>
+
+<p>Apri la finestra del plugin per vedere l'analizzatore. SIGNALIZER salva le sue impostazioni
+nel progetto, quindi ogni progetto mantiene la propria configurazione dell'analizzatore.</p>
+
+<h3 id="install-standalone">2.2 Come app standalone</h3>
+
+<ol>
+  <li>Avvia il programma di installazione di SIGNALIZER e seleziona il componente
+      standalone.</li>
+  <li>Avvia <code>SIGNALIZER.exe</code> dal menu Start o da
+      <code>C:\Program Files\SIGNALIZER</code>.</li>
+  <li>Riproduci un suono qualsiasi sul computer. L'analizzatore lo mostra.</li>
+</ol>
+
+<p>L'app standalone ricorda le ultime impostazioni, la posizione della finestra e il
+dispositivo audio. L'avvio successivo riprende lo stesso stato.</p>
+
+<h3 id="install-macos">2.3 Su macOS</h3>
+
+<p>Su macOS, esegui il pacchetto di installazione di SIGNALIZER. Installa il plug-in VST3 in <code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>, l'Audio Unit (AU) in <code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>, l'applicazione standalone in <code>/Applications/SIGNALIZER.app</code> e i manuali in <code>/Library/Application Support/SIGNALIZER/Manuals</code>.</p>
+
+<p>L'applicazione standalone acquisisce l'audio del sistema tramite un ingresso CoreAudio. Installa un driver loopback come BlackHole e indirizza l'uscita del sistema verso di esso. SIGNALIZER seleziona automaticamente il driver loopback.</p>
+
+<!--== 3 Main window =========================================================-->
+<h2 id="window">3. La finestra principale</h2>
+
+<figure>
+  <img src="images/01-main-window.png" alt="La finestra principale di SIGNALIZER">
+  <figcaption>Figura 1: la finestra principale con una curva FFT dal vivo. In alto la barra
+  superiore, sotto il campo di analisi, a destra e in basso le barre di zoom.</figcaption>
+</figure>
+
+<p>La finestra ha tre parti:</p>
+
+<ul>
+  <li><strong>Barra superiore</strong> (in alto). Tutti i comandi per l'analisi e per il
+      display.</li>
+  <li><strong>Campo di analisi</strong> (al centro). La griglia delle frequenze, la curva o le
+      barre, la linea target e la lettura del mouse.</li>
+  <li><strong>Barre di zoom</strong> (a destra e in basso). Spostano e ingrandiscono la parte
+      visibile dei due assi.</li>
+</ul>
+
+<p>La finestra è ridimensionabile. Trascina un bordo o un angolo. La dimensione minima è
+1064 x 520 pixel.</p>
+
+<p>L'asse delle frequenze va da 10 Hz a 25 kHz su scala logaritmica. L'asse dei livelli va da
+0 dB in alto fino all'intervallo selezionato, 96 dB o 144 dB. Le etichette dell'asse dei
+livelli hanno passi di 10 dB. Linee sottili segnano ogni 2 dB.</p>
+
+<!--== 4 Header ==============================================================-->
+<h2 id="header">4. I comandi della barra superiore</h2>
+
+<figure>
+  <img src="images/02-header.png" alt="La barra superiore di SIGNALIZER">
+  <figcaption>Figura 2: la barra superiore. Da sinistra a destra: logo, AVERAGE, SPECTRUM,
+  COMPARE, L/R, SETTINGS, freeze e profondità di bit.</figcaption>
+</figure>
+
+<h3 id="channel">4.1 L/R - il canale analizzato</h3>
+
+<p>Il pulsante mostra <strong>L/R</strong>, <strong>L</strong> o <strong>R</strong>. Un clic
+passa alla modalità successiva:</p>
+
+<table>
+  <tr><th>Testo</th><th>Cosa viene analizzato</th></tr>
+  <tr><td class="k">L/R</td><td>La somma mono dei due canali: (L + R) / 2.</td></tr>
+  <tr><td class="k">L</td><td>Solo il canale sinistro.</td></tr>
+  <tr><td class="k">R</td><td>Solo il canale destro.</td></tr>
+</table>
+
+<h3 id="bitdepth">4.2 16 BIT / 24 BIT - l'intervallo di livello</h3>
+
+<p>Il pulsante cambia l'intervallo di livello del display. Un clic alterna i due
+intervalli:</p>
+
+<table>
+  <tr><th>Testo</th><th>Intervallo di livello</th></tr>
+  <tr><td class="k">16 BIT</td><td>96 dB sotto 0 dB. L'intervallo usuale per l'audio a
+      16 bit.</td></tr>
+  <tr><td class="k">24 BIT</td><td>144 dB sotto 0 dB. L'intervallo usuale per l'audio a
+      24 bit.</td></tr>
+</table>
+
+<p>Un nuovo intervallo mostra sempre di nuovo la vista completa dei livelli. La stessa
+impostazione si trova nel pannello delle impostazioni sotto DISPLAY.</p>
+
+<h3 id="freeze">4.3 Il pulsante freeze</h3>
+
+<p>Il pulsante con il fiocco di neve ferma il display. L'ultimo fotogramma resta sullo schermo
+e puoi esaminarlo senza modifiche. L'analisi in background continua. Un altro clic riavvia il
+display dal vivo.</p>
+
+<h3 id="average">4.4 AVERAGE - la velocità della curva</h3>
+
+<p>AVERAGE smussa la curva nel tempo. La manopola imposta il tempo in millisecondi, da 0 a
+10000 ms. A 0 ms la curva segue ogni fotogramma. Un valore più alto rende la curva più calma
+e più facile da leggere.</p>
+
+<p>Il piccolo campo sotto la manopola mostra il valore attuale. Fai doppio clic sul campo per
+digitare un numero.</p>
+
+<p>Il menu a tendina a destra della manopola seleziona l'unità:</p>
+
+<ul>
+  <li><strong>ms</strong>: un tempo fisso in millisecondi.</li>
+  <li><strong>1/128 ... 8/1</strong>: un valore di nota. La durata segue allora il tempo della
+      DAW. Senza un tempo dalla DAW, l'app usa il suo tempo interno.</li>
+</ul>
+
+<h3 id="spectrum">4.5 SPECTRUM - N, 1/3 e 1/1</h3>
+
+<p>I tre pulsanti scelgono che cosa mostra il campo di analisi:</p>
+
+<table>
+  <tr><th>Pulsante</th><th>Display</th></tr>
+  <tr><td class="k">N</td><td>La normale curva FFT. Un valore per ogni bin di
+      frequenza.</td></tr>
+  <tr><td class="k">1/3</td><td>Barre a terzi di ottava, da 10 Hz a 25 kHz.</td></tr>
+  <tr><td class="k">1/1</td><td>Barre a ottave intere, da 10 Hz a 25 kHz.</td></tr>
+</table>
+
+<p>Tutte e tre le modalità usano lo stesso asse dei livelli, la stessa pendenza e la stessa
+posizione sull'asse delle frequenze. Puoi passare da una all'altra senza una nuova
+configurazione.</p>
+
+<h3 id="compare">4.6 COMPARE 1 2 3 - curve memorizzate</h3>
+
+<p>I tre pulsanti memorizzano curve, così puoi confrontare due segnali o due momenti.</p>
+
+<table>
+  <tr><th>Azione</th><th>Risultato</th></tr>
+  <tr><td class="k">Clic su un pulsante vuoto</td><td>La curva attuale viene memorizzata. Il
+      pulsante mostra la curva nel suo colore e la curva appare nel display.</td></tr>
+  <tr><td class="k">Clic su un pulsante pieno</td><td>La curva memorizzata viene mostrata o
+      nascosta.</td></tr>
+  <tr><td class="k">Clic con il tasto destro, o pressione tenuta per circa 0,7 s</td><td>Lo slot viene
+      svuotato.</td></tr>
+</table>
+
+<p>Un piccolo punto su un pulsante pieno significa che la curva è memorizzata ma nascosta.
+I colori delle tre curve si impostano nel pannello delle impostazioni.</p>
+
+<h3 id="settings-button">4.7 SETTINGS</h3>
+
+<p>Il pulsante SETTINGS apre e chiude il pannello delle impostazioni. Il pannello è una finestra separata sopra la finestra del plug-in. Trascina la riga del titolo del pannello per spostare la finestra in qualsiasi punto del desktop. Il capitolo 9 descrive ogni comando. Il pulsante MANUAL in basso a destra nel pannello apre questo manuale e il menu a tendina MANUAL LANGUAGE sopra di esso imposta la lingua del manuale.</p>
+
+<!--== 5 Reading =============================================================-->
+<h2 id="reading">5. Come leggere il display</h2>
+
+<p>La griglia ti aiuta a leggere i valori:</p>
+
+<ul>
+  <li><strong>Linee delle frequenze</strong>: linee bianche sottili con etichette a 10, 20, 50,
+      100, 200, 500 Hz e così via fino a 25 kHz.</li>
+  <li><strong>Linee dei livelli</strong>: linee bianche sottili ogni 2 dB. Ogni decima linea ha
+      un'etichetta, per esempio 0 dB, -10, -20 e così via.</li>
+  <li><strong>Curva</strong>: il livello misurato a ogni frequenza, in dB sotto il fondo scala
+      (dBFS).</li>
+</ul>
+
+<p>Muovi il mouse sul campo di analisi per ottenere una lettura. Accanto al puntatore appaiono
+tre valori:</p>
+
+<ul>
+  <li>la frequenza in Hz,</li>
+  <li>il livello in dB,</li>
+  <li>la nota musicale di quella frequenza.</li>
+</ul>
+
+<p>La lettura segue il Display Gain, quindi mostra lo stesso livello della curva disegnata.
+La nota segue la frequenza di riferimento (A4) e la notazione delle note impostate nelle
+impostazioni. Puoi disattivare la lettura sotto TUNING &amp; READOUT.</p>
+
+<!--== 6 Zoom ================================================================-->
+<h2 id="zoom">6. Zoom e scorrimento</h2>
+
+<figure>
+  <img src="images/07-scrollbars.png" alt="Barre di zoom dei due assi">
+  <figcaption>Figura 3: le barre di zoom. A sinistra: la barra delle frequenze con - e +.
+  A destra: la barra dei livelli con + e -.</figcaption>
+</figure>
+
+<p>Entrambi gli assi possono essere ingranditi e spostati. Le barre di zoom mostrano quale
+parte dell'asse è visibile.</p>
+
+<table>
+  <tr><th>Azione</th><th>Risultato</th></tr>
+  <tr><td class="k">Rotella del mouse</td><td>Ingrandisce l'asse delle frequenze intorno al
+      puntatore.</td></tr>
+  <tr><td class="k">Shift + rotella del mouse</td><td>Ingrandisce l'asse dei livelli intorno al
+      puntatore.</td></tr>
+  <tr><td class="k">Trascinamento con il mouse</td><td>Sposta la vista delle frequenze.</td></tr>
+  <tr><td class="k">Shift + trascinamento</td><td>Sposta la vista dei livelli.</td></tr>
+  <tr><td class="k">Trascinamento di una barra di zoom</td><td>Sposta la vista di
+      quell'asse.</td></tr>
+  <tr><td class="k">Pulsanti + / -</td><td>Ingrandisce e riduce quell'asse.</td></tr>
+</table>
+
+<p>Lo zoom resta entro i limiti del display: da 10 Hz a 25 kHz e l'intervallo di livello
+selezionato.</p>
+
+<!--== 7 Octave ==============================================================-->
+<h2 id="octave">7. Il display a ottave</h2>
+
+<figure>
+  <img src="images/04-third-octave.png" alt="Barre a terzi di ottava">
+  <figcaption>Figura 4: il display a 1/3 di ottava. Ogni barra mostra il livello più alto
+  dentro la sua banda.</figcaption>
+</figure>
+
+<p>Nelle modalità 1/3 e 1/1 il display mostra barre invece di una curva. Ogni barra
+rappresenta una banda e parte dal suo livello. Una barra termina nel punto più alto dentro la
+sua banda, quindi si appoggia sui picchi della curva normale e non salta tra i bin vicini.</p>
+
+<p>Le barre usano lo stesso asse dei livelli, la stessa pendenza e lo stesso Display Gain
+della curva. Le bande a terzi di ottava usano le frequenze standard da 10 Hz a 25 kHz. Le
+bande a ottave intere usano i centri standard delle ottave.</p>
+
+<p>Riempimento e contorno delle barre si impostano sotto DISPLAY nel pannello delle
+impostazioni.</p>
+
+<!--== 8 Target ==============================================================-->
+<h2 id="target">8. La curva target</h2>
+
+<figure>
+  <img src="images/06-target-line.png" alt="Linea target sopra lo spettro">
+  <figcaption>Figura 5: la linea target arancione con una pendenza di -4,5 dB per ottava e una
+  posizione di -18 dB.</figcaption>
+</figure>
+
+<p>La curva target è una linea guida retta su tutto lo spettro. Ti aiuta a giudicare la forma
+di un segnale. La linea segue l'asse logaritmico delle frequenze, quindi una pendenza in dB
+per ottava è una linea retta.</p>
+
+<p>Nel pannello delle impostazioni imposti tre cose: attiva o disattivata, la pendenza e la
+posizione. Otto pulsanti danno le pendenze usuali con un clic. Puoi scegliere qualsiasi colore.</p>
+
+<div class="note">
+  <strong>La curva target è solo una guida.</strong> Non modifica l'audio e non modifica la
+  misura.
+</div>
+
+<!--== 9 Settings ============================================================-->
+<h2 id="settings">9. Il pannello delle impostazioni</h2>
+
+<figure>
+  <img src="images/03-settings-panel.png" alt="Il pannello delle impostazioni">
+  <figcaption>Figura 6: il pannello delle impostazioni. ANALYSIS e DISPLAY a sinistra,
+  TUNING &amp; READOUT, COMPARE COLOURS e TARGET CURVE a destra.</figcaption>
+</figure>
+
+<p>Fai clic su SETTINGS nella barra superiore per aprire il pannello e sulla X in alto a destra per chiuderlo. Trascina la riga del titolo del pannello per spostare la finestra in qualsiasi punto del desktop. Ogni comando viene salvato con il progetto o con l'applicazione standalone.</p>
+
+<p>Il pulsante <strong>MANUAL</strong> in basso a destra nel pannello apre questo manuale come
+file PDF. Il file si apre nel programma che il computer usa per i file PDF.</p>
+
+<p>Il menu a tendina <strong>MANUAL LANGUAGE</strong> sopra il pulsante seleziona una delle
+30 lingue. Il pulsante apre allora il manuale in quella lingua. Se il manuale di una lingua
+non è installato, SIGNALIZER apre il manuale in inglese.</p>
+
+<h3 id="settings-analysis">9.1 ANALYSIS</h3>
+
+<table>
+  <tr><th>Comando</th><th>Significato</th></tr>
+  <tr><td class="k">FFT Size</td><td>La lunghezza del blocco di analisi: 512, 1024, 2048, 4096,
+      8192 o 16384 campioni. Un blocco grande dà un dettaglio fine in frequenza e un display
+      più lento. Il valore predefinito è 8192.</td></tr>
+  <tr><td class="k">FFT Overlap</td><td>Ogni quanto viene analizzato un nuovo blocco:
+      0 % (1x), 50 % (2x), 75 % (4x), 87,5 % (8x) o 93,75 % (16x). Più overlap dà un display
+      più rapido e più fluido. Il valore predefinito è 75 %.</td></tr>
+  <tr><td class="k">Window Type</td><td>La funzione finestra dell'analisi: Rectangular,
+      Hamming, Hann, Blackman, Lanczos, Bartlett, Gauss o Kaiser. La finestra dà forma ai
+      picchi e al rumore tra di essi. Il valore predefinito è Hann.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>Inclina tutto il display da -18 a +18 dB per
+      ottava intorno a 1 kHz. È una pendenza del display per leggere più facilmente il
+      bilanciamento generale. Il valore predefinito è 0 dB.</td></tr>
+</table>
+
+<h3 id="settings-display">9.2 DISPLAY</h3>
+
+<table>
+  <tr><th>Comando</th><th>Significato</th></tr>
+  <tr><td class="k">dB Range</td><td>L'intervallo di livello dell'asse, da 30 a 144 dB sotto
+      0 dB. I pulsanti 16 BIT (96 dB) e 24 BIT (144 dB) impostano i due valori comuni.</td></tr>
+  <tr><td class="k">Display Gain</td><td>Sposta la curva disegnata e le barre da -24 a
+      +24 dB. Usalo per portare un segnale debole al centro del campo. L'audio e i valori
+      misurati restano invariati.</td></tr>
+  <tr><td class="k">FFT Fill</td><td>Riempie l'area sotto la curva FFT.</td></tr>
+  <tr><td class="k">Fill Opacity</td><td>L'intensità del riempimento FFT, da 0 a 100 %.</td></tr>
+  <tr><td class="k">Octave Fill</td><td>Riempie le barre delle ottave.</td></tr>
+  <tr><td class="k">Octave Opacity</td><td>L'intensità del riempimento delle barre, da 0 a
+      100 %.</td></tr>
+  <tr><td class="k">Outline (px)</td><td>Lo spessore della linea della curva e dei contorni
+      delle barre, da 0,5 a 2,0 pixel. Il valore predefinito è 1,0.</td></tr>
+</table>
+
+<h3 id="settings-tuning">9.3 TUNING &amp; READOUT</h3>
+
+<table>
+  <tr><th>Comando</th><th>Significato</th></tr>
+  <tr><td class="k">A4 Reference</td><td>La frequenza di riferimento per la lettura delle note,
+      da 415 a 465 Hz. Il valore predefinito è 440 Hz.</td></tr>
+  <tr><td class="k">Show on hover</td><td>Attiva o disattiva la lettura del mouse.</td></tr>
+  <tr><td class="k">Note Names</td><td>Int. MIDI (C3): il do centrale è C3, quindi 440 Hz si
+      legge A3. Scientific (C4): il do centrale è C4, quindi 440 Hz si legge A4.</td></tr>
+</table>
+
+<h3 id="settings-colours">9.4 COMPARE COLOURS</h3>
+
+<p>Tre campi colore impostano i colori delle tre curve memorizzate. Fai clic su un campo per
+aprire il selettore di colore. Il selettore fa parte del pannello, quindi puoi continuare a
+lavorare mentre è aperto. Chiudilo con la piccola X.</p>
+
+<h3 id="settings-target">9.5 TARGET CURVE</h3>
+
+<table>
+  <tr><th>Comando</th><th>Significato</th></tr>
+  <tr><td class="k">Target Line</td><td>Mostra o nasconde la linea target.</td></tr>
+  <tr><td class="k">Colour</td><td>Il colore della linea target. Il valore predefinito è
+      l'arancione.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>La pendenza della linea, da -6 a +30 dB per
+      ottava. Il valore predefinito è -4,5 dB per ottava.</td></tr>
+  <tr><td class="k">Presets</td><td>Un clic per -6, -4,5, -3, 0, +3, +4,5, +6 o +12 dB per
+      ottava.</td></tr>
+  <tr><td class="k">Position (dB)</td><td>Il livello della linea a 1 kHz, da -144 a
+      +12 dB. Il valore predefinito è -18 dB.</td></tr>
+</table>
+
+<!--== 10 Mouse ==============================================================-->
+<h2 id="mouse">10. Riferimento del mouse</h2>
+
+<table>
+  <tr><th>Punto</th><th>Azione</th><th>Risultato</th></tr>
+  <tr><td>Barra superiore</td><td>Clic su L/R</td><td>Modalità di canale successiva</td></tr>
+  <tr><td>Barra superiore</td><td>Clic su 16 BIT / 24 BIT</td><td>Intervallo di livello successivo</td></tr>
+  <tr><td>Barra superiore</td><td>Clic sul fiocco di neve</td><td>Freeze attivo o disattivo</td></tr>
+  <tr><td>Barra superiore</td><td>Trascina la manopola AVERAGE</td><td>Cambia il tempo di smussamento</td></tr>
+  <tr><td>Barra superiore</td><td>Doppio clic sul campo del valore</td><td>Digita un tempo</td></tr>
+  <tr><td>Barra superiore</td><td>Clic su N, 1/3 o 1/1</td><td>Seleziona la modalità di display</td></tr>
+  <tr><td>Barra superiore</td><td>Clic su COMPARE 1, 2 o 3</td><td>Memorizza, mostra o nasconde una curva</td></tr>
+  <tr><td>Barra superiore</td><td>Clic destro su COMPARE</td><td>Svuota lo slot</td></tr>
+  <tr><td>Barra superiore</td><td>Clic su SETTINGS</td><td>Apre o chiude il pannello delle impostazioni</td></tr>
+  <tr><td>Campo di analisi</td><td>Muovi il mouse</td><td>Mostra la lettura</td></tr>
+  <tr><td>Campo di analisi</td><td>Rotella</td><td>Ingrandisce l'asse delle frequenze</td></tr>
+  <tr><td>Campo di analisi</td><td>Shift + rotella</td><td>Ingrandisce l'asse dei livelli</td></tr>
+  <tr><td>Campo di analisi</td><td>Trascinamento</td><td>Sposta la vista delle frequenze</td></tr>
+  <tr><td>Campo di analisi</td><td>Shift + trascinamento</td><td>Sposta la vista dei livelli</td></tr>
+</table>
+
+<!--== 11 Problems ===========================================================-->
+<h2 id="problems">11. Se qualcosa non funziona</h2>
+
+<h3>Il plugin non mostra alcuna curva</h3>
+<ul>
+  <li>Controlla che l'audio scorra sulla traccia o sul bus in cui è inserito SIGNALIZER.</li>
+  <li>Controlla che la DAW non sia in stop con una sorgente silenziosa.</li>
+  <li>Apri le impostazioni e controlla la modalità di canale: L o R da soli possono essere
+      silenziosi con un segnale presente su un solo lato.</li>
+</ul>
+
+<h3>L'app standalone non mostra alcuna curva</h3>
+<ul>
+  <li>Riproduci un suono sul computer. L'app analizza l'uscita del sistema, non un
+      microfono.</li>
+  <li>Controlla che il suono venga riprodotto sul dispositivo di uscita predefinito di
+      Windows.</li>
+  <li>Il materiale molto silenzioso resta in basso nel campo. Usa Display Gain per alzare la
+      curva.</li>
+</ul>
+
+<h3>La curva sembra irregolare</h3>
+<ul>
+  <li>Alza AVERAGE per calmare la curva.</li>
+  <li>Usa un FFT Overlap più alto.</li>
+  <li>Usa un FFT Size più grande per più dettaglio in frequenza.</li>
+</ul>
+
+<!--== 12 Technical ==========================================================-->
+<h2 id="technical">12. Note tecniche</h2>
+
+<ul>
+  <li><strong>Riferimento di livello.</strong> 0 dB in cima al campo significa fondo scala
+      (0 dBFS). Una sinusoide a -10,5 dBFS si legge -10,50 dB al suo picco.</li>
+  <li><strong>Somma mono.</strong> La modalità L/R usa (L + R) / 2.</li>
+  <li><strong>Analisi.</strong> La FFT lavora con lo zero padding, quindi la curva ha passi
+      fini. La curva viene smussata su esattamente un bin di analisi e l'altezza dei picchi
+      viene ripristinata dopo. La lettura mostra il valore misurato.</li>
+  <li><strong>Solo display.</strong> Le impostazioni FFT, la pendenza, Display Gain, le opzioni
+      di riempimento, i colori e la curva target non modificano mai l'audio che esce dal
+      plugin.</li>
+  <li><strong>Memorizzazione.</strong> Il plugin salva il suo stato nel progetto della DAW.
+      L'app standalone salva il suo stato in
+      <code>%APPDATA%\SIGNALIZER\SIGNALIZER.settings</code>.</li>
+</ul>
+
+<p class="colophon">
+  SIGNALIZER &ndash; un'idea di PHITUNE, scritto e programmato con FreeBuff e
+  Gemini 4 Hydrogen.<br>
+  Disponibile gratuitamente in tutto il mondo.
+</p>
+
+</body>
+</html>

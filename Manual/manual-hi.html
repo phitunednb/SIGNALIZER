@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>SIGNALIZER उपयोगकर्ता पुस्तिका</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    /* Latin, Latin Extended, Cyrillic, Greek, Devanagari, CJK and Hangul. */
+    font-family: "Segoe UI", "Nirmala UI", "Microsoft YaHei", "Yu Gothic UI",
+                 "Malgun Gothic", "Arial", Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #1c1c1c;
+  }
+
+  h1 { font-size: 20pt; margin: 0 0 10pt 0; letter-spacing: 0.2pt; }
+  h2 {
+    font-size: 15pt; margin: 22pt 0 8pt 0; color: #2e6f8e;
+    border-bottom: 1.2pt solid #cfd8dd; padding-bottom: 3pt;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11.5pt; margin: 14pt 0 5pt 0; page-break-after: avoid; }
+  p { margin: 0 0 8pt 0; }
+  ul, ol { margin: 0 0 9pt 0; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt 0; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 0.6pt solid #d8dde0; }
+  th { background: #eef3f5; color: #20495c; font-weight: 600; }
+  td.k { width: 34%; font-weight: 600; }
+
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f2f4f5; padding: 0 2pt; }
+
+  figure { margin: 8pt 0 14pt 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 0.6pt solid #b9c3c8; display: block; }
+  figcaption { font-size: 8.8pt; color: #5a6a72; margin-top: 4pt; }
+
+  .page-break { page-break-after: always; }
+
+  /*== Cover ================================================================*/
+  .cover { height: 252mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  .logo-plate {
+    background: #a6a6a6;
+    padding: 12mm 10mm;
+    border-radius: 3mm;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-plate img { width: 140mm; display: block; }
+
+  .cover-title { margin-top: 26mm; text-align: center; }
+  .cover-title .name { font-size: 30pt; letter-spacing: 6pt; font-weight: 600; color: #1c1c1c; }
+  .cover-title .sub { font-size: 15pt; color: #2e6f8e; margin-top: 6pt; letter-spacing: 0.6pt; }
+  .cover-title .meta { font-size: 10pt; color: #6a777d; margin-top: 18pt; line-height: 1.7; }
+
+  /*== Contents =============================================================*/
+  .toc h2 { margin-top: 0; }
+  .toc ol { list-style: none; padding-left: 0; counter-reset: item; }
+  .toc > ol > li { counter-increment: item; margin: 0 0 7pt 0; font-size: 11pt; }
+  .toc > ol > li::before { content: counter(item) ".  "; color: #2e6f8e; font-weight: 600; }
+  .toc ol ol { margin: 4pt 0 0 14pt; }
+  .toc ol ol li { font-size: 9.8pt; color: #40525a; margin-bottom: 2pt; }
+  .toc a { color: inherit; text-decoration: none; }
+
+  .note {
+    background: #eef3f5; border-left: 2.5pt solid #2e6f8e;
+    padding: 7pt 10pt; margin: 8pt 0 12pt 0; font-size: 9.8pt;
+  }
+  .note strong { color: #20495c; }
+
+  /* Right to left languages: Arabic and Hebrew set dir="rtl" on the html element. */
+  html[dir="rtl"] body, html[dir="rtl"] td, html[dir="rtl"] th { text-align: right; }
+  html[dir="rtl"] ul, html[dir="rtl"] ol { padding-left: 0; padding-right: 16pt; }
+  html[dir="rtl"] .note { border-left: none; border-right: 2.5pt solid #2e6f8e; }
+
+  .colophon {
+    margin-top: 20mm;
+    padding-top: 6mm;
+    border-top: 0.6pt solid #d8dde0;
+    text-align: center;
+    color: #7c858a;
+    font-size: 9.5pt;
+    line-height: 1.6;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<!--== Cover =================================================================-->
+<div class="cover page-break">
+  <div class="logo-plate">
+    <img src="../LOGO - SIGNALIZER.png" alt="SIGNALIZER logo">
+  </div>
+
+  <div class="cover-title">
+    <div class="name">SIGNALIZER</div>
+    <div class="sub">उपयोगकर्ता पुस्तिका</div>
+    <div class="meta">
+      संस्करण 1.0<br>
+      दिसंबर 2026<br>
+      VST3/AU और Standalone<br>
+      अनुवाद: FreeBuff
+    </div>
+  </div>
+</div>
+
+<!--== Contents ==============================================================-->
+<div class="toc page-break">
+  <h2>विषय-सूची</h2>
+  <ol>
+    <li><a href="#intro">SIGNALIZER क्या करता है</a></li>
+    <li><a href="#install">इंस्टॉल करना और खोलना</a>
+      <ol>
+        <li><a href="#install-vst">DAW में VST3 प्लगइन के रूप में</a></li>
+        <li><a href="#install-standalone">Standalone ऐप के रूप में</a></li>
+        <li><a href="#install-macos">macOS पर</a></li>
+      </ol>
+    </li>
+    <li><a href="#window">मुख्य विंडो</a></li>
+    <li><a href="#header">हेडर के नियंत्रण</a>
+      <ol>
+        <li><a href="#channel">L/R - विश्लेषण किया गया चैनल</a></li>
+        <li><a href="#bitdepth">16 BIT / 24 BIT - लेवल रेंज</a></li>
+        <li><a href="#freeze">फ़्रीज़ बटन</a></li>
+        <li><a href="#average">AVERAGE - कर्व कितनी तेज़ी से चलता है</a></li>
+        <li><a href="#spectrum">SPECTRUM - N, 1/3 और 1/1</a></li>
+        <li><a href="#compare">COMPARE 1 2 3 - सहेजे गए कर्व</a></li>
+        <li><a href="#settings-button">SETTINGS</a></li>
+      </ol>
+    </li>
+    <li><a href="#reading">डिस्प्ले पढ़ना</a></li>
+    <li><a href="#zoom">ज़ूम और स्क्रॉल</a></li>
+    <li><a href="#octave">ऑक्टेव डिस्प्ले</a></li>
+    <li><a href="#target">टारगेट कर्व</a></li>
+    <li><a href="#settings">सेटिंग्स पैनल</a>
+      <ol>
+        <li><a href="#settings-analysis">ANALYSIS</a></li>
+        <li><a href="#settings-display">DISPLAY</a></li>
+        <li><a href="#settings-tuning">TUNING &amp; READOUT</a></li>
+        <li><a href="#settings-colours">COMPARE COLOURS</a></li>
+        <li><a href="#settings-target">TARGET CURVE</a></li>
+      </ol>
+    </li>
+    <li><a href="#mouse">माउस संदर्भ</a></li>
+    <li><a href="#problems">अगर कुछ काम न करे</a></li>
+    <li><a href="#technical">तकनीकी नोट्स</a></li>
+  </ol>
+</div>
+
+<!--== 1 Introduction ========================================================-->
+<h2 id="intro">1. SIGNALIZER क्या करता है</h2>
+
+<p>SIGNALIZER एक ऑडियो एनालाइज़र है। यह किसी सिग्नल की आवृत्ति सामग्री मापता है और
+उसे कर्व या ऑक्टेव बार के रूप में दिखाता है। डिस्प्ले सिग्नल के साथ रीयल टाइम में चलता है।</p>
+
+<p>आप SIGNALIZER को दो तरह से इस्तेमाल कर सकते हैं:</p>
+
+<ul>
+  <li>DAW में <strong>VST3 प्लगइन</strong> के रूप में। यह अपने इंसर्ट स्लॉट में ऑडियो का
+      विश्लेषण करता है।</li>
+  <li><strong>Standalone ऐप</strong> के रूप में। यह उस ध्वनि का विश्लेषण करता है जो आपका
+      कंप्यूटर बजाता है। ऐप कोई ऑडियो वापस नहीं बजाता।</li>
+</ul>
+
+<div class="note">
+  <strong>ऑडियो कभी नहीं बदला जाता।</strong> SIGNALIZER केवल मापता है। यह उस सिग्नल को नहीं
+  बदलता जो इससे गुज़रता है। Display Gain, टारगेट कर्व और सभी डिस्प्ले रंग केवल चित्र को
+  हिलाते हैं।
+</div>
+
+<p>दोनों संस्करण एक जैसे दिखते हैं और उनके फ़ंक्शन एक जैसे हैं। प्लगइन एक ट्रैक या मास्टर
+बस के लिए है। Standalone ऐप DAW के बिना कंप्यूटर की किसी भी ध्वनि की तेज़ जाँच के लिए है।</p>
+
+<!--== 2 Installing ==========================================================-->
+<h2 id="install">2. इंस्टॉल करना और खोलना</h2>
+
+<h3 id="install-vst">2.1 DAW में VST3 प्लगइन के रूप में</h3>
+
+<ol>
+  <li>SIGNALIZER इंस्टॉलर चलाएँ।</li>
+  <li>इंस्टॉलर प्लगइन को
+      <code>C:\Program Files\Common Files\VST3\SIGNALIZER.vst3</code> पर कॉपी करता है।</li>
+  <li>अपना DAW खोलें। Cubase में <em>Studio &gt; VST Plug-in Manager</em> खोलें और अगर
+      SIGNALIZER सूची में नहीं है तो फिर से स्कैन शुरू करें।</li>
+  <li>SIGNALIZER को किसी ट्रैक या मास्टर बस पर इंसर्ट करें।</li>
+</ol>
+
+<p>एनालाइज़र देखने के लिए प्लगइन विंडो खोलें। SIGNALIZER अपनी सेटिंग्स प्रोजेक्ट में सहेजता
+है, इसलिए हर प्रोजेक्ट का अपना एनालाइज़र सेटअप रहता है।</p>
+
+<h3 id="install-standalone">2.2 Standalone ऐप के रूप में</h3>
+
+<ol>
+  <li>SIGNALIZER इंस्टॉलर चलाएँ और standalone घटक चुनें।</li>
+  <li><code>SIGNALIZER.exe</code> को Start मेनू से या
+      <code>C:\Program Files\SIGNALIZER</code> से चलाएँ।</li>
+  <li>कंप्यूटर पर कोई भी ध्वनि बजाएँ। एनालाइज़र उसे दिखाता है।</li>
+</ol>
+
+<p>Standalone ऐप अपनी पिछली सेटिंग्स, विंडो की स्थिति और ऑडियो डिवाइस याद रखता है। अगली
+बार वह उसी स्थिति से शुरू होता है।</p>
+
+<h3 id="install-macos">2.3 macOS पर</h3>
+
+<p>macOS पर, SIGNALIZER का इंस्टॉलर पैकेज चलाएँ। यह VST3 प्लगइन को <code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>, Audio Unit (AU) को <code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>, स्टैंडअलोन ऐप को <code>/Applications/SIGNALIZER.app</code> और यूज़र मैनुअल को <code>/Library/Application Support/SIGNALIZER/Manuals</code> में इंस्टॉल करता है।</p>
+
+<p>स्टैंडअलोन ऐप CoreAudio इनपुट के ज़रिए सिस्टम ऑडियो कैप्चर करता है। BlackHole जैसा loopback ड्राइवर इंस्टॉल करें और सिस्टम आउटपुट को उस पर भेजें। SIGNALIZER loopback ड्राइवर को अपने-आप चुन लेता है।</p>
+
+<!--== 3 Main window =========================================================-->
+<h2 id="window">3. मुख्य विंडो</h2>
+
+<figure>
+  <img src="images/01-main-window.png" alt="SIGNALIZER की मुख्य विंडो">
+  <figcaption>चित्र 1: लाइव FFT कर्व के साथ मुख्य विंडो। ऊपर हेडर, नीचे विश्लेषण क्षेत्र,
+  दाईं ओर और नीचे ज़ूम बार।</figcaption>
+</figure>
+
+<p>विंडो के तीन भाग हैं:</p>
+
+<ul>
+  <li><strong>हेडर</strong> (ऊपर)। विश्लेषण और डिस्प्ले के सभी नियंत्रण।</li>
+  <li><strong>विश्लेषण क्षेत्र</strong> (केंद्र)। आवृत्ति ग्रिड, कर्व या बार, टारगेट लाइन और
+      माउस रीडआउट।</li>
+  <li><strong>ज़ूम बार</strong> (दाएँ और नीचे)। ये दोनों अक्षों के दिखने वाले भाग को हिलाते
+      और ज़ूम करते हैं।</li>
+</ul>
+
+<p>विंडो का आकार बदला जा सकता है। कोई किनारा या कोना खींचें। सबसे छोटा आकार 1064 x 520
+पिक्सेल है।</p>
+
+<p>आवृत्ति अक्ष 10 Hz से 25 kHz तक लघुगणकीय पैमाने पर चलता है। लेवल अक्ष ऊपर 0 dB से नीचे
+चुनी गई रेंज 96 dB या 144 dB तक चलता है। लेवल अक्ष के लेबल 10 dB के कदमों में हैं। पतली
+रेखाएँ हर 2 dB पर निशान लगाती हैं।</p>
+
+<!--== 4 Header ==============================================================-->
+<h2 id="header">4. हेडर के नियंत्रण</h2>
+
+<figure>
+  <img src="images/02-header.png" alt="SIGNALIZER का हेडर">
+  <figcaption>चित्र 2: हेडर। बाएँ से दाएँ: लोगो, AVERAGE, SPECTRUM, COMPARE, L/R, SETTINGS,
+  फ़्रीज़ और बिट डेप्थ।</figcaption>
+</figure>
+
+<h3 id="channel">4.1 L/R - विश्लेषण किया गया चैनल</h3>
+
+<p>बटन <strong>L/R</strong>, <strong>L</strong> या <strong>R</strong> दिखाता है। एक क्लिक
+अगले मोड पर ले जाता है:</p>
+
+<table>
+  <tr><th>पाठ</th><th>क्या विश्लेषण होता है</th></tr>
+  <tr><td class="k">L/R</td><td>दोनों चैनलों का मोनो योग: (L + R) / 2।</td></tr>
+  <tr><td class="k">L</td><td>केवल बायाँ चैनल।</td></tr>
+  <tr><td class="k">R</td><td>केवल दायाँ चैनल।</td></tr>
+</table>
+
+<h3 id="bitdepth">4.2 16 BIT / 24 BIT - लेवल रेंज</h3>
+
+<p>बटन डिस्प्ले की लेवल रेंज बदलता है। एक क्लिक दोनों रेंजों के बीच बदलता है:</p>
+
+<table>
+  <tr><th>पाठ</th><th>लेवल रेंज</th></tr>
+  <tr><td class="k">16 BIT</td><td>0 dB से 96 dB नीचे। 16 bit ऑडियो की सामान्य रेंज।</td></tr>
+  <tr><td class="k">24 BIT</td><td>0 dB से 144 dB नीचे। 24 bit ऑडियो की सामान्य रेंज।</td></tr>
+</table>
+
+<p>नई रेंज हमेशा पूरा लेवल दृश्य फिर से दिखाती है। यही सेटिंग सेटिंग्स पैनल में DISPLAY
+के नीचे भी है।</p>
+
+<h3 id="freeze">4.3 फ़्रीज़ बटन</h3>
+
+<p>बर्फ़ के टुकड़े वाला बटन डिस्प्ले रोकता है। आख़िरी फ़्रेम स्क्रीन पर रहता है और आप उसे
+बिना बदलाव के देख सकते हैं। पृष्ठभूमि में विश्लेषण चलता रहता है। एक और क्लिक लाइव डिस्प्ले
+फिर शुरू करता है।</p>
+
+<h3 id="average">4.4 AVERAGE - कर्व कितनी तेज़ी से चलता है</h3>
+
+<p>AVERAGE कर्व को समय के साथ चिकना करता है। नॉब समय को मिलीसेकंड में सेट करता है, 0 से
+10000 ms तक। 0 ms पर कर्व हर फ़्रेम के साथ चलता है। बड़ा मान कर्व को शांत और पढ़ने में
+आसान बनाता है।</p>
+
+<p>नॉब के नीचे छोटा फ़ील्ड वर्तमान मान दिखाता है। संख्या टाइप करने के लिए फ़ील्ड पर
+डबल-क्लिक करें।</p>
+
+<p>नॉब के दाईं ओर ड्रॉपडाउन इकाई चुनता है:</p>
+
+<ul>
+  <li><strong>ms</strong>: मिलीसेकंड में तय समय।</li>
+  <li><strong>1/128 ... 8/1</strong>: नोट वैल्यू। समय तब DAW के टेम्पो का अनुसरण करता है।
+      DAW से टेम्पो न मिलने पर ऐप अपना आंतरिक टेम्पो इस्तेमाल करता है।</li>
+</ul>
+
+<h3 id="spectrum">4.5 SPECTRUM - N, 1/3 और 1/1</h3>
+
+<p>तीन बटन चुनते हैं कि विश्लेषण क्षेत्र क्या दिखाए:</p>
+
+<table>
+  <tr><th>बटन</th><th>डिस्प्ले</th></tr>
+  <tr><td class="k">N</td><td>सामान्य FFT कर्व। हर आवृत्ति बिन के लिए एक मान।</td></tr>
+  <tr><td class="k">1/3</td><td>थर्ड ऑक्टेव बार, 10 Hz से 25 kHz तक।</td></tr>
+  <tr><td class="k">1/1</td><td>पूर्ण ऑक्टेव बार, 10 Hz से 25 kHz तक।</td></tr>
+</table>
+
+<p>तीनों मोड एक ही लेवल अक्ष, एक ही ढलान और आवृत्ति अक्ष पर एक ही स्थिति इस्तेमाल करते हैं।
+आप बिना नई सेटिंग के उनके बीच बदल सकते हैं।</p>
+
+<h3 id="compare">4.6 COMPARE 1 2 3 - सहेजे गए कर्व</h3>
+
+<p>तीन बटन कर्व सहेजते हैं, ताकि आप दो सिग्नल या दो क्षणों की तुलना कर सकें।</p>
+
+<table>
+  <tr><th>क्रिया</th><th>परिणाम</th></tr>
+  <tr><td class="k">खाली बटन पर क्लिक करें</td><td>वर्तमान कर्व सहेजा जाता है। बटन कर्व को
+      उसके रंग में दिखाता है और कर्व डिस्प्ले में आता है।</td></tr>
+  <tr><td class="k">भरे बटन पर क्लिक करें</td><td>सहेजा गया कर्व दिखाया या छिपाया जाता
+      है।</td></tr>
+  <tr><td class="k">राइट-क्लिक करें, या लगभग 0.7 सेकंड दबाए रखें</td><td>स्लॉट खाली हो जाता
+      है।</td></tr>
+</table>
+
+<p>भरे बटन पर छोटा बिंदु बताता है कि कर्व सहेजा गया है पर छिपा है। तीनों कर्वों के रंग सेटिंग्स
+पैनल में सेट होते हैं।</p>
+
+<h3 id="settings-button">4.7 SETTINGS</h3>
+
+<p>SETTINGS बटन सेटिंग्स पैनल को खोलता और बंद करता है। पैनल प्लगइन विंडो के ऊपर एक अलग विंडो है। विंडो को डेस्कटॉप पर कहीं भी ले जाने के लिए पैनल की टाइटल पंक्ति को खींचें। हर नियंत्रण के लिए धारा 9 देखें। पैनल के नीचे दाईं ओर MANUAL बटन यह पुस्तिका खोलता है, और उसके ऊपर MANUAL LANGUAGE ड्रॉपडाउन पुस्तिका की भाषा सेट करता है।</p>
+
+<!--== 5 Reading =============================================================-->
+<h2 id="reading">5. डिस्प्ले पढ़ना</h2>
+
+<p>ग्रिड मान पढ़ने में मदद करता है:</p>
+
+<ul>
+  <li><strong>आवृत्ति रेखाएँ</strong>: पतली सफ़ेद रेखाएँ, 10, 20, 50, 100, 200, 500 Hz और
+      इसी तरह 25 kHz तक लेबल के साथ।</li>
+  <li><strong>लेवल रेखाएँ</strong>: हर 2 dB पर पतली सफ़ेद रेखाएँ। हर दसवीं रेखा पर लेबल है,
+      जैसे 0 dB, -10, -20 और इसी तरह।</li>
+        <li><strong>कर्व</strong>: हर आवृत्ति पर मापा गया लेवल, पूर्ण स्केल से नीचे dB में
+      (dBFS)।</li>
+</ul>
+
+<p>रीडआउट पाने के लिए माउस को विश्लेषण क्षेत्र पर ले जाएँ। पॉइंटर के पास तीन मान दिखते
+हैं:</p>
+
+<ul>
+  <li>आवृत्ति Hz में,</li>
+  <li>लेवल dB में,</li>
+  <li>उस आवृत्ति का संगीत स्वर।</li>
+</ul>
+
+<p>रीडआउट Display Gain का अनुसरण करता है, इसलिए वह वही लेवल दिखाता है जो खींचा गया कर्व
+दिखाता है। स्वर संदर्भ पिच (A4) और उस नोट नामकरण का अनुसरण करता है जो आपने सेटिंग्स में सेट
+किया है। आप TUNING &amp; READOUT के नीचे रीडआउट बंद कर सकते हैं।</p>
+
+<!--== 6 Zoom ================================================================-->
+<h2 id="zoom">6. ज़ूम और स्क्रॉल</h2>
+
+<figure>
+  <img src="images/07-scrollbars.png" alt="दोनों अक्षों के ज़ूम बार">
+  <figcaption>चित्र 3: ज़ूम बार। बाएँ: - और + के साथ आवृत्ति बार। दाएँ: + और - के साथ लेवल
+  बार।</figcaption>
+</figure>
+
+<p>दोनों अक्षों को ज़ूम और हिलाया जा सकता है। ज़ूम बार दिखाते हैं कि अक्ष का कौन सा भाग दिख
+रहा है।</p>
+
+<table>
+  <tr><th>क्रिया</th><th>परिणाम</th></tr>
+  <tr><td class="k">माउस व्हील</td><td>पॉइंटर के चारों ओर आवृत्ति अक्ष को ज़ूम करता
+      है।</td></tr>
+  <tr><td class="k">Shift + माउस व्हील</td><td>पॉइंटर के चारों ओर लेवल अक्ष को ज़ूम करता
+      है।</td></tr>
+  <tr><td class="k">माउस से खींचें</td><td>आवृत्ति दृश्य हिलाता है।</td></tr>
+  <tr><td class="k">Shift + खींचें</td><td>लेवल दृश्य हिलाता है।</td></tr>
+  <tr><td class="k">ज़ूम बार खींचें</td><td>उस अक्ष का दृश्य हिलाता है।</td></tr>
+  <tr><td class="k">+ / - बटन</td><td>उस अक्ष पर ज़ूम इन और आउट।</td></tr>
+</table>
+
+<p>ज़ूम डिस्प्ले की सीमाओं के भीतर रहता है: 10 Hz से 25 kHz और चुनी गई लेवल रेंज।</p>
+
+<!--== 7 Octave ==============================================================-->
+<h2 id="octave">7. ऑक्टेव डिस्प्ले</h2>
+
+<figure>
+  <img src="images/04-third-octave.png" alt="थर्ड ऑक्टेव बार">
+  <figcaption>चित्र 4: 1/3 ऑक्टेव डिस्प्ले। हर बार अपने बैंड के भीतर सबसे ऊँचा लेवल
+  दिखाता है।</figcaption>
+</figure>
+
+<p>1/3 और 1/1 मोड में डिस्प्ले कर्व के बजाय बार दिखाता है। हर बार एक बैंड के लिए है और अपने
+लेवल से शुरू होता है। बार अपने बैंड के सबसे ऊँचे बिंदु पर खत्म होता है, इसलिए बार सामान्य
+कर्व के शिखरों पर बैठता है और पड़ोसी बिन के बीच नहीं कूदता।</p>
+
+<p>बार वही लेवल अक्ष, वही ढलान और वही Display Gain इस्तेमाल करते हैं जो कर्व करता है। थर्ड
+ऑक्टेव बैंड 10 Hz से 25 kHz तक मानक आवृत्तियाँ इस्तेमाल करते हैं। पूर्ण ऑक्टेव बैंड मानक
+ऑक्टेव केंद्र इस्तेमाल करते हैं।</p>
+
+<p>बार का भराव और रूपरेखा सेटिंग्स पैनल में DISPLAY के नीचे सेट होते हैं।</p>
+
+<!--== 8 Target ==============================================================-->
+<h2 id="target">8. टारगेट कर्व</h2>
+
+<figure>
+  <img src="images/06-target-line.png" alt="स्पेक्ट्रम के ऊपर टारगेट लाइन">
+  <figcaption>चित्र 5: -4.5 dB प्रति ऑक्टेव ढलान और -18 dB स्थिति वाली नारंगी टारगेट
+  लाइन।</figcaption>
+</figure>
+
+<p>टारगेट कर्व पूरे स्पेक्ट्रम पर एक सीधी मार्गदर्शक रेखा है। यह सिग्नल का आकार आँकने में
+मदद करती है। रेखा लघुगणकीय आवृत्ति अक्ष का अनुसरण करती है, इसलिए dB प्रति ऑक्टेव में ढलान
+एक सीधी रेखा होती है।</p>
+
+<p>आप सेटिंग्स पैनल में तीन चीज़ें सेट करते हैं: चालू या बंद, ढलान और स्थिति। आठ बटन एक
+क्लिक में सामान्य ढलान देते हैं। आप कोई भी रंग चुन सकते हैं।</p>
+
+<div class="note">
+  <strong>टारगेट कर्व केवल मार्गदर्शक है।</strong> यह ऑडियो नहीं बदलती और माप नहीं
+  बदलती।
+</div>
+
+<!--== 9 Settings ============================================================-->
+<h2 id="settings">9. सेटिंग्स पैनल</h2>
+
+<figure>
+  <img src="images/03-settings-panel.png" alt="सेटिंग्स पैनल">
+  <figcaption>चित्र 6: सेटिंग्स पैनल। बाईं ओर ANALYSIS और DISPLAY, दाईं ओर TUNING &amp;
+  READOUT, COMPARE COLOURS और TARGET CURVE।</figcaption>
+</figure>
+
+<p>पैनल खोलने के लिए हेडर में SETTINGS पर क्लिक करें, और बंद करने के लिए उसके ऊपर दाईं ओर X पर। विंडो को डेस्कटॉप पर कहीं भी ले जाने के लिए पैनल की टाइटल पंक्ति को खींचें। हर नियंत्रण प्रोजेक्ट या Standalone ऐप के साथ सहेजा जाता है।</p>
+
+<p>पैनल के नीचे दाईं ओर <strong>MANUAL</strong> बटन यह पुस्तिका PDF फ़ाइल के रूप में खोलता
+है। फ़ाइल उस प्रोग्राम में खुलती है जो आपका कंप्यूटर PDF फ़ाइलों के लिए इस्तेमाल करता है।</p>
+
+<p>बटन के ऊपर <strong>MANUAL LANGUAGE</strong> ड्रॉपडाउन 30 भाषाओं में से एक चुनता है। फिर
+बटन उस भाषा में पुस्तिका खोलता है। अगर किसी भाषा की पुस्तिका इंस्टॉल नहीं है, तो SIGNALIZER
+अंग्रेज़ी पुस्तिका खोलता है।</p>
+
+<h3 id="settings-analysis">9.1 ANALYSIS</h3>
+
+<table>
+  <tr><th>नियंत्रण</th><th>अर्थ</th></tr>
+  <tr><td class="k">FFT Size</td><td>विश्लेषण ब्लॉक की लंबाई: 512, 1024, 2048, 4096,
+      8192 या 16384 सैंपल। बड़ा ब्लॉक बारीक आवृत्ति विवरण और धीमा डिस्प्ले देता है।
+      डिफ़ॉल्ट 8192 है।</td></tr>
+  <tr><td class="k">FFT Overlap</td><td>नया ब्लॉक कितनी बार विश्लेषण होता है: 0 % (1x),
+      50 % (2x), 75 % (4x), 87.5 % (8x) या 93.75 % (16x)। अधिक ओवरलैप तेज़ और चिकना
+      डिस्प्ले देता है। डिफ़ॉल्ट 75 % है।</td></tr>
+  <tr><td class="k">Window Type</td><td>विश्लेषण का विंडो फ़ंक्शन: Rectangular,
+      Hamming, Hann, Blackman, Lanczos, Bartlett, Gauss या Kaiser। विंडो शिखरों और उनके
+      बीच के शोर का आकार तय करती है। डिफ़ॉल्ट Hann है।</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>पूरे डिस्प्ले को 1 kHz के आसपास -18 से +18 dB
+      प्रति ऑक्टेव तक झुकाता है। यह डिस्प्ले ढलान है, ताकि समग्र संतुलन पढ़ना आसान हो।
+      डिफ़ॉल्ट 0 dB है।</td></tr>
+</table>
+
+<h3 id="settings-display">9.2 DISPLAY</h3>
+
+<table>
+  <tr><th>नियंत्रण</th><th>अर्थ</th></tr>
+  <tr><td class="k">dB Range</td><td>अक्ष की लेवल रेंज, 0 dB के नीचे 30 से 144 dB तक।
+      बटन 16 BIT (96 dB) और 24 BIT (144 dB) दो सामान्य मान सेट करते हैं।</td></tr>
+  <tr><td class="k">Display Gain</td><td>खींचे गए कर्व और बार को -24 से +24 dB तक हिलाता
+      है। इससे किसी शांत सिग्नल को क्षेत्र के बीच में लाया जा सकता है। ऑडियो और मापे गए मान
+      नहीं बदलते।</td></tr>
+  <tr><td class="k">FFT Fill</td><td>FFT कर्व के नीचे का क्षेत्र भरता है।</td></tr>
+  <tr><td class="k">Fill Opacity</td><td>FFT भराव की तीव्रता, 0 से 100 %।</td></tr>
+  <tr><td class="k">Octave Fill</td><td>ऑक्टेव बार भरता है।</td></tr>
+  <tr><td class="k">Octave Opacity</td><td>बार भराव की तीव्रता, 0 से 100 %।</td></tr>
+  <tr><td class="k">Outline (px)</td><td>कर्व और बार की रूपरेखा की रेखा मोटाई, 0.5 से 2.0
+      पिक्सेल। डिफ़ॉल्ट 1.0 है।</td></tr>
+</table>
+
+<h3 id="settings-tuning">9.3 TUNING &amp; READOUT</h3>
+
+<table>
+  <tr><th>नियंत्रण</th><th>अर्थ</th></tr>
+  <tr><td class="k">A4 Reference</td><td>नोट रीडआउट के लिए संदर्भ पिच, 415 से 465 Hz तक।
+      डिफ़ॉल्ट 440 Hz है।</td></tr>
+  <tr><td class="k">Show on hover</td><td>माउस रीडआउट चालू या बंद करता है।</td></tr>
+  <tr><td class="k">Note Names</td><td>Int. MIDI (C3): मध्य C, C3 है, इसलिए 440 Hz, A3
+      पढ़ता है। Scientific (C4): मध्य C, C4 है, इसलिए 440 Hz, A4 पढ़ता है।</td></tr>
+</table>
+
+<h3 id="settings-colours">9.4 COMPARE COLOURS</h3>
+
+<p>तीन रंग फ़ील्ड तीन सहेजे गए कर्वों के रंग सेट करते हैं। रंग चयनकर्ता खोलने के लिए किसी
+फ़ील्ड पर क्लिक करें। वह पैनल का ही भाग है, इसलिए खुला रहने पर भी आप काम करते रह सकते हैं।
+उसे छोटे X से बंद करें।</p>
+
+<h3 id="settings-target">9.5 TARGET CURVE</h3>
+
+<table>
+  <tr><th>नियंत्रण</th><th>अर्थ</th></tr>
+  <tr><td class="k">Target Line</td><td>टारगेट लाइन दिखाता या छिपाता है।</td></tr>
+  <tr><td class="k">Colour</td><td>टारगेट लाइन का रंग। डिफ़ॉल्ट नारंगी है।</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>रेखा की ढलान, -6 से +30 dB प्रति ऑक्टेव तक।
+      डिफ़ॉल्ट -4.5 dB प्रति ऑक्टेव है।</td></tr>
+  <tr><td class="k">Presets</td><td>-6, -4.5, -3, 0, +3, +4.5, +6 या +12 dB प्रति ऑक्टेव
+      के लिए एक क्लिक।</td></tr>
+  <tr><td class="k">Position (dB)</td><td>1 kHz पर रेखा का लेवल, -144 से +12 dB तक।
+      डिफ़ॉल्ट -18 dB है।</td></tr>
+</table>
+
+<!--== 10 Mouse ==============================================================-->
+<h2 id="mouse">10. माउस संदर्भ</h2>
+
+<table>
+  <tr><th>स्थान</th><th>क्रिया</th><th>परिणाम</th></tr>
+  <tr><td>हेडर</td><td>L/R पर क्लिक करें</td><td>अगला चैनल मोड</td></tr>
+  <tr><td>हेडर</td><td>16 BIT / 24 BIT पर क्लिक करें</td><td>अगली लेवल रेंज</td></tr>
+  <tr><td>हेडर</td><td>बर्फ़ के टुकड़े पर क्लिक करें</td><td>फ़्रीज़ चालू या बंद</td></tr>
+  <tr><td>हेडर</td><td>AVERAGE नॉब खींचें</td><td>स्मूदिंग समय बदलें</td></tr>
+  <tr><td>हेडर</td><td>मान फ़ील्ड पर डबल-क्लिक करें</td><td>समय टाइप करें</td></tr>
+  <tr><td>हेडर</td><td>N, 1/3 या 1/1 पर क्लिक करें</td><td>डिस्प्ले मोड चुनें</td></tr>
+  <tr><td>हेडर</td><td>COMPARE 1, 2 या 3 पर क्लिक करें</td><td>कर्व सहेजें, दिखाएँ या
+      छिपाएँ</td></tr>
+  <tr><td>हेडर</td><td>COMPARE पर राइट-क्लिक करें</td><td>स्लॉट खाली करें</td></tr>
+  <tr><td>हेडर</td><td>SETTINGS पर क्लिक करें</td><td>सेटिंग्स पैनल खोलें या बंद करें</td></tr>
+  <tr><td>विश्लेषण क्षेत्र</td><td>माउस हिलाएँ</td><td>रीडआउट दिखाएँ</td></tr>
+  <tr><td>विश्लेषण क्षेत्र</td><td>व्हील</td><td>आवृत्ति अक्ष ज़ूम करें</td></tr>
+  <tr><td>विश्लेषण क्षेत्र</td><td>Shift + व्हील</td><td>लेवल अक्ष ज़ूम करें</td></tr>
+  <tr><td>विश्लेषण क्षेत्र</td><td>खींचें</td><td>आवृत्ति दृश्य हिलाएँ</td></tr>
+  <tr><td>विश्लेषण क्षेत्र</td><td>Shift + खींचें</td><td>लेवल दृश्य हिलाएँ</td></tr>
+</table>
+
+<!--== 11 Problems ===========================================================-->
+<h2 id="problems">11. अगर कुछ काम न करे</h2>
+
+<h3>प्लगइन कोई कर्व नहीं दिखाता</h3>
+<ul>
+  <li>जाँचें कि जिस ट्रैक या बस पर SIGNALIZER इंसर्ट है, वहाँ ऑडियो चल रहा है।</li>
+  <li>जाँचें कि DAW मौन स्रोत के साथ रुके हुए मोड में नहीं है।</li>
+  <li>सेटिंग्स खोलें और चैनल मोड जाँचें: एकतरफ़ा सिग्नल पर अकेला L या R ख़ाली हो सकता
+      है।</li>
+</ul>
+
+<h3>Standalone ऐप कोई कर्व नहीं दिखाता</h3>
+<ul>
+  <li>कंप्यूटर पर कोई ध्वनि बजाएँ। ऐप सिस्टम के आउटपुट का विश्लेषण करता है, माइक्रोफ़ोन
+      का नहीं।</li>
+  <li>जाँचें कि ध्वनि Windows के डिफ़ॉल्ट आउटपुट डिवाइस पर बज रही है।</li>
+  <li>बहुत शांत सामग्री क्षेत्र में नीचे रहती है। कर्व ऊपर लाने के लिए Display Gain
+      इस्तेमाल करें।</li>
+</ul>
+
+<h3>कर्व खुरदुरा दिखता है</h3>
+<ul>
+  <li>कर्व शांत करने के लिए AVERAGE बढ़ाएँ।</li>
+  <li>ज़्यादा FFT Overlap इस्तेमाल करें।</li>
+  <li>ज़्यादा आवृत्ति विवरण के लिए बड़ा FFT Size इस्तेमाल करें।</li>
+</ul>
+
+<!--== 12 Technical ==========================================================-->
+<h2 id="technical">12. तकनीकी नोट्स</h2>
+
+<ul>
+  <li><strong>लेवल संदर्भ।</strong> क्षेत्र के ऊपर 0 dB का अर्थ पूर्ण स्केल (0 dBFS) है।
+      -10.5 dBFS का साइन अपने शिखर पर -10.50 dB पढ़ता है।</li>
+  <li><strong>मोनो योग।</strong> मोड L/R, (L + R) / 2 इस्तेमाल करता है।</li>
+  <li><strong>विश्लेषण।</strong> FFT शून्य पैडिंग के साथ चलता है, इसलिए कर्व में बारीक
+      कदम हैं। कर्व ठीक एक विश्लेषण बिन से चिकना किया जाता है, और उसके बाद शिखर की ऊँचाई
+      फिर बहाल की जाती है। रीडआउट मापा गया मान दिखाता है।</li>
+  <li><strong>केवल डिस्प्ले।</strong> FFT सेटिंग्स, ढलान, Display Gain, भराव विकल्प, रंग
+      और टारगेट कर्व उस ऑडियो को कभी नहीं बदलते जो प्लगइन से बाहर जाता है।</li>
+  <li><strong>संग्रहण।</strong> प्लगइन अपनी स्थिति DAW प्रोजेक्ट में सहेजता है। Standalone
+      ऐप अपनी स्थिति
+      <code>%APPDATA%\SIGNALIZER\SIGNALIZER.settings</code> में सहेजता है।</li>
+</ul>
+
+<p class="colophon">
+  SIGNALIZER &ndash; PHITUNE का एक विचार, FreeBuff और
+  Gemini 4 Hydrogen के साथ लिखा और प्रोग्राम किया गया।<br>
+  विश्वभर में मुफ़्त उपलब्ध।
+</p>
+
+</body>
+</html>

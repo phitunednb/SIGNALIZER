@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>SIGNALIZER – uživatelská příručka</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    /* Latin, Latin Extended, Cyrillic, Greek, Devanagari, CJK and Hangul. */
+    font-family: "Segoe UI", "Nirmala UI", "Microsoft YaHei", "Yu Gothic UI",
+                 "Malgun Gothic", "Arial", Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #1c1c1c;
+  }
+
+  h1 { font-size: 20pt; margin: 0 0 10pt 0; letter-spacing: 0.2pt; }
+  h2 {
+    font-size: 15pt; margin: 22pt 0 8pt 0; color: #2e6f8e;
+    border-bottom: 1.2pt solid #cfd8dd; padding-bottom: 3pt;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11.5pt; margin: 14pt 0 5pt 0; page-break-after: avoid; }
+  p { margin: 0 0 8pt 0; }
+  ul, ol { margin: 0 0 9pt 0; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt 0; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 0.6pt solid #d8dde0; }
+  th { background: #eef3f5; color: #20495c; font-weight: 600; }
+  td.k { width: 34%; font-weight: 600; }
+
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f2f4f5; padding: 0 2pt; }
+
+  figure { margin: 8pt 0 14pt 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 0.6pt solid #b9c3c8; display: block; }
+  figcaption { font-size: 8.8pt; color: #5a6a72; margin-top: 4pt; }
+
+  .page-break { page-break-after: always; }
+
+  /*== Cover ================================================================*/
+  .cover { height: 252mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  .logo-plate {
+    background: #a6a6a6;
+    padding: 12mm 10mm;
+    border-radius: 3mm;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-plate img { width: 140mm; display: block; }
+
+  .cover-title { margin-top: 26mm; text-align: center; }
+  .cover-title .name { font-size: 30pt; letter-spacing: 6pt; font-weight: 600; color: #1c1c1c; }
+  .cover-title .sub { font-size: 15pt; color: #2e6f8e; margin-top: 6pt; letter-spacing: 0.6pt; }
+  .cover-title .meta { font-size: 10pt; color: #6a777d; margin-top: 18pt; line-height: 1.7; }
+
+  /*== Contents =============================================================*/
+  .toc h2 { margin-top: 0; }
+  .toc ol { list-style: none; padding-left: 0; counter-reset: item; }
+  .toc > ol > li { counter-increment: item; margin: 0 0 7pt 0; font-size: 11pt; }
+  .toc > ol > li::before { content: counter(item) ".  "; color: #2e6f8e; font-weight: 600; }
+  .toc ol ol { margin: 4pt 0 0 14pt; }
+  .toc ol ol li { font-size: 9.8pt; color: #40525a; margin-bottom: 2pt; }
+  .toc a { color: inherit; text-decoration: none; }
+
+  .note {
+    background: #eef3f5; border-left: 2.5pt solid #2e6f8e;
+    padding: 7pt 10pt; margin: 8pt 0 12pt 0; font-size: 9.8pt;
+  }
+  .note strong { color: #20495c; }
+
+  /* Right to left languages: Arabic and Hebrew set dir="rtl" on the html element. */
+  html[dir="rtl"] body, html[dir="rtl"] td, html[dir="rtl"] th { text-align: right; }
+  html[dir="rtl"] ul, html[dir="rtl"] ol { padding-left: 0; padding-right: 16pt; }
+  html[dir="rtl"] .note { border-left: none; border-right: 2.5pt solid #2e6f8e; }
+
+  .colophon {
+    margin-top: 20mm;
+    padding-top: 6mm;
+    border-top: 0.6pt solid #d8dde0;
+    text-align: center;
+    color: #7c858a;
+    font-size: 9.5pt;
+    line-height: 1.6;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<!--== Cover =================================================================-->
+<div class="cover page-break">
+  <div class="logo-plate">
+    <img src="../LOGO - SIGNALIZER.png" alt="SIGNALIZER logo">
+  </div>
+
+  <div class="cover-title">
+    <div class="name">SIGNALIZER</div>
+    <div class="sub">Uživatelská příručka</div>
+    <div class="meta">
+      Verze 1.0<br>
+      Prosinec 2026<br>
+      VST3/AU a samostatná aplikace<br>
+      Přeložil FreeBuff
+    </div>
+  </div>
+</div>
+
+<!--== Contents ==============================================================-->
+<div class="toc page-break">
+  <h2>Obsah</h2>
+  <ol>
+    <li><a href="#intro">Co SIGNALIZER dělá</a></li>
+    <li><a href="#install">Instalace a spuštění</a>
+      <ol>
+        <li><a href="#install-vst">Jako plugin VST3 v DAW</a></li>
+        <li><a href="#install-standalone">Jako samostatná aplikace</a></li>
+        <li><a href="#install-macos">V systému macOS</a></li>
+      </ol>
+    </li>
+    <li><a href="#window">Hlavní okno</a></li>
+    <li><a href="#header">Ovladače v záhlaví</a>
+      <ol>
+        <li><a href="#channel">L/R - analyzovaný kanál</a></li>
+        <li><a href="#bitdepth">16 BIT / 24 BIT - rozsah úrovní</a></li>
+        <li><a href="#freeze">Tlačítko zmrazení</a></li>
+        <li><a href="#average">AVERAGE - jak rychle se křivka pohybuje</a></li>
+        <li><a href="#spectrum">SPECTRUM - N, 1/3 a 1/1</a></li>
+        <li><a href="#compare">COMPARE 1 2 3 - uložené křivky</a></li>
+        <li><a href="#settings-button">SETTINGS</a></li>
+      </ol>
+    </li>
+    <li><a href="#reading">Čtení zobrazení</a></li>
+    <li><a href="#zoom">Přiblížení a posouvání</a></li>
+    <li><a href="#octave">Oktávové zobrazení</a></li>
+    <li><a href="#target">Cílová křivka</a></li>
+    <li><a href="#settings">Panel nastavení</a>
+      <ol>
+        <li><a href="#settings-analysis">ANALYSIS</a></li>
+        <li><a href="#settings-display">DISPLAY</a></li>
+        <li><a href="#settings-tuning">TUNING &amp; READOUT</a></li>
+        <li><a href="#settings-colours">COMPARE COLOURS</a></li>
+        <li><a href="#settings-target">TARGET CURVE</a></li>
+      </ol>
+    </li>
+    <li><a href="#mouse">Přehled myší</a></li>
+    <li><a href="#problems">Když něco nefunguje</a></li>
+    <li><a href="#technical">Technické poznámky</a></li>
+  </ol>
+</div>
+
+<!--== 1 Introduction ========================================================-->
+<h2 id="intro">1. Co SIGNALIZER dělá</h2>
+
+<p>SIGNALIZER je analyzátor zvuku. Měří frekvenční obsah signálu a zobrazuje jej jako křivku
+nebo jako oktávové sloupce. Zobrazení sleduje signál v reálném čase.</p>
+
+<p>SIGNALIZER můžete použít dvěma způsoby:</p>
+
+<ul>
+  <li>Jako <strong>plugin VST3</strong> v DAW. Analyzuje zvuk ve svém slotu pro vložení.</li>
+  <li>Jako <strong>samostatnou aplikaci</strong>. Analyzuje zvuk, který přehrává váš počítač.
+      Aplikace sama žádný zvuk nepřehrává.</li>
+</ul>
+
+<div class="note">
+  <strong>Zvuk se nikdy nemění.</strong> SIGNALIZER pouze měří. Nemění signál, který jím
+  prochází. Display Gain, cílová křivka a všechny barvy zobrazení posouvají jen obraz.
+</div>
+
+<p>Obě verze vypadají stejně a mají stejné funkce. Plugin je určen pro jednu stopu nebo
+master bus. Samostatná aplikace je určena pro rychlou kontrolu jakéhokoli zvuku v počítači,
+bez DAW.</p>
+
+<!--== 2 Installing ==========================================================-->
+<h2 id="install">2. Instalace a spuštění</h2>
+
+<h3 id="install-vst">2.1 Jako plugin VST3 v DAW</h3>
+
+<ol>
+  <li>Spusťte instalátor SIGNALIZER.</li>
+  <li>Instalátor zkopíruje plugin do
+      <code>C:\Program Files\Common Files\VST3\SIGNALIZER.vst3</code>.</li>
+  <li>Otevřete svou DAW. V Cubase otevřete <em>Studio &gt; VST Plug-in Manager</em> a
+      spusťte nové hledání, pokud SIGNALIZER ještě není v seznamu.</li>
+  <li>Vložte SIGNALIZER do stopy nebo na master bus.</li>
+</ol>
+
+<p>Otevřete okno pluginu, abyste viděli analyzátor. SIGNALIZER ukládá svá nastavení do
+projektu, takže každý projekt si drží vlastní nastavení analyzátoru.</p>
+
+<h3 id="install-standalone">2.2 Jako samostatná aplikace</h3>
+
+<ol>
+  <li>Spusťte instalátor SIGNALIZER a vyberte samostatnou komponentu.</li>
+  <li>Spusťte <code>SIGNALIZER.exe</code> z nabídky Start nebo ze složky
+      <code>C:\Program Files\SIGNALIZER</code>.</li>
+  <li>Přehrajte v počítači jakýkoli zvuk. Analyzátor jej zobrazí.</li>
+</ol>
+
+<p>Samostatná aplikace si pamatuje poslední nastavení, polohu okna a zvukové zařízení.
+Příští spuštění pokračuje ve stejném stavu.</p>
+
+<h3 id="install-macos">2.3 V systému macOS</h3>
+
+<p>V systému macOS spusťte instalační balíček SIGNALIZER. Nainstaluje zásuvný modul VST3 do <code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>, Audio Unit (AU) do <code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>, samostatnou aplikaci do <code>/Applications/SIGNALIZER.app</code> a příručky do <code>/Library/Application Support/SIGNALIZER/Manuals</code>.</p>
+
+<p>Samostatná aplikace zachycuje systémový zvuk přes vstup CoreAudio. Nainstalujte ovladač loopback, například BlackHole, a přesměrujte systémový výstup do něj. SIGNALIZER ovladač loopback vybere automaticky.</p>
+
+<!--== 3 Main window =========================================================-->
+<h2 id="window">3. Hlavní okno</h2>
+
+<figure>
+  <img src="images/01-main-window.png" alt="Hlavní okno SIGNALIZER">
+  <figcaption>Obrázek 1: Hlavní okno s živou křivkou FFT. Záhlaví nahoře, pole analýzy
+  dole, lišty přiblížení vpravo a dole.</figcaption>
+</figure>
+
+<p>Okno má tři části:</p>
+
+<ul>
+  <li><strong>Záhlaví</strong> (nahoře). Všechny ovladače analýzy a zobrazení.</li>
+  <li><strong>Pole analýzy</strong> (uprostřed). Frekvenční mřížka, křivka nebo sloupce,
+      cílová čára a odečet myší.</li>
+  <li><strong>Lišty přiblížení</strong> (vpravo a dole). Posouvají a přibližují viditelnou
+      část obou os.</li>
+</ul>
+
+<p>Velikost okna lze měnit. Táhněte za okraj nebo roh. Nejmenší velikost je 1064 x 520
+pixelů.</p>
+
+<p>Frekvenční osa jde od 10 Hz do 25 kHz v logaritmickém měřítku. Osa úrovní jde od 0 dB
+nahoře dolů k vybranému rozsahu, 96 dB nebo 144 dB. Popisky na ose úrovní jdou v krocích po
+10 dB. Tenké čáry jsou po 2 dB.</p>
+
+<!--== 4 Header ==============================================================-->
+<h2 id="header">4. Ovladače v záhlaví</h2>
+
+<figure>
+  <img src="images/02-header.png" alt="Záhlaví SIGNALIZER">
+  <figcaption>Obrázek 2: Záhlaví. Zleva doprava: logo, AVERAGE, SPECTRUM, COMPARE, L/R,
+  SETTINGS, zmrazení a bitová hloubka.</figcaption>
+</figure>
+
+<h3 id="channel">4.1 L/R - analyzovaný kanál</h3>
+
+<p>Tlačítko ukazuje <strong>L/R</strong>, <strong>L</strong> nebo <strong>R</strong>. Jeden
+klik přepne na další režim:</p>
+
+<table>
+  <tr><th>Text</th><th>Co se analyzuje</th></tr>
+  <tr><td class="k">L/R</td><td>Mono součet obou kanálů: (L + R) / 2.</td></tr>
+  <tr><td class="k">L</td><td>Jen levý kanál.</td></tr>
+  <tr><td class="k">R</td><td>Jen pravý kanál.</td></tr>
+</table>
+
+<h3 id="bitdepth">4.2 16 BIT / 24 BIT - rozsah úrovní</h3>
+
+<p>Tlačítko mění rozsah úrovní zobrazení. Jeden klik přepíná mezi oběma rozsahy:</p>
+
+<table>
+  <tr><th>Text</th><th>Rozsah úrovní</th></tr>
+  <tr><td class="k">16 BIT</td><td>96 dB pod 0 dB. Obvyklý rozsah pro 16bitový zvuk.</td></tr>
+  <tr><td class="k">24 BIT</td><td>144 dB pod 0 dB. Obvyklý rozsah pro 24bitový zvuk.</td></tr>
+</table>
+
+<p>Nový rozsah vždy znovu ukáže celý pohled na úrovně. Stejné nastavení je na panelu
+nastavení pod DISPLAY.</p>
+
+<h3 id="freeze">4.3 Tlačítko zmrazení</h3>
+
+<p>Tlačítko se sněhovou vločkou zastaví zobrazení. Poslední snímek zůstane na obrazovce a
+můžete si jej prohlédnout beze změn. Analýza na pozadí běží dál. Další klik znovu spustí
+živé zobrazení.</p>
+
+<h3 id="average">4.4 AVERAGE - jak rychle se křivka pohybuje</h3>
+
+<p>AVERAGE vyhlazuje křivku v čase. Otočný knoflík nastavuje čas v milisekundách, od 0 do
+10000 ms. Při 0 ms křivka sleduje každý snímek. Vyšší hodnota dělá křivku klidnější a
+snadněji čitelnou.</p>
+
+<p>Malé pole pod knoflíkem ukazuje aktuální hodnotu. Dvojklikem do pole vložíte číslo.</p>
+
+<p>Rozbalovací seznam vpravo od knoflíku vybírá jednotku:</p>
+
+<ul>
+  <li><strong>ms</strong>: pevný čas v milisekundách.</li>
+  <li><strong>1/128 ... 8/1</strong>: notová hodnota. Čas se pak řídí tempem DAW. Bez tempa
+      z DAW použije aplikace své vnitřní tempo.</li>
+</ul>
+
+<h3 id="spectrum">4.5 SPECTRUM - N, 1/3 a 1/1</h3>
+
+<p>Tři tlačítka vybírají, co pole analýzy zobrazuje:</p>
+
+<table>
+  <tr><th>Tlačítko</th><th>Zobrazení</th></tr>
+  <tr><td class="k">N</td><td>Běžná křivka FFT. Jedna hodnota pro každý frekvenční
+      interval.</td></tr>
+  <tr><td class="k">1/3</td><td>Sloupce třetinové oktávy, od 10 Hz do 25 kHz.</td></tr>
+  <tr><td class="k">1/1</td><td>Sloupce celé oktávy, od 10 Hz do 25 kHz.</td></tr>
+</table>
+
+<p>Všechny tři režimy používají stejnou osu úrovní, stejný sklon a stejnou polohu na
+frekvenční ose. Můžete mezi nimi přepínat bez nového nastavení.</p>
+
+<h3 id="compare">4.6 COMPARE 1 2 3 - uložené křivky</h3>
+
+<p>Tři tlačítka ukládají křivky, takže můžete porovnat dva signály nebo dva okamžiky.</p>
+
+<table>
+  <tr><th>Akce</th><th>Výsledek</th></tr>
+  <tr><td class="k">Klik na prázdné tlačítko</td><td>Aktuální křivka se uloží. Tlačítko
+      ukáže křivku ve své barvě a křivka se objeví v zobrazení.</td></tr>
+  <tr><td class="k">Klik na plné tlačítko</td><td>Uložená křivka se zobrazí nebo skryje.</td></tr>
+  <tr><td class="k">Klik pravým tlačítkem nebo podržení asi 0,7 s</td><td>Slot se
+      vymaže.</td></tr>
+</table>
+
+<p>Malý bod na plném tlačítku znamená, že křivka je uložená, ale skrytá. Barvy tří křivek
+nastavíte na panelu nastavení.</p>
+
+<h3 id="settings-button">4.7 SETTINGS</h3>
+
+<p>Tlačítko SETTINGS otevírá a zavírá panel nastavení. Panel je samostatné okno nad oknem zásuvného modulu. Přetažením řádku s názvem panelu přesunete okno kamkoli na plochu. Všechny ovladače najdete v kapitole 9. Tlačítko MANUAL vpravo dole na panelu otevírá tuto příručku a rozbalovací seznam MANUAL LANGUAGE nad ním nastavuje jazyk příručky.</p>
+
+<!--== 5 Reading =============================================================-->
+<h2 id="reading">5. Čtení zobrazení</h2>
+
+<p>Mřížka vám pomáhá číst hodnoty:</p>
+
+<ul>
+  <li><strong>Frekvenční čáry</strong>: tenké bílé čáry s popisky na 10, 20, 50, 100,
+      200, 500 Hz a tak dál až do 25 kHz.</li>
+  <li><strong>Čáry úrovní</strong>: tenké bílé čáry po 2 dB. Každá desátá čára má
+      popisek, například 0 dB, -10, -20 a tak dál.</li>
+  <li><strong>Křivka</strong>: naměřená úroveň na každé frekvenci, v dB pod plným rozsahem
+      (dBFS).</li>
+</ul>
+
+<p>Přesuňte myš nad pole analýzy a získáte odečet. Vedle ukazatele se objeví tři
+hodnoty:</p>
+
+<ul>
+  <li>frekvence v Hz,</li>
+  <li>úroveň v dB,</li>
+  <li>hudební nota této frekvence.</li>
+</ul>
+
+<p>Odečet sleduje Display Gain, takže ukazuje stejnou úroveň jako nakreslená křivka. Nota
+sleduje referenční výšku (A4) a pojmenování not, které nastavíte v nastavení. Odečet můžete
+vypnout pod TUNING &amp; READOUT.</p>
+
+<!--== 6 Zoom ================================================================-->
+<h2 id="zoom">6. Přiblížení a posouvání</h2>
+
+<figure>
+  <img src="images/07-scrollbars.png" alt="Lišty přiblížení obou os">
+  <figcaption>Obrázek 3: Lišty přiblížení. Vlevo: frekvenční lišta s - a +. Vpravo: lišta
+  úrovní s + a -.</figcaption>
+</figure>
+
+<p>Obě osy lze přibližovat a posouvat. Lišty přiblížení ukazují, která část osy je
+viditelná.</p>
+
+<table>
+  <tr><th>Akce</th><th>Výsledek</th></tr>
+  <tr><td class="k">Kolečko myši</td><td>Přiblíží frekvenční osu kolem ukazatele.</td></tr>
+  <tr><td class="k">Shift + kolečko myši</td><td>Přiblíží osu úrovní kolem ukazatele.</td></tr>
+  <tr><td class="k">Tažení myší</td><td>Posune pohled na frekvence.</td></tr>
+  <tr><td class="k">Shift + tažení</td><td>Posune pohled na úrovně.</td></tr>
+  <tr><td class="k">Tažení lišty přiblížení</td><td>Posune pohled dané osy.</td></tr>
+  <tr><td class="k">Tlačítka + / -</td><td>Přiblíží a oddálí danou osu.</td></tr>
+</table>
+
+<p>Přiblížení zůstává v mezích zobrazení: od 10 Hz do 25 kHz a ve vybraném rozsahu
+úrovní.</p>
+
+<!--== 7 Octave ==============================================================-->
+<h2 id="octave">7. Oktávové zobrazení</h2>
+
+<figure>
+  <img src="images/04-third-octave.png" alt="Sloupce třetinové oktávy">
+  <figcaption>Obrázek 4: Zobrazení třetinové oktávy. Každý sloupec ukazuje nejvyšší úroveň
+  ve svém pásmu.</figcaption>
+</figure>
+
+<p>V režimech 1/3 a 1/1 zobrazuje pole sloupce místo křivky. Každý sloupec zastupuje jedno
+pásmo a začíná na své úrovni. Sloupec končí v nejvyšším bodě svého pásma, takže stojí na
+vrcholech běžné křivky a neskáče mezi sousedními intervaly.</p>
+
+<p>Sloupce používají stejnou osu úrovní, stejný sklon a stejný Display Gain jako křivka.
+Pásma třetinové oktávy používají standardní frekvence od 10 Hz do 25 kHz. Pásma celé oktávy
+používají standardní středy oktáv.</p>
+
+<p>Výplň a obrys sloupců nastavíte pod DISPLAY na panelu nastavení.</p>
+
+<!--== 8 Target ==============================================================-->
+<h2 id="target">8. Cílová křivka</h2>
+
+<figure>
+  <img src="images/06-target-line.png" alt="Cílová čára nad spektrem">
+  <figcaption>Obrázek 5: Oranžová cílová čára se sklonem -4,5 dB na oktávu a polohou
+  -18 dB.</figcaption>
+</figure>
+
+<p>Cílová křivka je přímá vodicí čára přes celé spektrum. Pomáhá vám posoudit tvar signálu.
+Čára sleduje logaritmickou frekvenční osu, takže sklon v dB na oktávu je přímka.</p>
+
+<p>Na panelu nastavení nastavíte tři věci: zapnutí nebo vypnutí, sklon a polohu. Osm tlačítek
+nabízí obvyklé sklony jedním klikem. Barvu můžete zvolit libovolně.</p>
+
+<div class="note">
+  <strong>Cílová křivka je jen vodítko.</strong> Nemění zvuk a nemění měření.
+</div>
+
+<!--== 9 Settings ============================================================-->
+<h2 id="settings">9. Panel nastavení</h2>
+
+<figure>
+  <img src="images/03-settings-panel.png" alt="Panel nastavení">
+  <figcaption>Obrázek 6: Panel nastavení. ANALYSIS a DISPLAY vlevo, TUNING &amp; READOUT,
+  COMPARE COLOURS a TARGET CURVE vpravo.</figcaption>
+</figure>
+
+<p>Klikem na SETTINGS v záhlaví panel otevřete a klikem na X vpravo nahoře jej zavřete. Přetažením řádku s názvem panelu přesunete okno kamkoli na plochu. Každý ovladač se ukládá s projektem nebo s aplikací.</p>
+
+<p>Tlačítko <strong>MANUAL</strong> vpravo dole na panelu otevírá tuto příručku jako soubor
+PDF. Soubor se otevře v programu, který váš počítač používá pro soubory PDF.</p>
+
+<p>Rozbalovací seznam <strong>MANUAL LANGUAGE</strong> nad tlačítkem vybírá jeden z 30
+jazyků. Tlačítko pak otevře příručku v tomto jazyce. Pokud příručka daného jazyka není
+nainstalovaná, SIGNALIZER otevře anglickou příručku.</p>
+
+<h3 id="settings-analysis">9.1 ANALYSIS</h3>
+
+<table>
+  <tr><th>Ovladač</th><th>Význam</th></tr>
+  <tr><td class="k">FFT Size</td><td>Délka bloku analýzy: 512, 1024, 2048, 4096,
+      8192 nebo 16384 vzorků. Velký blok dává jemné frekvenční detaily a pomalejší
+      zobrazení. Výchozí je 8192.</td></tr>
+  <tr><td class="k">FFT Overlap</td><td>Jak často se analyzuje nový blok: 0 % (1x),
+      50 % (2x), 75 % (4x), 87,5 % (8x) nebo 93,75 % (16x). Větší překrytí dává rychlejší
+      a hladší zobrazení. Výchozí je 75 %.</td></tr>
+  <tr><td class="k">Window Type</td><td>Okénková funkce analýzy: Rectangular, Hamming,
+      Hann, Blackman, Lanczos, Bartlett, Gauss nebo Kaiser. Okénko tvaruje vrcholy a šum
+      mezi nimi. Výchozí je Hann.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>Naklání celé zobrazení od -18 do +18 dB na
+      oktávu kolem 1 kHz. Je to sklon zobrazení pro snadnější čtení celkové vyváženosti.
+      Výchozí je 0 dB.</td></tr>
+</table>
+
+<h3 id="settings-display">9.2 DISPLAY</h3>
+
+<table>
+  <tr><th>Ovladač</th><th>Význam</th></tr>
+  <tr><td class="k">dB Range</td><td>Rozsah úrovní osy, od 30 do 144 dB pod 0 dB. Tlačítka
+      16 BIT (96 dB) a 24 BIT (144 dB) nastaví dvě obvyklé hodnoty.</td></tr>
+  <tr><td class="k">Display Gain</td><td>Posouvá nakreslenou křivku a sloupce od -24 do
+      +24 dB. Použijte jej, když chcete tichý signál dostat do středu pole. Zvuk a naměřené
+      hodnoty zůstávají nezměněné.</td></tr>
+  <tr><td class="k">FFT Fill</td><td>Vyplní plochu pod křivkou FFT.</td></tr>
+  <tr><td class="k">Fill Opacity</td><td>Síla výplně FFT, od 0 do 100 %.</td></tr>
+  <tr><td class="k">Octave Fill</td><td>Vyplní oktávové sloupce.</td></tr>
+  <tr><td class="k">Octave Opacity</td><td>Síla výplně sloupců, od 0 do 100 %.</td></tr>
+  <tr><td class="k">Outline (px)</td><td>Síla čáry křivky a obrysů sloupců, od 0,5 do 2,0
+      pixelů. Výchozí je 1,0.</td></tr>
+</table>
+
+<h3 id="settings-tuning">9.3 TUNING &amp; READOUT</h3>
+
+<table>
+  <tr><th>Ovladač</th><th>Význam</th></tr>
+  <tr><td class="k">A4 Reference</td><td>Referenční výška pro odečet not, od 415 do
+      465 Hz. Výchozí je 440 Hz.</td></tr>
+  <tr><td class="k">Show on hover</td><td>Zapíná nebo vypíná odečet myší.</td></tr>
+  <tr><td class="k">Note Names</td><td>Int. MIDI (C3): prostřední C je C3, takže 440 Hz
+      čte A3. Scientific (C4): prostřední C je C4, takže 440 Hz čte A4.</td></tr>
+</table>
+
+<h3 id="settings-colours">9.4 COMPARE COLOURS</h3>
+
+<p>Tři barevná pole nastavují barvy tří uložených křivek. Klikněte na pole a otevře se
+výběr barvy. Výběr je součástí panelu, takže můžete během něj dál pracovat. Zavřete jej
+malým X.</p>
+
+<h3 id="settings-target">9.5 TARGET CURVE</h3>
+
+<table>
+  <tr><th>Ovladač</th><th>Význam</th></tr>
+  <tr><td class="k">Target Line</td><td>Zobrazí nebo skryje cílovou čáru.</td></tr>
+  <tr><td class="k">Colour</td><td>Barva cílové čáry. Výchozí je oranžová.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>Sklon čáry, od -6 do +30 dB na oktávu. Výchozí
+      je -4,5 dB na oktávu.</td></tr>
+  <tr><td class="k">Presets</td><td>Jeden klik pro -6, -4,5, -3, 0, +3, +4,5, +6 nebo
+      +12 dB na oktávu.</td></tr>
+  <tr><td class="k">Position (dB)</td><td>Úroveň čáry na 1 kHz, od -144 do +12 dB. Výchozí
+      je -18 dB.</td></tr>
+</table>
+
+<!--== 10 Mouse ==============================================================-->
+<h2 id="mouse">10. Přehled myší</h2>
+
+<table>
+  <tr><th>Místo</th><th>Akce</th><th>Výsledek</th></tr>
+  <tr><td>Záhlaví</td><td>Klik na L/R</td><td>Další režim kanálu</td></tr>
+  <tr><td>Záhlaví</td><td>Klik na 16 BIT / 24 BIT</td><td>Další rozsah úrovní</td></tr>
+  <tr><td>Záhlaví</td><td>Klik na sněhovou vločku</td><td>Zmrazení zapnuto nebo vypnuto</td></tr>
+  <tr><td>Záhlaví</td><td>Tažení knoflíku AVERAGE</td><td>Změna času vyhlazení</td></tr>
+  <tr><td>Záhlaví</td><td>Dvojklik na pole hodnoty</td><td>Vložení času</td></tr>
+  <tr><td>Záhlaví</td><td>Klik na N, 1/3 nebo 1/1</td><td>Volba režimu zobrazení</td></tr>
+  <tr><td>Záhlaví</td><td>Klik na COMPARE 1, 2 nebo 3</td><td>Uložit, zobrazit nebo skrýt křivku</td></tr>
+  <tr><td>Záhlaví</td><td>Pravý klik na COMPARE</td><td>Vymazání slotu</td></tr>
+  <tr><td>Záhlaví</td><td>Klik na SETTINGS</td><td>Otevření nebo zavření panelu nastavení</td></tr>
+  <tr><td>Pole analýzy</td><td>Pohyb myší</td><td>Zobrazení odečtu</td></tr>
+  <tr><td>Pole analýzy</td><td>Kolečko</td><td>Přiblížení frekvenční osy</td></tr>
+  <tr><td>Pole analýzy</td><td>Shift + kolečko</td><td>Přiblížení osy úrovní</td></tr>
+  <tr><td>Pole analýzy</td><td>Tažení</td><td>Posun pohledu na frekvence</td></tr>
+  <tr><td>Pole analýzy</td><td>Shift + tažení</td><td>Posun pohledu na úrovně</td></tr>
+</table>
+
+<!--== 11 Problems ===========================================================-->
+<h2 id="problems">11. Když něco nefunguje</h2>
+
+<h3>Plugin neukazuje křivku</h3>
+<ul>
+  <li>Zkontrolujte, zda zvuk běží ve stopě nebo na busu, kam je SIGNALIZER vložen.</li>
+  <li>Zkontrolujte, zda DAW není zastavená s tichým zdrojem.</li>
+  <li>Otevřete nastavení a zkontrolujte režim kanálu: samotné L nebo R může být u
+      jednostranného signálu tiché.</li>
+</ul>
+
+<h3>Samostatná aplikace neukazuje křivku</h3>
+<ul>
+  <li>Přehrajte v počítači zvuk. Aplikace analyzuje výstup systému, ne mikrofon.</li>
+  <li>Zkontrolujte, zda zvuk hraje na výchozím výstupním zařízení Windows.</li>
+  <li>Velmi tichý materiál leží nízko v poli. Pomocí Display Gain posuňte křivku
+      nahoru.</li>
+</ul>
+
+<h3>Křivka vypadá hrubě</h3>
+<ul>
+  <li>Zvyšte AVERAGE, aby se křivka zklidnila.</li>
+  <li>Použijte vyšší FFT Overlap.</li>
+  <li>Použijte větší FFT Size pro více frekvenčních detailů.</li>
+</ul>
+
+<!--== 12 Technical ==========================================================-->
+<h2 id="technical">12. Technické poznámky</h2>
+
+<ul>
+  <li><strong>Referenční úroveň.</strong> 0 dB v horní části pole znamená plný rozsah
+      (0 dBFS). Sinus na -10,5 dBFS čte ve svém vrcholu -10,50 dB.</li>
+  <li><strong>Mono součet.</strong> Režim L/R používá (L + R) / 2.</li>
+  <li><strong>Analýza.</strong> FFT běží s doplněním nul, takže křivka má jemné kroky.
+      Křivka je vyhlazena přesně na jeden interval analýzy a výška vrcholu se poté obnoví.
+      Odečet ukazuje naměřenou hodnotu.</li>
+  <li><strong>Jen zobrazení.</strong> Nastavení FFT, sklon, Display Gain, možnosti výplně,
+      barvy a cílová křivka nikdy nemění zvuk, který z pluginu vychází.</li>
+  <li><strong>Ukládání.</strong> Plugin ukládá svůj stav do projektu DAW. Samostatná
+      aplikace ukládá svůj stav do
+      <code>%APPDATA%\SIGNALIZER\SIGNALIZER.settings</code>.</li>
+</ul>
+
+<p class="colophon">
+  SIGNALIZER &ndash; nápad od PHITUNE, napsáno a naprogramováno s FreeBuff a
+  Gemini 4 Hydrogen.<br>
+  K dispozici zdarma po celém světě.
+</p>
+
+</body>
+</html>

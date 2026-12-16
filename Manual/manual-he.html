@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>SIGNALIZER - מדריך למשתמש</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    /* Latin, Latin Extended, Cyrillic, Greek, Devanagari, CJK and Hangul. */
+    font-family: "Segoe UI", "Nirmala UI", "Microsoft YaHei", "Yu Gothic UI",
+                 "Malgun Gothic", "Arial", Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #1c1c1c;
+  }
+
+  h1 { font-size: 20pt; margin: 0 0 10pt 0; letter-spacing: 0.2pt; }
+  h2 {
+    font-size: 15pt; margin: 22pt 0 8pt 0; color: #2e6f8e;
+    border-bottom: 1.2pt solid #cfd8dd; padding-bottom: 3pt;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11.5pt; margin: 14pt 0 5pt 0; page-break-after: avoid; }
+  p { margin: 0 0 8pt 0; }
+  ul, ol { margin: 0 0 9pt 0; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt 0; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 0.6pt solid #d8dde0; }
+  th { background: #eef3f5; color: #20495c; font-weight: 600; }
+  td.k { width: 34%; font-weight: 600; }
+
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f2f4f5; padding: 0 2pt; }
+
+  figure { margin: 8pt 0 14pt 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 0.6pt solid #b9c3c8; display: block; }
+  figcaption { font-size: 8.8pt; color: #5a6a72; margin-top: 4pt; }
+
+  .page-break { page-break-after: always; }
+
+  /*== Cover ================================================================*/
+  .cover { height: 252mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  .logo-plate {
+    background: #a6a6a6;
+    padding: 12mm 10mm;
+    border-radius: 3mm;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-plate img { width: 140mm; display: block; }
+
+  .cover-title { margin-top: 26mm; text-align: center; }
+  .cover-title .name { font-size: 30pt; letter-spacing: 6pt; font-weight: 600; color: #1c1c1c; }
+  .cover-title .sub { font-size: 15pt; color: #2e6f8e; margin-top: 6pt; letter-spacing: 0.6pt; }
+  .cover-title .meta { font-size: 10pt; color: #6a777d; margin-top: 18pt; line-height: 1.7; }
+
+  /*== Contents =============================================================*/
+  .toc h2 { margin-top: 0; }
+  .toc ol { list-style: none; padding-left: 0; counter-reset: item; }
+  .toc > ol > li { counter-increment: item; margin: 0 0 7pt 0; font-size: 11pt; }
+  .toc > ol > li::before { content: counter(item) ".  "; color: #2e6f8e; font-weight: 600; }
+  .toc ol ol { margin: 4pt 0 0 14pt; }
+  .toc ol ol li { font-size: 9.8pt; color: #40525a; margin-bottom: 2pt; }
+  .toc a { color: inherit; text-decoration: none; }
+
+  .note {
+    background: #eef3f5; border-left: 2.5pt solid #2e6f8e;
+    padding: 7pt 10pt; margin: 8pt 0 12pt 0; font-size: 9.8pt;
+  }
+  .note strong { color: #20495c; }
+
+  /* Right to left languages: Arabic and Hebrew set dir="rtl" on the html element. */
+  html[dir="rtl"] body, html[dir="rtl"] td, html[dir="rtl"] th { text-align: right; }
+  html[dir="rtl"] ul, html[dir="rtl"] ol { padding-left: 0; padding-right: 16pt; }
+  html[dir="rtl"] .note { border-left: none; border-right: 2.5pt solid #2e6f8e; }
+
+  .colophon {
+    margin-top: 20mm;
+    padding-top: 6mm;
+    border-top: 0.6pt solid #d8dde0;
+    text-align: center;
+    color: #7c858a;
+    font-size: 9.5pt;
+    line-height: 1.6;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<!--== Cover =================================================================-->
+<div class="cover page-break">
+  <div class="logo-plate">
+    <img src="../LOGO - SIGNALIZER.png" alt="הלוגו של SIGNALIZER">
+  </div>
+
+  <div class="cover-title">
+    <div class="name">SIGNALIZER</div>
+    <div class="sub">מדריך למשתמש</div>
+    <div class="meta">
+      גרסה 1.0<br>
+      דצמבר 2026<br>
+      VST3/AU ו-Standalone<br>
+      תרגום: FreeBuff
+    </div>
+  </div>
+</div>
+
+<!--== Contents ==============================================================-->
+<div class="toc page-break">
+  <h2>תוכן העניינים</h2>
+  <ol>
+    <li><a href="#intro">מה עושה SIGNALIZER</a></li>
+    <li><a href="#install">התקנה ופתיחה</a>
+      <ol>
+        <li><a href="#install-vst">כתוסף VST3 ב-DAW</a></li>
+        <li><a href="#install-standalone">כאפליקציה עצמאית</a></li>
+        <li><a href="#install-macos">ב-macOS</a></li>
+      </ol>
+    </li>
+    <li><a href="#window">החלון הראשי</a></li>
+    <li><a href="#header">בקרות הכותרת</a>
+      <ol>
+        <li><a href="#channel">L/R - הערוץ המנותח</a></li>
+        <li><a href="#bitdepth">16 BIT / 24 BIT - טווח הרמות</a></li>
+        <li><a href="#freeze">כפתור ההקפאה</a></li>
+        <li><a href="#average">AVERAGE - כמה מהר העקומה זזה</a></li>
+        <li><a href="#spectrum">SPECTRUM - N, 1/3 ו-1/1</a></li>
+        <li><a href="#compare">COMPARE 1 2 3 - עקומות שמורות</a></li>
+        <li><a href="#settings-button">SETTINGS</a></li>
+      </ol>
+    </li>
+    <li><a href="#reading">קריאת התצוגה</a></li>
+    <li><a href="#zoom">זום וגלילה</a></li>
+    <li><a href="#octave">תצוגת האוקטבות</a></li>
+    <li><a href="#target">עקומת היעד</a></li>
+    <li><a href="#settings">לוח ההגדרות</a>
+      <ol>
+        <li><a href="#settings-analysis">ANALYSIS</a></li>
+        <li><a href="#settings-display">DISPLAY</a></li>
+        <li><a href="#settings-tuning">TUNING &amp; READOUT</a></li>
+        <li><a href="#settings-colours">COMPARE COLOURS</a></li>
+        <li><a href="#settings-target">TARGET CURVE</a></li>
+      </ol>
+    </li>
+    <li><a href="#mouse">פעולות עכבר</a></li>
+    <li><a href="#problems">אם משהו לא עובד</a></li>
+    <li><a href="#technical">הערות טכניות</a></li>
+  </ol>
+</div>
+
+<!--== 1 Introduction ========================================================-->
+<h2 id="intro">1. מה עושה SIGNALIZER</h2>
+
+<p>SIGNALIZER הוא מנתח אודיו. הוא מודד את תוכן התדרים של אות ומציג אותו כעקומה או כעמודות
+אוקטבה. התצוגה עוקבת אחרי האות בזמן אמת.</p>
+
+<p>אפשר להשתמש ב-SIGNALIZER בשתי דרכים:</p>
+
+<ul>
+  <li>כ<strong>תוסף VST3</strong> ב-DAW. הוא מנתח את האודיו שבמשבצת ההוספה שלו.</li>
+  <li>כ<strong>אפליקציה עצמאית</strong>. היא מנתחת את הצליל שהמחשב משמיע.
+      האפליקציה לא משמיעה אודיו.</li>
+</ul>
+
+<div class="note">
+  <strong>האודיו לא משתנה לעולם.</strong> SIGNALIZER רק מודד. הוא לא משנה את האות שעובר
+  דרכו. Display Gain, עקומת היעד וכל צבעי התצוגה מזיזים רק את התמונה.
+</div>
+
+<p>שתי הגרסאות נראות אותו דבר ובעלות אותן פונקציות. התוסף מיועד לערוץ אחד או לאפיק
+ה-master. האפליקציה העצמאית מיועדת לבדיקה מהירה של כל צליל במחשב, בלי DAW.</p>
+
+<!--== 2 Installing ==========================================================-->
+<h2 id="install">2. התקנה ופתיחה</h2>
+
+<h3 id="install-vst">2.1 כתוסף VST3 ב-DAW</h3>
+
+<ol>
+  <li>הפעילו את מתקין SIGNALIZER.</li>
+  <li>המתקין מעתיק את התוסף אל
+      <code>C:\Program Files\Common Files\VST3\SIGNALIZER.vst3</code>.</li>
+  <li>פתחו את ה-DAW. ב-Cubase פתחו <em>Studio &gt; VST Plug-in Manager</em> והתחילו סריקה
+      חדשה אם SIGNALIZER עדיין לא ברשימה.</li>
+  <li>הוסיפו את SIGNALIZER לערוץ או לאפיק ה-master.</li>
+</ol>
+
+<p>פתחו את חלון התוסף כדי לראות את המנתח. SIGNALIZER שומר את ההגדרות שלו בפרויקט, כך שכל
+פרויקט שומר על מערך המנתח שלו.</p>
+
+<h3 id="install-standalone">2.2 כאפליקציה עצמאית</h3>
+
+<ol>
+  <li>הפעילו את מתקין SIGNALIZER ובחרו את רכיב האפליקציה העצמאית.</li>
+  <li>הפעילו את <code>SIGNALIZER.exe</code> מתפריט Start או מן התיקייה
+      <code>C:\Program Files\SIGNALIZER</code>.</li>
+  <li>השמיעו צליל כלשהו במחשב. המנתח מציג אותו.</li>
+</ol>
+
+<p>האפליקציה העצמאית זוכרת את ההגדרות האחרונות, את מיקום החלון ואת התקן האודיו. ההפעלה
+הבאה ממשיכה באותו מצב.</p>
+
+<h3 id="install-macos">2.3 ב-macOS</h3>
+
+<p>ב-macOS, הפעילו את חבילת ההתקנה של SIGNALIZER. היא מתקינה את תוסף ה-VST3 ב-<code>/Library/Audio/Plug-Ins/VST3/SIGNALIZER.vst3</code>, את ה-Audio Unit (AU) ב-<code>/Library/Audio/Plug-Ins/Components/SIGNALIZER.component</code>, את האפליקציה העצמאית ב-<code>/Applications/SIGNALIZER.app</code> ואת המדריכים ב-<code>/Library/Application Support/SIGNALIZER/Manuals</code>.</p>
+
+<p>האפליקציה העצמאית לוכדת את צליל המערכת דרך כניסת CoreAudio. התקינו מנהל התקן לולאה כגון BlackHole והפנו אליו את פלט המערכת. SIGNALIZER בוחר את מנהל ההתקן אוטומטית.</p>
+
+<!--== 3 Main window =========================================================-->
+<h2 id="window">3. החלון הראשי</h2>
+
+<figure>
+  <img src="images/01-main-window.png" alt="החלון הראשי של SIGNALIZER">
+  <figcaption>איור 1: החלון הראשי עם עקומת FFT חיה. הכותרת למעלה, שדה הניתוח מתחת, פסי
+  הזום מימין ומלמטה.</figcaption>
+</figure>
+
+<p>לחלון שלושה חלקים:</p>
+
+<ul>
+  <li><strong>כותרת</strong> (למעלה). כל הבקרות לניתוח ולמבט.</li>
+  <li><strong>שדה הניתוח</strong> (במרכז). רשת התדרים, העקומה או העמודות, קו היעד
+      וקריאת העכבר.</li>
+  <li><strong>פסי זום</strong> (מימין ומלמטה). הם מזיזים ומגדילים את החלק הנראה של שני
+      הצירים.</li>
+</ul>
+
+<p>אפשר לשנות את גודל החלון. גררו קצה או פינה. הגודל הקטן ביותר הוא 1064 x 520 פיקסלים.</p>
+
+<p>ציר התדרים נע בין 10 Hz ל-25 kHz בסקאלה לוגריתמית. ציר הרמות נע מ-0 dB למעלה עד לטווח
+הנבחר, 96 dB או 144 dB. התוויות של ציר הרמות צועדות בצעדים של 10 dB. קווים דקים מסמנים כל
+2 dB.</p>
+
+<!--== 4 Header ==============================================================-->
+<h2 id="header">4. בקרות הכותרת</h2>
+
+<figure>
+  <img src="images/02-header.png" alt="הכותרת של SIGNALIZER">
+  <figcaption>איור 2: הכותרת. משמאל לימין: לוגו, AVERAGE, SPECTRUM, COMPARE, L/R,
+  SETTINGS, הקפאה ועומק סיביות.</figcaption>
+</figure>
+
+<h3 id="channel">4.1 L/R - הערוץ המנותח</h3>
+
+<p>הכפתור מציג <strong>L/R</strong>, <strong>L</strong> או <strong>R</strong>. לחיצה אחת
+עוברת למצב הבא:</p>
+
+<table>
+  <tr><th>טקסט</th><th>מה נבדק</th></tr>
+  <tr><td class="k">L/R</td><td>סכום המונו של שני הערוצים: (L + R) / 2.</td></tr>
+  <tr><td class="k">L</td><td>הערוץ השמאלי בלבד.</td></tr>
+  <tr><td class="k">R</td><td>הערוץ הימני בלבד.</td></tr>
+</table>
+
+<h3 id="bitdepth">4.2 16 BIT / 24 BIT - טווח הרמות</h3>
+
+<p>הכפתור משנה את טווח הרמות של התצוגה. לחיצה אחת מחליפה בין שני הטווחים:</p>
+
+<table>
+  <tr><th>טקסט</th><th>טווח רמות</th></tr>
+  <tr><td class="k">16 BIT</td><td>96 dB מתחת ל-0 dB. הטווח הרגיל לאודיו של 16 bit.</td></tr>
+  <tr><td class="k">24 BIT</td><td>144 dB מתחת ל-0 dB. הטווח הרגיל לאודיו של 24 bit.</td></tr>
+</table>
+
+<p>טווח חדש מציג תמיד שוב את מלוא תצוגת הרמות. אותה הגדרה נמצאת בלוח ההגדרות תחת
+DISPLAY.</p>
+
+<h3 id="freeze">4.3 כפתור ההקפאה</h3>
+
+<p>הכפתור עם פתית השלג עוצר את התצוגה. הפריים האחרון נשאר על המסך, ואפשר לבדוק אותו בלי
+שינויים. הניתוח ברקע ממשיך לרוץ. לחיצה נוספת מפעילה שוב את התצוגה החיה.</p>
+
+<h3 id="average">4.4 AVERAGE - כמה מהר העקומה זזה</h3>
+
+<p>AVERAGE מחליק את העקומה לאורך הזמן. הכפתור הסיבובי קובע את הזמן במילישניות, מ-0 עד
+10000 ms. ב-0 ms העקומה עוקבת אחרי כל פריים. ערך גבוה יותר הופך את העקומה לרגועה יותר
+וקלה יותר לקריאה.</p>
+
+<p>השדה הקטן מתחת לכפתור הסיבובי מציג את הערך הנוכחי. לחצו פעמיים על השדה כדי להקליד
+מספר.</p>
+
+<p>התפריט הנפתח מימין לכפתור הסיבובי בוחר את היחידה:</p>
+
+<ul>
+  <li><strong>ms</strong>: זמן קבוע במילישניות.</li>
+  <li><strong>1/128 ... 8/1</strong>: ערך תו. הזמן עוקב אז אחרי הקצב של ה-DAW. בלי קצב
+      מה-DAW, האפליקציה משתמשת בקצב הפנימי שלה.</li>
+</ul>
+
+<h3 id="spectrum">4.5 SPECTRUM - N, 1/3 ו-1/1</h3>
+
+<p>שלושת הכפתורים בוחרים מה מציג שדה הניתוח:</p>
+
+<table>
+  <tr><th>כפתור</th><th>תצוגה</th></tr>
+  <tr><td class="k">N</td><td>עקומת ה-FFT הרגילה. ערך אחד לכל פס תדר.</td></tr>
+  <tr><td class="k">1/3</td><td>עמודות של שליש אוקטבה, מ-10 Hz עד 25 kHz.</td></tr>
+  <tr><td class="k">1/1</td><td>עמודות של אוקטבה שלמה, מ-10 Hz עד 25 kHz.</td></tr>
+</table>
+
+<p>כל שלושת המצבים משתמשים באותו ציר רמות, באותו שיפוע ובאותו מקום על ציר התדרים. אפשר
+לעבור ביניהם בלי הגדרה חדשה.</p>
+
+<h3 id="compare">4.6 COMPARE 1 2 3 - עקומות שמורות</h3>
+
+<p>שלושת הכפתורים שומרים עקומות, כדי להשוות שני אותות או שני רגעים.</p>
+
+<table>
+  <tr><th>פעולה</th><th>תוצאה</th></tr>
+  <tr><td class="k">לחיצה על כפתור ריק</td><td>העקומה הנוכחית נשמרת. הכפתור מציג את
+      העקומה בצבע שלה והעקומה מופיעה בתצוגה.</td></tr>
+  <tr><td class="k">לחיצה על כפתור מלא</td><td>העקומה השמורה מוצגת או מוסתרת.</td></tr>
+  <tr><td class="k">לחיצה ימנית, או לחיצה ממושכת של כ-0.7 שניות</td><td>המשבצת מתרוקנת.</td></tr>
+</table>
+
+<p>נקודה קטנה על כפתור מלא אומרת שהעקומה שמורה אבל מוסתרת. הצבעים של שלוש העקומות נקבעים
+בלוח ההגדרות.</p>
+
+<h3 id="settings-button">4.7 SETTINGS</h3>
+
+<p>הכפתור SETTINGS פותח וסוגר את לוח ההגדרות. הלוח הוא חלון נפרד מעל חלון התוסף. גררו את שורת הכותרת של הלוח כדי להעביר את החלון לכל מקום על שולחן העבודה. ראו סעיף 9 לכל בקרה. הכפתור MANUAL בפינה הימנית התחתונה של הלוח פותח את המדריך הזה, והתפריט הנפתח MANUAL LANGUAGE שמעליו קובע את שפת המדריך.</p>
+
+<!--== 5 Reading =============================================================-->
+<h2 id="reading">5. קריאת התצוגה</h2>
+
+<p>הרשת עוזרת לקרוא את הערכים:</p>
+
+<ul>
+  <li><strong>קווי תדר</strong>: קווים לבנים דקים עם תוויות ב-10, 20, 50, 100, 200,
+      500 Hz וכן הלאה עד 25 kHz.</li>
+  <li><strong>קווי רמה</strong>: קווים לבנים דקים כל 2 dB. לכל קו עשירי יש תווית, למשל
+      0 dB, -10, -20 וכן הלאה.</li>
+  <li><strong>עקומה</strong>: הרמה הנמדדת בכל תדר, ב-dB מתחת לסקאלה מלאה (dBFS).</li>
+</ul>
+
+<p>הזיזו את העכבר מעל שדה הניתוח כדי לקבל קריאה. שלושה ערכים מופיעים ליד המצביע:</p>
+
+<ul>
+  <li>התדר ב-Hz,</li>
+  <li>הרמה ב-dB,</li>
+  <li>התו המוזיקלי של התדר הזה.</li>
+</ul>
+
+<p>הקריאה עוקבת אחרי Display Gain, ולכן היא מציגה את אותה רמה כמו העקומה המצוירת. התו
+עוקב אחרי גובה הצליל הייחוס (A4) ואחרי שמות התווים שקבעתם בהגדרות. אפשר לכבות את הקריאה
+תחת TUNING &amp; READOUT.</p>
+
+<!--== 6 Zoom ================================================================-->
+<h2 id="zoom">6. זום וגלילה</h2>
+
+<figure>
+  <img src="images/07-scrollbars.png" alt="פסי הזום של שני הצירים">
+  <figcaption>איור 3: פסי הזום. משמאל: פס התדרים עם - ו-+. מימין: פס הרמות עם + ו--.
+  </figcaption>
+</figure>
+
+<p>אפשר להגדיל ולהזיז את שני הצירים. פסי הזום מראים איזה חלק מהציר נראה.</p>
+
+<table>
+  <tr><th>פעולה</th><th>תוצאה</th></tr>
+  <tr><td class="k">גלגלת העכבר</td><td>מגדילה את ציר התדרים סביב המצביע.</td></tr>
+  <tr><td class="k">Shift + גלגלת העכבר</td><td>מגדילה את ציר הרמות סביב המצביע.</td></tr>
+  <tr><td class="k">גרירה עם העכבר</td><td>מזיזה את תצוגת התדרים.</td></tr>
+  <tr><td class="k">Shift + גרירה</td><td>מזיזה את תצוגת הרמות.</td></tr>
+  <tr><td class="k">גרירת פס זום</td><td>מזיזה את התצוגה של אותו ציר.</td></tr>
+  <tr><td class="k">כפתורי + / -</td><td>מגדילים ומקטינים באותו ציר.</td></tr>
+</table>
+
+<p>הזום נשאר בתוך גבולות התצוגה: 10 Hz עד 25 kHz וטווח הרמות הנבחר.</p>
+
+<!--== 7 Octave ==============================================================-->
+<h2 id="octave">7. תצוגת האוקטבות</h2>
+
+<figure>
+  <img src="images/04-third-octave.png" alt="עמודות של שליש אוקטבה">
+  <figcaption>איור 4: תצוגת 1/3 אוקטבה. כל עמודה מציגה את הרמה הגבוהה ביותר בתוך הפס שלה.
+  </figcaption>
+</figure>
+
+<p>במצבים 1/3 ו-1/1 התצוגה מציגה עמודות במקום עקומה. כל עמודה מייצגת פס אחד ומתחילה
+בגובה הרמה שלו. העמודה מסתיימת בנקודה הגבוהה ביותר בתוך הפס שלה, ולכן העמודה יושבת על
+הפסגות של העקומה הרגילה ולא קופצת בין פסים שכנים.</p>
+
+<p>העמודות משתמשות באותו ציר רמות, באותו שיפוע ובאותו Display Gain כמו העקומה. פסי שליש
+האוקטבה משתמשים בתדרים התקניים מ-10 Hz עד 25 kHz. פסי האוקטבה השלמה משתמשים במרכזי
+האוקטבות התקניים.</p>
+
+<p>המילוי והמסגרת של העמודות נקבעים תחת DISPLAY בלוח ההגדרות.</p>
+
+<!--== 8 Target ==============================================================-->
+<h2 id="target">8. עקומת היעד</h2>
+
+<figure>
+  <img src="images/06-target-line.png" alt="קו היעד מעל הספקטרום">
+  <figcaption>איור 5: קו היעד הכתום עם שיפוע של -4.5 dB לאוקטבה ומיקום של -18 dB.
+  </figcaption>
+</figure>
+
+<p>עקומת היעד היא קו מנחה ישר מעל כל הספקטרום. הוא עוזר לשפוט את הצורה של אות. הקו עוקב
+אחרי ציר התדרים הלוגריתמי, ולכן שיפוע ב-dB לאוקטבה הוא קו ישר.</p>
+
+<p>קובעים שלושה דברים בלוח ההגדרות: הפעלה או כיבוי, השיפוע והמיקום. שמונה כפתורים נותנים
+את השיפועים הרגילים בלחיצה אחת. אפשר לבחור כל צבע.</p>
+
+<div class="note">
+  <strong>עקומת היעד היא קו מנחה בלבד.</strong> היא לא משנה את האודיו והיא לא משנה את
+  המדידה.
+</div>
+
+<!--== 9 Settings ============================================================-->
+<h2 id="settings">9. לוח ההגדרות</h2>
+
+<figure>
+  <img src="images/03-settings-panel.png" alt="לוח ההגדרות">
+  <figcaption>איור 6: לוח ההגדרות. ANALYSIS ו-DISPLAY משמאל, TUNING &amp; READOUT,
+  COMPARE COLOURS ו-TARGET CURVE מימין.</figcaption>
+</figure>
+
+<p>לחצו על SETTINGS בכותרת כדי לפתוח את הלוח, ועל ה-X בפינה הימנית העליונה כדי לסגור אותו. גררו את שורת הכותרת של הלוח כדי להעביר את החלון לכל מקום על שולחן העבודה. כל בקרה נשמרת עם הפרויקט או עם האפליקציה העצמאית.</p>
+
+<p>הכפתור <strong>MANUAL</strong> בפינה הימנית התחתונה של הלוח פותח את המדריך הזה כקובץ
+PDF. הקובץ נפתח בתוכנה שהמחשב שלכם משתמש בה לקבצי PDF.</p>
+
+<p>התפריט הנפתח <strong>MANUAL LANGUAGE</strong> מעל הכפתור בוחר אחת מ-30 שפות. הכפתור
+פותח אז את המדריך באותה שפה. אם המדריך של שפה לא מותקן, SIGNALIZER פותח את המדריך
+באנגלית.</p>
+
+<h3 id="settings-analysis">9.1 ANALYSIS</h3>
+
+<table>
+  <tr><th>בקרה</th><th>משמעות</th></tr>
+  <tr><td class="k">FFT Size</td><td>אורך גוש הניתוח: 512, 1024, 2048, 4096, 8192 או
+      16384 דגימות. גוש גדול נותן פירוט תדרים עדין יותר ותצוגה איטית יותר. ברירת המחדל
+      היא 8192.</td></tr>
+  <tr><td class="k">FFT Overlap</td><td>באיזו תדירות מנותח גוש חדש: 0 % (1x), 50 % (2x),
+      75 % (4x), 87.5 % (8x) או 93.75 % (16x). חפיפה גדולה יותר נותנת תצוגה מהירה
+      וחלקה יותר. ברירת המחדל היא 75 %.</td></tr>
+  <tr><td class="k">Window Type</td><td>פונקציית החלון של הניתוח: Rectangular, Hamming,
+      Hann, Blackman, Lanczos, Bartlett, Gauss או Kaiser. החלון מעצב את הפסגות ואת
+      הרעש שביניהן. ברירת המחדל היא Hann.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>מטה את כל התצוגה בין -18 ל-+18 dB לאוקטבה
+      סביב 1 kHz. זהו שיפוע תצוגה לקריאה קלה יותר של האיזון הכללי. ברירת המחדל היא
+      0 dB.</td></tr>
+</table>
+
+<h3 id="settings-display">9.2 DISPLAY</h3>
+
+<table>
+  <tr><th>בקרה</th><th>משמעות</th></tr>
+  <tr><td class="k">dB Range</td><td>טווח הרמות של הציר, מ-30 עד 144 dB מתחת ל-0 dB.
+      הכפתורים 16 BIT (96 dB) ו-24 BIT (144 dB) קובעים את שני הערכים הנפוצים.</td></tr>
+  <tr><td class="k">Display Gain</td><td>מזיז את העקומה המצוירת ואת העמודות בין -24
+      ל-+24 dB. השתמשו בו כדי להביא אות שקט לאמצע השדה. האודיו והערכים הנמדדים נשארים
+      ללא שינוי.</td></tr>
+  <tr><td class="k">FFT Fill</td><td>ממלא את השטח מתחת לעקומת ה-FFT.</td></tr>
+  <tr><td class="k">Fill Opacity</td><td>עוצמת המילוי של ה-FFT, מ-0 עד 100 %.</td></tr>
+  <tr><td class="k">Octave Fill</td><td>ממלא את עמודות האוקטבה.</td></tr>
+  <tr><td class="k">Octave Opacity</td><td>עוצמת המילוי של העמודות, מ-0 עד 100 %.</td></tr>
+  <tr><td class="k">Outline (px)</td><td>עוצמת הקו של העקומה ושל מסגרות העמודות, מ-0.5 עד
+      2.0 פיקסלים. ברירת המחדל היא 1.0.</td></tr>
+</table>
+
+<h3 id="settings-tuning">9.3 TUNING &amp; READOUT</h3>
+
+<table>
+  <tr><th>בקרה</th><th>משמעות</th></tr>
+  <tr><td class="k">A4 Reference</td><td>גובה הצליל הייחוס לקריאת התווים, מ-415 עד
+      465 Hz. ברירת המחדל היא 440 Hz.</td></tr>
+  <tr><td class="k">Show on hover</td><td>מדליק או מכבה את קריאת העכבר.</td></tr>
+  <tr><td class="k">Note Names</td><td>Int. MIDI (C3): ה-C האמצעי הוא C3, ולכן 440 Hz
+      נקרא A3. Scientific (C4): ה-C האמצעי הוא C4, ולכן 440 Hz נקרא A4.</td></tr>
+</table>
+
+<h3 id="settings-colours">9.4 COMPARE COLOURS</h3>
+
+<p>שלושה שדות צבע קובעים את הצבעים של שלוש העקומות השמורות. לחצו על שדה כדי לפתוח את
+בורר הצבעים. הבורר הוא חלק מהלוח, כך שאפשר להמשיך לעבוד בזמן שהוא פתוח. סגרו אותו עם
+ה-X הקטן.</p>
+
+<h3 id="settings-target">9.5 TARGET CURVE</h3>
+
+<table>
+  <tr><th>בקרה</th><th>משמעות</th></tr>
+  <tr><td class="k">Target Line</td><td>מציג או מסתיר את קו היעד.</td></tr>
+  <tr><td class="k">Colour</td><td>הצבע של קו היעד. ברירת המחדל היא כתום.</td></tr>
+  <tr><td class="k">Slope (dB/Oct)</td><td>השיפוע של הקו, מ-6 עד +30 dB לאוקטבה. ברירת
+      המחדל היא -4.5 dB לאוקטבה.</td></tr>
+  <tr><td class="k">Presets</td><td>לחיצה אחת ל--6, -4.5, -3, 0, +3, +4.5, +6 או +12 dB
+      לאוקטבה.</td></tr>
+  <tr><td class="k">Position (dB)</td><td>הרמה של הקו ב-1 kHz, מ--144 עד +12 dB. ברירת
+      המחדל היא -18 dB.</td></tr>
+</table>
+
+<!--== 10 Mouse ==============================================================-->
+<h2 id="mouse">10. פעולות עכבר</h2>
+
+<table>
+  <tr><th>מקום</th><th>פעולה</th><th>תוצאה</th></tr>
+  <tr><td>כותרת</td><td>לחיצה על L/R</td><td>מצב הערוץ הבא</td></tr>
+  <tr><td>כותרת</td><td>לחיצה על 16 BIT / 24 BIT</td><td>טווח הרמות הבא</td></tr>
+  <tr><td>כותרת</td><td>לחיצה על פתית השלג</td><td>הקפאה פועלת או כבויה</td></tr>
+  <tr><td>כותרת</td><td>גרירת הכפתור הסיבובי AVERAGE</td><td>שינוי זמן ההחלקה</td></tr>
+  <tr><td>כותרת</td><td>לחיצה כפולה על שדה הערך</td><td>הקלדת זמן</td></tr>
+  <tr><td>כותרת</td><td>לחיצה על N, 1/3 או 1/1</td><td>בחירת מצב התצוגה</td></tr>
+  <tr><td>כותרת</td><td>לחיצה על COMPARE 1, 2 או 3</td><td>שמירה, הצגה או הסתרה של
+      עקומה</td></tr>
+  <tr><td>כותרת</td><td>לחיצה ימנית על COMPARE</td><td>ריקון המשבצת</td></tr>
+  <tr><td>כותרת</td><td>לחיצה על SETTINGS</td><td>פתיחה או סגירה של לוח ההגדרות</td></tr>
+  <tr><td>שדה הניתוח</td><td>הזזת העכבר</td><td>הצגת הקריאה</td></tr>
+  <tr><td>שדה הניתוח</td><td>גלגלת</td><td>זום של ציר התדרים</td></tr>
+  <tr><td>שדה הניתוח</td><td>Shift + גלגלת</td><td>זום של ציר הרמות</td></tr>
+  <tr><td>שדה הניתוח</td><td>גרירה</td><td>הזזת תצוגת התדרים</td></tr>
+  <tr><td>שדה הניתוח</td><td>Shift + גרירה</td><td>הזזת תצוגת הרמות</td></tr>
+</table>
+
+<!--== 11 Problems ===========================================================-->
+<h2 id="problems">11. אם משהו לא עובד</h2>
+
+<h3>התוסף לא מציג עקומה</h3>
+<ul>
+  <li>בדקו שאודיו רץ בערוץ או באפיק שבו הוכנס SIGNALIZER.</li>
+  <li>בדקו שה-DAW לא נמצא במצב עצירה עם מקור שקט.</li>
+  <li>פתחו את ההגדרות ובדקו את מצב הערוץ: L או R לבד יכול להיות שקט באות חד-צדדי.</li>
+</ul>
+
+<h3>האפליקציה העצמאית לא מציגה עקומה</h3>
+<ul>
+  <li>השמיעו צליל במחשב. האפליקציה מנתחת את המוצא של המערכת, לא מיקרופון.</li>
+  <li>בדקו שהצליל מתנגן בהתקן המוצא הראשי של Windows.</li>
+  <li>חומר שקט מאוד יושב נמוך בשדה. השתמשו ב-Display Gain כדי להעלות את העקומה.</li>
+</ul>
+
+<h3>העקומה נראית מחוספסת</h3>
+<ul>
+  <li>העלו את AVERAGE כדי להרגיע את העקומה.</li>
+  <li>השתמשו ב-FFT Overlap גבוה יותר.</li>
+  <li>השתמשו ב-FFT Size גדול יותר לפירוט תדרים רב יותר.</li>
+</ul>
+
+<!--== 12 Technical ==========================================================-->
+<h2 id="technical">12. הערות טכניות</h2>
+
+<ul>
+  <li><strong>ייחוס רמה.</strong> 0 dB בראש השדה פירושו סקאלה מלאה (0 dBFS). סינוס
+      ב--10.5 dBFS נקרא -10.50 dB בפסגה שלו.</li>
+  <li><strong>סכום מונו.</strong> המצב L/R משתמש ב-(L + R) / 2.</li>
+  <li><strong>ניתוח.</strong> ה-FFT רץ עם ריפוד אפסים, ולכן לעקומה יש צעדים עדינים.
+      העקומה מוחלקת בדיוק בפס ניתוח אחד, וגובה הפסגה מוחזר אחר כך. הקריאה מציגה את הערך
+      הנמדד.</li>
+  <li><strong>תצוגה בלבד.</strong> הגדרות ה-FFT, השיפוע, Display Gain, אפשרויות המילוי,
+      הצבעים ועקומת היעד לא משנים לעולם את האודיו שיוצא מהתוסף.</li>
+  <li><strong>אחסון.</strong> התוסף שומר את המצב שלו בפרויקט ה-DAW. האפליקציה העצמאית
+      שומרת את המצב שלה ב-<code>%APPDATA%\SIGNALIZER\SIGNALIZER.settings</code>.</li>
+</ul>
+
+<p class="colophon">
+  SIGNALIZER &ndash; רעיון של PHITUNE, נכתב ותוכנת עם FreeBuff ו-Gemini 4 Hydrogen.<br>
+  זמין בחינם בכל העולם.
+</p>
+
+</body>
+</html>
