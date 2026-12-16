@@ -24,7 +24,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: windows-latest
+          # Visual Studio 2022 is installed on windows-2022; windows-latest moved to Visual Studio 2026.
+          - os: windows-2022
             name: Windows
             archive: Signalizer-Windows.zip
           - os: macos-latest
