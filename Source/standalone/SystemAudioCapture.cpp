@@ -16,8 +16,6 @@ namespace signalizer
 
 namespace
 {
-constexpr int maxFramesPerBlock = 8192;
-
 #if JUCE_WINDOWS
 //==============================================================================
 template <typename Type>
@@ -185,7 +183,6 @@ public:
     StreamFormat streamFormat;
     bool eventDriven = false;
     std::vector<float> conversionBuffer;
-
 #endif
 
 private:
