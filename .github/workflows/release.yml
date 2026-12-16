@@ -28,7 +28,9 @@ jobs:
           - os: windows-2022
             name: Windows
             archive: Signalizer-Windows.zip
-          - os: macos-latest
+          # GitHub's arm64 macOS runners (macos-latest) are capacity constrained and
+          # often cancel queued jobs. The Intel runner still builds the universal binary.
+          - os: macos-15-intel
             name: macOS
             archive: Signalizer-macOS.zip
 
